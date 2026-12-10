@@ -3,6 +3,9 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.2.3 — in preparazione
+- In locale (Live Server, localhost) il sito non registra il service worker e cancella quello vecchio: mentre si sviluppa si vedono sempre i file appena salvati.
+
 ## 0.2.2 — 10 dicembre 2026
 - Il numero di versione si cambia in un solo punto: `versione.js`.
 - Aggiunto questo registro delle novità.

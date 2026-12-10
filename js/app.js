@@ -198,7 +198,12 @@ avviaInstallazione();
 
 // PWA: funziona anche offline dopo la prima visita.
 // Quando arriva una versione nuova del sito, compare l'avviso "Aggiorna".
-if ("serviceWorker" in navigator && location.protocol !== "file:"){
+// In locale (Live Server) niente service worker: si vedono sempre i file appena salvati.
+const inLocale = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.hostname.startsWith("192.168.");
+if ("serviceWorker" in navigator && inLocale){
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+} else if ("serviceWorker" in navigator && location.protocol !== "file:"){
   const cera = !!navigator.serviceWorker.controller;     // alla prima visita non c'è niente da aggiornare
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
     const controlla = () => reg.update().catch(() => {});
