@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.2.4 - 14 dicembre 2026
+
+- Aggiunta missione di Triangola! nella home e nelle info
+
 ## 0.2.3 — 14 dicembre 2026
 
 - In locale (Live Server, localhost) il sito non registra il service worker e cancella quello vecchio: mentre si sviluppa si vedono sempre i file appena salvati.
