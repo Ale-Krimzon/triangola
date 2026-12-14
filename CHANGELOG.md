@@ -3,14 +3,22 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.2.3 — 14 dicembre 2026
+
+- In locale (Live Server, localhost) il sito non registra il service worker e cancella quello vecchio: mentre si sviluppa si vedono sempre i file appena salvati.
+- Piccola aggiunta a pagina teoria sezione 2
+
 ## 0.2.2 — 10 dicembre 2026
+
 - Il numero di versione si cambia in un solo punto: `versione.js`.
 - Aggiunto questo registro delle novità.
 
 ## 0.2.1 — 10 dicembre 2026
+
 - Modalità sviluppatore nascosta con PIN (pagina Info, 7 tocchi su «Versione del sito»): sblocca tutto, segna tutto come fatto, azzera i progressi.
 
 ## 0.2.0 — 10 dicembre 2026
+
 - **Sezione 1 giocabile.**
   - Allenamento «Dov'è il nord? Il sole e l'ombra».
   - Allenamento «Da direzione a gradi».
@@ -20,20 +28,25 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - Stelline e risultati registrati automaticamente.
 
 ## 0.1.4 — 10 dicembre 2026
+
 - Avviso «È disponibile una nuova versione» con il pulsante Aggiorna.
 
 ## 0.1.3 — 10 dicembre 2026
+
 - Il pulsante «Installa» non compare più se l'app è già installata.
 - Su iPhone e iPad niente pulsante fisso: solo la finestra con le istruzioni.
 
 ## 0.1.2 — 10 dicembre 2026
+
 - Le pagine si aprono subito usando la copia salvata; la versione nuova si scarica in sottofondo.
 - Corretto: tornando indietro mentre la teoria si caricava, la pagina restava senza pulsanti funzionanti.
 
 ## 0.1.1 — 10 dicembre 2026
+
 - Finestra «Installa Triangola!» all'avvio e pulsante «Installa» in alto.
 - Pagina Info: istruzioni per installare l'app su Android, iPhone e computer.
 
 ## 0.1.0 — 10 dicembre 2026
+
 - Prima versione del sito: percorso delle 12 sezioni, teoria della sezione 1, progressi salvati sul dispositivo, avvisi sulle sezioni consigliate, sezione 12 bloccata, modulo di feedback, funzionamento offline.
 - Le missioni delle sezioni 4–8 usano il prototipo del gioco.

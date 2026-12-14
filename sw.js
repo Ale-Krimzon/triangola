@@ -1,32 +1,68 @@
 // Service worker: salva i file del sito per farlo funzionare anche offline.
 // Il numero di versione sta in versione.js: cambiandolo, i dispositivi scaricano i file nuovi.
-importScripts("versione.js");
-const VERSIONE = "triangola-" + self.TRIANGOLA_VERSIONE;
+importScripts('versione.js');
+const VERSIONE = 'triangola-' + self.TRIANGOLA_VERSIONE;
 const FILE = [
-  "./", "index.html", "versione.js", "manifest.webmanifest", "css/stile.css",
-  "js/app.js", "js/dati.js", "js/progressi.js", "js/feedback.js",
-  "js/gioco.js", "js/installa.js", "js/sviluppo.js",
-  "js/motore/caso.js", "js/motore/direzioni.js", "js/motore/panorama.js", "js/motore/rosa.js",
-  "js/livelli/1-nord.js", "js/livelli/1-gradi.js", "js/livelli/1-trova.js", "js/livelli/1-descrivi.js",
-  "teoria/01.html",
-  "assets/icona.svg", "assets/icona-192.png", "assets/icona-512.png",
-  "prototipo/index.html",
+  './',
+  'index.html',
+  'versione.js',
+  'manifest.webmanifest',
+  'css/stile.css',
+  'js/app.js',
+  'js/dati.js',
+  'js/progressi.js',
+  'js/feedback.js',
+  'js/gioco.js',
+  'js/installa.js',
+  'js/sviluppo.js',
+  'js/motore/caso.js',
+  'js/motore/direzioni.js',
+  'js/motore/panorama.js',
+  'js/motore/rosa.js',
+  'js/livelli/1-nord.js',
+  'js/livelli/1-gradi.js',
+  'js/livelli/1-trova.js',
+  'js/livelli/1-descrivi.js',
+  'teoria/01.html',
+  'teoria/02.html',
+  'assets/icona.svg',
+  'assets/icona-192.png',
+  'assets/icona-512.png',
+  'prototipo/index.html',
 ];
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches
+      .open(VERSIONE)
+      .then((c) => c.addAll(FILE))
+      .then(() => self.skipWaiting()),
+  );
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSIONE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== VERSIONE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
 });
 // Prima la copia salvata (pagine istantanee, anche offline); intanto si scarica in sottofondo
 // la versione nuova, che si vedrà alla visita successiva.
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.open(VERSIONE).then(async cache => {
-    const salvata = await cache.match(e.request, {ignoreSearch: true});
-    const dallaRete = fetch(e.request).then(r => { if (r.ok) cache.put(e.request, r.clone()); return r; });
-    if (salvata){ e.waitUntil(dallaRete.catch(() => {})); return salvata; }
-    return dallaRete;
-  }));
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(
+    caches.open(VERSIONE).then(async (cache) => {
+      const salvata = await cache.match(e.request, { ignoreSearch: true });
+      const dallaRete = fetch(e.request).then((r) => {
+        if (r.ok) cache.put(e.request, r.clone());
+        return r;
+      });
+      if (salvata) {
+        e.waitUntil(dallaRete.catch(() => {}));
+        return salvata;
+      }
+      return dallaRete;
+    }),
+  );
 });
