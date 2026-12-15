@@ -741,3 +741,19 @@ button.link {
   border-color: var(--verde);
   background: #e6f3ea;
 }
+/* due figure una accanto all'altra nella teoria */
+.teoria-testo .affiancate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.teoria-testo .affiancate figure {
+  flex: 1 1 160px;
+  max-width: 220px;
+  margin: 8px 0;
+}
+.teoria-testo figure img {
+  max-width: 100%;
+  height: auto;
+}

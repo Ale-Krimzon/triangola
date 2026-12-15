@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.3.1 — in preparazione
+
+- Teoria della sezione 2 completa: a cosa serve ogni parte, come si tiene la bussola, cosa la inganna, «il rosso nella casa» con due disegni, come si gioca senza il nastro delle direzioni e un'attività per i capi con la bussola vera.
+
 ## 0.3.0 — 15 dicembre 2026
 
 - **Nuova sezione 2 «La bussola», giocabile.** Il percorso passa da 12 a 13 sezioni: la vecchia «La bussola» diventa la sezione 3 «L'azimut» e le altre scalano di uno; l'Approfondimento è ora la sezione 13.
