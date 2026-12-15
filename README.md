@@ -22,10 +22,10 @@ Il percorso è diviso in **13 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.2.5**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.3.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
-- **Sezione 2 «La bussola»**: teoria pronta, livelli in preparazione.
+- **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
 - Le missioni delle sezioni 5–9 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
 - Gli altri livelli sono in preparazione.
 
@@ -49,7 +49,8 @@ js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/imp
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»
 js/gioco.js             pagina di gioco: ruolo, codice a 3 cifre, stelline
-js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti
+js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti,
+                        bussola, serie di domande (quiz.js)
 js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione
 prototipo/index.html    il gioco del prototipo (v0.9)
