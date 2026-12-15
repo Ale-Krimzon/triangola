@@ -49,8 +49,11 @@ export function avvia(el, api){
   if (api.ruolo === "nav"){
     const disegna = () => {
       const o = sequenza[n], d = DIREZIONI.find(x => x.gradi === o.gradi);
-      el.innerHTML = `<div class="missione">
+      const ripetuta = n > 0 && sequenza[n - 1].gradi === o.gradi;
+      el.innerHTML = `<div class="missione nuova-lettera">
           <div class="quiz-testa"><span>Lettera ${n + 1} di ${sequenza.length}</span><span>Codice ${api.codice}</span></div>
+          <div class="parola">${sequenza.map((_, i) => `<span class="casella${i < n ? " piena" : i === n ? " attuale" : ""}">${i < n ? "✓" : i + 1}</span>`).join("")}</div>
+          ${ripetuta ? `<div class="msg avviso">🔁 Attenzione: questa volta la direzione è <b>la stessa di prima</b>. Dillo all'esploratore!</div>` : ""}
           <p class="domanda">Detta all'esploratore questa direzione: <b>${d.nome.toUpperCase()}</b> (${d.sigla}).</p>
           <p class="hint">Lui si gira con la bussola e tocca quello che vede. Tu non sai cosa c'è: il messaggio segreto lo scoprite insieme alla fine!</p>
           ${rosaDirezione(o.gradi)}

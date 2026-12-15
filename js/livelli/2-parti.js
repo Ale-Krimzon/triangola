@@ -9,6 +9,8 @@ import {bussolaSvg, PARTI, parte} from "../motore/bussola.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 
 const GIALLO = "#ffb300", VERDE = "#43a047", ROSSO = "#e53935";
+// ago un po' girato, così non copre la casa (che si deve poter vedere e toccare)
+const AGO = 55;
 const minuscolo = s => s.charAt(0).toLowerCase() + s.slice(1);
 const maiuscolo = s => s.charAt(0).toUpperCase() + s.slice(1);
 const articolo = id => ({freccia: "la", indice: "l'", ghiera: "la", ago: "l'", casa: "la", meridiane: "le", righello: "il", basetta: "la"})[id];
@@ -22,11 +24,11 @@ function tocca(id){
   return {
     testo: `Tocca <b>${conArticolo(id)}</b> sul disegno.`,
     disegna(corpo, rispondi){
-      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({parti: true})}</div>`;
+      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, parti: true})}</div>`;
       corpo.querySelectorAll("[data-parte]").forEach(p => p.addEventListener("click", e => {
         e.stopPropagation();
         const scelta = p.dataset.parte, ok = scelta === id;
-        corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({colori: ok ? {[id]: VERDE} : {[id]: VERDE, [scelta]: ROSSO}})}</div>`;
+        corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, colori: ok ? {[id]: VERDE} : {[id]: VERDE, [scelta]: ROSSO}})}</div>`;
         const spiega = `${maiuscolo(conArticolo(id))}: ${parte(id).serve}.`;
         rispondi(ok, ok ? spiega : `Hai toccato ${conArticolo(scelta)}. Quella giusta è in verde. ${spiega}`);
       }));
@@ -40,7 +42,7 @@ function nome(r, id){
     testo: `Come si chiama la parte <b>colorata</b>?`,
     disegna(corpo, rispondi){
       const ops = opzioni(r, giusta);
-      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({colori: {[id]: GIALLO}})}</div>
+      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}})}</div>
         <div class="scelte">${ops.map(o => `<button class="btn scelta" data-id="${o.id}">${o.nome}</button>`).join("")}</div>`;
       corpo.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
         corpo.querySelectorAll("[data-id]").forEach(x => x.classList.toggle("giusta", x.dataset.id === id));
