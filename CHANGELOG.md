@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.3.1 — in preparazione
+## 0.3.1 — 15 dicembre 2026
 
 - Teoria della sezione 2 completa: a cosa serve ogni parte, come si tiene la bussola, cosa la inganna, «il rosso nella casa» con due disegni, come si gioca senza il nastro delle direzioni e un'attività per i capi con la bussola vera.
 

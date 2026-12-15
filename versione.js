@@ -4,4 +4,4 @@
 // │  Cambiandolo, i telefoni scaricano i file nuovi e compare      │
 // │  l'avviso «È disponibile una nuova versione».                  │
 // └──────────────────────────────────────────────────────────────┘
-self.TRIANGOLA_VERSIONE = '0.3.0';
+self.TRIANGOLA_VERSIONE = '0.3.1';
