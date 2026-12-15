@@ -37,7 +37,7 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Dodici sezioni, dalle basi fino al GPS: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Tredici sezioni, dalle basi fino al GPS: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo l'approfondimento finale si sblocca giocando.</p>
     </section>`;
@@ -50,10 +50,10 @@ function paginaHome() {
     }
     h += `</div></section>`;
   }
-  const s12 = sezione(12),
-    st = statoSezione(s12);
+  const sx = SEZIONI.find((x) => x.bloccata), // la sezione speciale (Approfondimento)
+    st = statoSezione(sx);
   h += `<section class="fascia speciale"><h3 class="fascia-titolo">Sezione speciale <span class="hint">si sblocca giocando</span></h3><div class="percorso">
-      <a class="sez ${st.cls}" href="#/sezione/12"><span class="num">12</span><span class="txt"><b>${s12.titolo}</b><span>${s12.breve}</span></span><span class="stato">${st.txt}</span></a></div></section>`;
+      <a class="sez ${st.cls}" href="#/sezione/${sx.n}"><span class="num">${sx.n}</span><span class="txt"><b>${sx.titolo}</b><span>${sx.breve}</span></span><span class="stato">${st.txt}</span></a></div></section>`;
   const d = PR.distintivi();
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
@@ -116,7 +116,7 @@ function paginaSezione(n) {
       }
     }
     h += `<div class="riga livello ${fatto ? 'fatto' : ''} ${chiuso ? 'chiuso' : ''}"><span class="ic">${chiuso ? '🔒' : t.icona}</span>
-      <span class="txt"><b>${s.n === 12 ? l.id + ' · ' : ''}${l.titolo}</b><span>${info}</span>${s.n === 12 && !chiuso ? `<a href="#/teoria/12/${l.id}" class="piccolo">📖 Teoria del livello</a>` : ''}</span>
+      <span class="txt"><b>${s.bloccata ? l.id + ' · ' : ''}${l.titolo}</b><span>${info}</span>${s.bloccata && !chiuso ? `<a href="#/teoria/${s.n}/${l.id}" class="piccolo">📖 Teoria del livello</a>` : ''}</span>
       <span class="azioni">${azioni}</span></div>`;
   }
   if (s.livelli.some((l) => !l.gioco))
@@ -139,7 +139,7 @@ async function paginaTeoria(n, livello, mio) {
   if (!s) return paginaHome();
   dove = `teoria sezione ${s.n}${livello ? ' livello ' + livello : ''}`;
   let h = `<p><a href="#/sezione/${s.n}" class="indietro">← ${nomeSez(s.n)}</a></p>`;
-  // sezione 12: teoria bloccata insieme al livello
+  // sezione speciale: teoria bloccata insieme al livello
   if (s.bloccata) {
     const l = s.livelli.find((x) => x.id === livello);
     if (!PR.sezioneAperta(s.n) || !l || PR.requisitiMancanti(l).length) {

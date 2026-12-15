@@ -1,8 +1,10 @@
 // Vista in prima persona: un paesaggio a 360° che si gira trascinando o con i pulsanti.
 // Riutilizzabile da più livelli.
 //
-//   const p = creaPanorama(contenitore, {oggetti, seme, nastro: "lettere" | "gradi", onTocca})
+//   const p = creaPanorama(contenitore, {oggetti, seme, nastro: "lettere" | "gradi" | "nessuno", onTocca, onGira})
 //   oggetti: [{id, icona, gradi, distanza?}]   distanza in metri (facoltativa: cambia la grandezza)
+//   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
+//   onGira(gradi): chiamata ogni volta che chi gioca si gira
 //   p.evidenzia(id, "giusto" | "sbagliato")    p.direzione()   p.distruggi()
 
 import {generatore} from "./caso.js";
@@ -11,7 +13,7 @@ import {DIREZIONI, norm} from "./direzioni.js";
 const FOV = 100;   // gradi visibili
 
 export function creaPanorama(el, opz){
-  const {oggetti, seme = "colline", nastro = "lettere", onTocca = () => {}} = opz;
+  const {oggetti, seme = "colline", nastro = "lettere", onTocca = () => {}, onGira = () => {}} = opz;
   let dir = opz.inizio ?? 0;
   const segni = {};
   const r = generatore(seme + "-colline");
@@ -44,9 +46,9 @@ export function creaPanorama(el, opz){
       s += `<g class="${cls}" data-id="${o.id}"><text x="${x(rr)}" y="${H + 14}" font-size="${size}" text-anchor="middle">${o.icona}</text></g>`;
       if (segni[o.id]) s += `<text x="${x(rr)}" y="${H - size}" font-size="22" text-anchor="middle">${segni[o.id] === "giusto" ? "✅" : "❌"}</text>`;
     }
-    // nastro della bussola
-    s += `<rect x="0" y="0" width="400" height="30" fill="#1d2a24" opacity=".88"/>`;
-    for (let d = Math.floor(dir - FOV / 2) - 1; d <= dir + FOV / 2 + 1; d++){
+    // nastro della bussola (non c'è con nastro "nessuno")
+    if (nastro !== "nessuno") s += `<rect x="0" y="0" width="400" height="30" fill="#1d2a24" opacity=".88"/>`;
+    if (nastro !== "nessuno") for (let d = Math.floor(dir - FOV / 2) - 1; d <= dir + FOV / 2 + 1; d++){
       const b = norm(d), px = x(d - dir);
       if (nastro === "lettere"){
         if (b % 45 === 0){
@@ -62,6 +64,7 @@ export function creaPanorama(el, opz){
     }
     s += `<line x1="200" y1="30" x2="200" y2="200" stroke="#ff5a36" stroke-width="1" opacity=".55"/><path d="M193 30 L200 38 L207 30 Z" fill="#ff5a36"/>`;
     svg.innerHTML = s;
+    onGira(dir);
   }
 
   // girarsi

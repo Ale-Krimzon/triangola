@@ -3,10 +3,22 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.2.5 - In preparazione
+## 0.3.0 — 15 dicembre 2026
 
-- Aggiustamento Triangola! nome progetto
-- Inserimento Contributing.md
+- **Nuova sezione 2 «La bussola», giocabile.** Il percorso passa da 12 a 13 sezioni: la vecchia «La bussola» diventa la sezione 3 «L'azimut» e le altre scalano di uno; l'Approfondimento è ora la sezione 13.
+  - Teoria: com'è fatta la bussola, la Terra come una grande calamita, perché l'ago indica il nord.
+  - Allenamento «Le parti della bussola»: tocca la parte giusta, riconosci il nome, a cosa serve.
+  - Allenamento «Ti fidi della bussola?»: situazioni in cui l'ago è affidabile oppure no (ferro, telefono, alta tensione…).
+  - Allenamento «Girati verso…»: nel panorama non c'è più il nastro con le direzioni; si gira la ghiera e ci si gira finché il rosso è nella casa.
+  - Allenamento «Che direzione è?»: il gesto completo, con le lettere al posto dei gradi.
+  - Missione in coppia «Il messaggio segreto»: il navigatore detta le direzioni, l'esploratore trova le cose e scopre una parola.
+  - Missione in coppia «Descrivi il paesaggio, con la bussola».
+  - Prova finale «La patente della bussola», che assegna il distintivo.
+- La fermata consigliata per i lupetti è dopo la nuova sezione 2.
+- I progressi già salvati sul telefono vengono spostati da soli alla nuova numerazione.
+- Giochi in coppia: a fine partita il telefono che conosce il risultato mostra un **codice risultato** di 4 cifre; il compagno lo scrive sul suo telefono e ottiene le stesse stelle. Nessuno può più segnarsi il livello da solo.
+- Aggiunta la guida per chi vuole contribuire (CONTRIBUTING.md).
+- Sistemato il nome «Triangola!» nel progetto.
 
 ## 0.2.4 - 14 dicembre 2026
 

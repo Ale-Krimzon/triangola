@@ -1,17 +1,46 @@
 // Progressi salvati solo sul dispositivo (localStorage). Nessun dato lascia il browser.
 //
 // Struttura:
-//   { versione: 1, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10"} } }
+//   { versione: 2, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10", stelle: 3} } }
+//
+// Versioni dei dati:
+//   1  percorso a 12 sezioni
+//   2  percorso a 13 sezioni: è stata inserita la nuova sezione 2 «La bussola»,
+//      quindi i livelli dalla vecchia sezione 2 in poi scalano di uno (2.a1 → 3.a1…).
+//      La teoria 2 resta la 2: il file teoria/02.html è passato alla nuova sezione.
 //
 // Una sezione è "completata" quando la sua prova finale è fatta: è questo che dà il distintivo.
 
 import {SEZIONI, sezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const vuoto = () => ({versione: 1, teoria: {}, livelli: {}});
+const VERSIONE_DATI = 2;
+const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
+
+// Porta i progressi salvati con una versione vecchia alla struttura attuale
+function aggiorna(p){
+  if ((p.versione || 1) < 2){
+    const sposta = (n, da) => n >= da ? n + 1 : n;
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n), 2)}.${resto}`] = v;
+    }
+    const teoria = {};
+    for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n), 3)] = v;
+    p = {...p, livelli, teoria, versione: 2};
+  }
+  return p;
+}
 
 function leggi(){
-  try { return {...vuoto(), ...JSON.parse(localStorage.getItem(CHIAVE) || "{}")}; }
+  try {
+    const salvati = localStorage.getItem(CHIAVE);
+    if (!salvati) return vuoto();
+    const p = aggiorna({...vuoto(), versione: 1, ...JSON.parse(salvati)});
+    scrivi(p);
+    return p;
+  }
   catch(e){ return vuoto(); }
 }
 function scrivi(p){
@@ -45,7 +74,7 @@ export function avanzamento(n){
 // Sezioni consigliate prima, non ancora completate (solo un avviso: non blocca)
 export const prerequisitiMancanti = n => sezione(n).prima.filter(k => !sezioneCompletata(k));
 
-// Sezione 12: blocchi veri
+// Sezione speciale (Approfondimento): blocchi veri
 export const sezioneAperta = n => { const s = sezione(n); return !s.bloccata || s.apreCon.every(sezioneCompletata); };
 export function requisitiMancanti(livello){
   return (livello.richiede || []).filter(r => r.startsWith("s") ? !sezioneCompletata(r.slice(1)) : !livelloFatto(r));
@@ -56,7 +85,7 @@ export const esporta = () => btoa(unescape(encodeURIComponent(JSON.stringify(P))
 export function importa(codice){
   const dati = JSON.parse(decodeURIComponent(escape(atob(codice.trim()))));
   if (!dati || typeof dati !== "object" || !dati.livelli) throw new Error("codice non valido");
-  P = {...vuoto(), ...dati}; scrivi(P);
+  P = aggiorna({...vuoto(), versione: 1, ...dati}); scrivi(P);
 }
 export function azzera(){ P = vuoto(); scrivi(P); }
 

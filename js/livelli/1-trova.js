@@ -40,7 +40,7 @@ export function avvia(el, api){
       el.querySelector("#trovato").onclick = () => {
         n++;
         if (n < compiti.length) disegna();
-        else api.fine({stelle: 3, superato: true, messaggio: "Avete trovato tutti gli oggetti. Bravi!"});
+        else api.chiediRisultato(el, "Ultimo compito fatto! Ora sul telefono dell'esploratore compare un <b>codice risultato</b> di 4 cifre: dipende da quanti errori ha fatto. Fattelo dire e scrivilo qui.");
       };
     };
     return disegna();

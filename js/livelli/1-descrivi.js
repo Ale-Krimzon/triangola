@@ -1,10 +1,15 @@
 // Sezione 1 · Prova finale «Descrivi il paesaggio» (in coppia)
 // L'esploratore vede 6 oggetti intorno a sé e dice dove sono («la mucca è a sud-ovest»).
 // Il navigatore li mette sulla rosa dei venti. Con almeno 5 giusti su 6: distintivo.
+//
+// Lo stesso gioco serve anche alla sezione 2 («Descrivi il paesaggio, con la bussola»):
+// lì il panorama non ha il nastro con le lettere e l'esploratore usa la bussola.
+// Vedi descrivi(el, api, {prefisso, conBussola, etichetta}).
 
 import {generatore} from "../motore/caso.js";
 import {DIREZIONI, perGradi, punto} from "../motore/direzioni.js";
 import {creaPanorama} from "../motore/panorama.js";
+import {scenaConBussola} from "../motore/bussola.js";
 import {rosaSvg} from "../motore/rosa.js";
 
 const TIPI = [
@@ -12,26 +17,28 @@ const TIPI = [
   {icona: "🏰", nome: "castello"}, {icona: "⛲", nome: "fontana"}, {icona: "🐄", nome: "mucca"},
 ];
 
-export function scena(codice){
-  const r = generatore(`1.p-${codice}`);
+export function scena(codice, prefisso = "1.p"){
+  const r = generatore(`${prefisso}-${codice}`);
   const dirs = r.mescola(DIREZIONI).slice(0, 6);
   return {oggetti: TIPI.map((t, k) => ({id: k, ...t, gradi: dirs[k].gradi})), inizio: r.intero(360)};
 }
 
-export function avvia(el, api){
-  const {oggetti, inizio} = scena(api.codice);
+export const avvia = (el, api) => descrivi(el, api);
+
+export function descrivi(el, api, {prefisso = "1.p", conBussola = false, etichetta = "Prova finale"} = {}){
+  const {oggetti, inizio} = scena(api.codice, prefisso);
 
   if (api.ruolo === "esp"){
     el.innerHTML = `<div class="missione">
-        <div class="quiz-testa"><span>Prova finale</span><span>Codice ${api.codice}</span></div>
-        <p class="domanda">Guardati intorno: ci sono <b>6 cose</b>. Di' al navigatore dove si trova ognuna, per esempio «la mucca è a sud-ovest».</p>
+        <div class="quiz-testa"><span>${etichetta}</span><span>Codice ${api.codice}</span></div>
+        <p class="domanda">Guardati intorno: ci sono <b>6 cose</b>. ${conBussola ? "Usa la <b>bussola</b> per dire" : "Di'"} al navigatore dove si trova ognuna, per esempio «la mucca è a sud-ovest».</p>
+        ${conBussola ? `<p class="hint">Girati verso un oggetto, gira la ghiera finché la punta rossa è nella casa e leggi la lettera sull'indice.</p>` : ""}
         <div id="pano"></div>
-        <p class="hint">Quando il navigatore ha controllato, vi dirà il risultato.</p>
-        <div class="row centro-row"><button class="btn primario" id="vinto">🏅 Il navigatore dice che abbiamo vinto</button><button class="btn" id="riprova">Non ancora: riproviamo</button></div>
+        <div id="risultato"></div>
       </div>`;
-    creaPanorama(el.querySelector("#pano"), {oggetti, seme: `1.p-${api.codice}`, inizio});
-    el.querySelector("#vinto").onclick = () => api.fine({stelle: 3, superato: true, messaggio: "Avete descritto il paesaggio insieme."});
-    el.querySelector("#riprova").onclick = () => api.fine({stelle: 0, superato: false, messaggio: "Riprovate con un nuovo codice."});
+    if (conBussola) scenaConBussola(el.querySelector("#pano"), generatore(`${prefisso}-${api.codice}-vista`), {oggetti});
+    else creaPanorama(el.querySelector("#pano"), {oggetti, seme: `${prefisso}-${api.codice}`, inizio});
+    api.chiediRisultato(el.querySelector("#risultato"), "Quando il navigatore ha controllato, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.");
     return;
   }
 
@@ -49,7 +56,7 @@ export function avvia(el, api){
     }
     const vassoio = oggetti.filter(o => dove(o.id) === null);
     el.innerHTML = `<div class="missione">
-        <div class="quiz-testa"><span>Prova finale</span><span>Codice ${api.codice}</span></div>
+        <div class="quiz-testa"><span>${etichetta}</span><span>Codice ${api.codice}</span></div>
         <p class="domanda">${controllato ? "Ecco come è andata." : "L'esploratore ti dice dove sono le cose. <b>Tocca un oggetto</b> e poi <b>il posto</b> sulla rosa."}</p>
         ${controllato ? "" : `<div class="vassoio">${vassoio.map(o => `<button class="pezzo${scelto === o.id ? " scelto" : ""}" data-id="${o.id}" aria-label="${o.nome}">${o.icona}</button>`).join("") || `<span class="hint">Tutti al loro posto!</span>`}</div>`}
         <div id="rosa">${rosaSvg({oggetti: messi, posti: !controllato, extra, centro: "🧭"})}</div>
@@ -63,7 +70,7 @@ export function avvia(el, api){
       el.querySelector("#esito").innerHTML = `<div class="msg ${giusti >= 5 ? "bene" : "avviso"}">${giusti} oggetti giusti su 6.${giusti < 6 ? " Da correggere: " + oggetti.filter(o => dove(o.id) !== o.gradi).map(o => `${o.icona} andava a ${perGradi(o.gradi).nome}`).join(", ") + "." : ""}</div>`;
       el.querySelector("#continua").onclick = () => {
         const stelle = giusti === 6 ? 3 : giusti === 5 ? 2 : giusti === 4 ? 1 : 0;
-        api.fine({stelle, superato: giusti >= 5, messaggio: `${giusti} oggetti giusti su 6.${giusti >= 5 ? " Dite all'esploratore che avete vinto!" : " Ne servono almeno 5."}`});
+        api.fine({stelle, superato: giusti >= 5, messaggio: `${giusti} oggetti giusti su 6.${giusti >= 5 ? "" : " Ne servono almeno 5."}`});
       };
       return;
     }

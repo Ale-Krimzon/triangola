@@ -450,6 +450,34 @@ a.riga:hover {
   filter: grayscale(1);
   opacity: 0.3;
 }
+/* codice risultato: chi sa com'è andata lo mostra, l'altro lo scrive */
+.codice-risultato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 14px auto;
+  padding: 10px 16px;
+  max-width: 320px;
+  border: 2px dashed var(--accento);
+  border-radius: 12px;
+  background: #fff6ee;
+}
+.codice-risultato b {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 2.2rem;
+  letter-spacing: 0.25em;
+}
+.chiedi-risultato {
+  background: #fff6ee;
+  border: 2px dashed var(--accento);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.chiedi-risultato .codice-riga {
+  justify-content: center;
+}
 .stelle {
   font-size: 0.95rem;
   white-space: nowrap;
@@ -622,4 +650,94 @@ button.link {
     width: 100%;
     justify-content: flex-start;
   }
+}
+
+/* ---------- sezione 2: la bussola ---------- */
+.bussola-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.bussola-grande {
+  max-width: 230px;
+  margin: 0 auto;
+}
+.bussola-svg .parte {
+  cursor: pointer;
+}
+.bussola-svg .parte:hover {
+  filter: brightness(1.12);
+}
+/* panorama sopra, bussola sotto (accanto, se lo schermo è largo) */
+.con-bussola {
+  display: grid;
+  gap: 8px;
+}
+.cb-bussola .bussola-box {
+  max-width: 190px;
+  margin: 0 auto;
+}
+@media (min-width: 720px) {
+  .con-bussola {
+    grid-template-columns: 1fr 200px;
+    align-items: center;
+  }
+}
+.bussola-giro {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.bussola-giro .btn {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+}
+.bloccato {
+  pointer-events: none;
+}
+.scelte.colonna {
+  grid-template-columns: 1fr;
+}
+.scelte.colonna .btn.scelta {
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+}
+.scelte.lettere {
+  grid-template-columns: repeat(4, 1fr);
+}
+.scena-fidi {
+  font-size: 3rem;
+  text-align: center;
+  background: #eaf3e2;
+  border-radius: 12px;
+  padding: 10px;
+  letter-spacing: 0.1em;
+}
+.rosa-svg.piccola {
+  max-width: 220px;
+}
+.parola {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.casella {
+  width: 38px;
+  height: 44px;
+  border: 2px solid var(--linea);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: ui-monospace, Menlo, monospace;
+  background: #fff;
+}
+.casella.piena {
+  border-color: var(--verde);
+  background: #e6f3ea;
 }
