@@ -7,6 +7,10 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 - Aggiustamento Triangola! nome progetto
 - Inserimento Contributing.md
+- **Nuova sezione 2 «La bussola»**: com'è fatta, come si tiene, le direzioni a lettere (livelli in preparazione). Il percorso passa da 12 a 13 sezioni: la vecchia «La bussola» diventa la sezione 3 «L'azimut» e le altre scalano di uno; l'Approfondimento è ora la sezione 13.
+- La fermata consigliata per i lupetti è dopo la nuova sezione 2.
+- I progressi già salvati sul telefono vengono spostati da soli alla nuova numerazione.
+- Giochi in coppia: a fine partita il telefono che conosce il risultato mostra un **codice risultato** di 4 cifre; il compagno lo scrive sul suo telefono e ottiene le stesse stelle. Nessuno può più segnarsi il livello da solo.
 
 ## 0.2.4 - 14 dicembre 2026
 

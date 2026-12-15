@@ -26,12 +26,10 @@ export function avvia(el, api){
         <div class="quiz-testa"><span>Prova finale</span><span>Codice ${api.codice}</span></div>
         <p class="domanda">Guardati intorno: ci sono <b>6 cose</b>. Di' al navigatore dove si trova ognuna, per esempio «la mucca è a sud-ovest».</p>
         <div id="pano"></div>
-        <p class="hint">Quando il navigatore ha controllato, vi dirà il risultato.</p>
-        <div class="row centro-row"><button class="btn primario" id="vinto">🏅 Il navigatore dice che abbiamo vinto</button><button class="btn" id="riprova">Non ancora: riproviamo</button></div>
+        <div id="risultato"></div>
       </div>`;
     creaPanorama(el.querySelector("#pano"), {oggetti, seme: `1.p-${api.codice}`, inizio});
-    el.querySelector("#vinto").onclick = () => api.fine({stelle: 3, superato: true, messaggio: "Avete descritto il paesaggio insieme."});
-    el.querySelector("#riprova").onclick = () => api.fine({stelle: 0, superato: false, messaggio: "Riprovate con un nuovo codice."});
+    api.chiediRisultato(el.querySelector("#risultato"), "Quando il navigatore ha controllato, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.");
     return;
   }
 
@@ -63,7 +61,7 @@ export function avvia(el, api){
       el.querySelector("#esito").innerHTML = `<div class="msg ${giusti >= 5 ? "bene" : "avviso"}">${giusti} oggetti giusti su 6.${giusti < 6 ? " Da correggere: " + oggetti.filter(o => dove(o.id) !== o.gradi).map(o => `${o.icona} andava a ${perGradi(o.gradi).nome}`).join(", ") + "." : ""}</div>`;
       el.querySelector("#continua").onclick = () => {
         const stelle = giusti === 6 ? 3 : giusti === 5 ? 2 : giusti === 4 ? 1 : 0;
-        api.fine({stelle, superato: giusti >= 5, messaggio: `${giusti} oggetti giusti su 6.${giusti >= 5 ? " Dite all'esploratore che avete vinto!" : " Ne servono almeno 5."}`});
+        api.fine({stelle, superato: giusti >= 5, messaggio: `${giusti} oggetti giusti su 6.${giusti >= 5 ? "" : " Ne servono almeno 5."}`});
       };
       return;
     }

@@ -50,7 +50,7 @@ export function pannelloSviluppo(el, ridisegna){
   el.querySelectorAll("[data-az]").forEach(b => b.onclick = () => {
     const az = b.dataset.az;
     if (az === "sblocca"){
-      // tutte le prove finali (sezioni completate) + i livelli della sezione 12: si apre tutto
+      // tutte le prove finali (sezioni completate) + i livelli della sezione speciale: si apre tutto
       for (const s of SEZIONI) for (const l of s.livelli) if (l.tipo === "prova" || s.bloccata) PR.segnaLivello(l.id, true, 3);
       msg("Tutte le sezioni e tutti i livelli sono sbloccati.");
     } else if (az === "tutto"){
