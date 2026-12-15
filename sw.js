@@ -38,6 +38,8 @@ const FILE = [
   'assets/icona-192.png',
   'assets/icona-512.png',
   'assets/teoria/terra-campo-magnetico.svg',
+  'assets/teoria/bussola-rosso-fuori.svg',
+  'assets/teoria/bussola-rosso-nella-casa.svg',
   'prototipo/index.html',
 ];
 
