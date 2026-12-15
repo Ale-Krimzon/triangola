@@ -28,6 +28,7 @@ const FILE = [
   'assets/icona.svg',
   'assets/icona-192.png',
   'assets/icona-512.png',
+  'assets/teoria/terra-campo-magnetico.svg',
   'prototipo/index.html',
 ];
 

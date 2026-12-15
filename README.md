@@ -6,12 +6,12 @@ Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti
 
 Il percorso è diviso in **12 sezioni a difficoltà crescente**. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
-| Fascia | Sezioni |
-| --- | --- |
-| Dai lupetti in su | 1 · Nord, sud, est, ovest — 2 · La bussola — 3 · La carta |
-| Reparto | 4 · Orientare la carta — 5 · Marciare all'azimut — 6 · Triangolazione — 7 · Intersezione in avanti — 8 · Missione completa |
-| Reparto avanzato, noviziato e clan | 9 · Altimetria — 10 · Tecniche da esperti — 11 · Preparare un'uscita |
-| Sezione speciale (si sblocca giocando) | 12 · Approfondimento: declinazione, coordinate, UTM, datum, GPS |
+| Fascia                                 | Sezioni                                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola — 3 · La carta                                                                  |
+| Reparto                                | 4 · Orientare la carta — 5 · Marciare all'azimut — 6 · Triangolazione — 7 · Intersezione in avanti — 8 · Missione completa |
+| Reparto avanzato, noviziato e clan     | 9 · Altimetria — 10 · Tecniche da esperti — 11 · Preparare un'uscita                                                       |
+| Sezione speciale (si sblocca giocando) | 12 · Approfondimento: declinazione, coordinate, UTM, datum, GPS                                                            |
 
 ## Principi
 
@@ -22,7 +22,7 @@ Il percorso è diviso in **12 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.2.2**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.2.5**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli.
 - Le missioni delle sezioni 4–8 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
@@ -32,7 +32,7 @@ Versione **0.2.2**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG
 
 Il sito usa moduli JavaScript, che i browser non caricano aprendo `index.html` con doppio clic. Serve un piccolo server locale:
 
-- **VS Code**: installa l'estensione *Live Server*, poi tasto destro su `index.html` → *Open with Live Server*.
+- **VS Code**: installa l'estensione _Live Server_, poi tasto destro su `index.html` → _Open with Live Server_.
 - **Oppure da terminale**, nella cartella del progetto: `python -m http.server 8000` e apri `http://localhost:8000`.
 
 ## Struttura
@@ -78,6 +78,8 @@ GitHub Pages pubblica da `main`. Chi ha già il sito vedrà l'avviso «È dispon
 ## Commenti e idee
 
 Dal sito, pulsante **💬 Dicci la tua**: apre un modulo anonimo.
+
+Vuoi correggere un testo o aggiungere qualcosa? Leggi [CONTRIBUTING.md](CONTRIBUTING.md): fork, pull request verso `develop` e le poche regole del progetto.
 
 ## Licenze
 
