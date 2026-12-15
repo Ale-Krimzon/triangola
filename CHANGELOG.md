@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.2.5 - In preparazione
+
+- Aggiustamento Triangola! nome progetto
+- Inserimento Contributing.md
+
 ## 0.2.4 - 14 dicembre 2026
 
 - Aggiunta missione di Triangola! nella home e nelle info
