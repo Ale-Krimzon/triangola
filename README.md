@@ -79,6 +79,8 @@ GitHub Pages pubblica da `main`. Chi ha già il sito vedrà l'avviso «È dispon
 
 Dal sito, pulsante **💬 Dicci la tua**: apre un modulo anonimo.
 
+Vuoi correggere un testo o aggiungere qualcosa? Leggi [CONTRIBUTING.md](CONTRIBUTING.md): fork, pull request verso `develop` e le poche regole del progetto.
+
 ## Licenze
 
 - **Codice**: [MIT](LICENSE).
