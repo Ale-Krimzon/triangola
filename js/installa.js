@@ -18,6 +18,7 @@ const inApp = () =>
 // Installata = aperta ora come app, oppure ricordato da una volta precedente su questo dispositivo
 const giaInstallata = () => inApp() || leggi().installata === true;
 function ricordaInstallata(){ const s = leggi(); s.installata = true; scrivi(s); }
+function dimenticaInstallata(){ const s = leggi(); if (s.installata){ delete s.installata; scrivi(s); } }
 
 const suIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // iPad che si presenta come Mac
@@ -85,19 +86,22 @@ function mostra(tipo, forza){
 
 export async function avviaInstallazione(){
   if (inApp()){ ricordaInstallata(); return; }
+  // Browser che offrono l'installazione: salvo l'invito e mostro la nostra finestra.
+  // Il browser manda questo evento solo se l'app NON è installata: quindi, se arriva,
+  // vuol dire che chi gioca l'ha disinstallata e dimentichiamo di averla vista installata.
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    invito = e;
+    dimenticaInstallata();
+    pulsante(true);
+    setTimeout(() => mostra("prompt"), 1200);
+  });
+  window.addEventListener("appinstalled", () => { ricordaInstallata(); chiudi(null); pulsante(false); });
   if (giaInstallata()) return;
   // Chrome per Android: chiede al sistema se la nostra app è già installata
   if (navigator.getInstalledRelatedApps){
     try { if ((await navigator.getInstalledRelatedApps()).length){ ricordaInstallata(); return; } } catch(e){}
   }
-  // Browser che offrono l'installazione: salvo l'invito e mostro la nostra finestra
-  window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault();
-    invito = e;
-    pulsante(true);
-    setTimeout(() => mostra("prompt"), 1200);
-  });
-  window.addEventListener("appinstalled", () => { ricordaInstallata(); chiudi(null); pulsante(false); });
   // iPhone / iPad: nessun evento e nessun modo di sapere se è già installata:
   // solo la finestra con le istruzioni (una volta), niente pulsante fisso
   if (suIOS()) setTimeout(() => mostra("ios"), 1500);

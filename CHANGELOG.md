@@ -3,7 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.3.2 - 15 dicembre 2026
+## 0.3.3 — in preparazione
+
+- Dopo aver disinstallato l'app, il sito propone di nuovo «📲 Installa»: prima ricordava che era stata installata e non lo mostrava più.
+
+## 0.3.2 — 15 dicembre 2026
 
 - «Le parti della bussola»: l'ago è un po' girato, così la freccia di orientamento («casa») si vede e si può toccare.
 - «Il messaggio segreto»: il navigatore vede a che lettera è arrivato e un avviso quando la direzione è la stessa di prima.
