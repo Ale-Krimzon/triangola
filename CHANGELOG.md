@@ -3,11 +3,14 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.3.2 - 15 dicembre 2026
+
+- «Le parti della bussola»: l'ago è un po' girato, così la freccia di orientamento («casa») si vede e si può toccare.
+- «Il messaggio segreto»: il navigatore vede a che lettera è arrivato e un avviso quando la direzione è la stessa di prima.
+
 ## 0.3.1 — 15 dicembre 2026
 
 - Teoria della sezione 2 completa: a cosa serve ogni parte, come si tiene la bussola, cosa la inganna, «il rosso nella casa» con due disegni, come si gioca senza il nastro delle direzioni e un'attività per i capi con la bussola vera.
-- «Le parti della bussola»: l'ago è un po' girato, così la freccia di orientamento («casa») si vede e si può toccare.
-- «Il messaggio segreto»: il navigatore vede a che lettera è arrivato e un avviso quando la direzione è la stessa di prima.
 
 ## 0.3.0 — 15 dicembre 2026
 
