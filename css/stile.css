@@ -757,3 +757,17 @@ button.link {
   max-width: 100%;
   height: auto;
 }
+/* messaggio segreto: si vede bene che si è passati alla lettera successiva */
+.casella.attuale {
+  border-color: var(--accento);
+  background: #fff6ee;
+  color: var(--accento);
+}
+.nuova-lettera {
+  animation: lampo 0.5s ease-out;
+}
+@keyframes lampo {
+  from {
+    background: #ffe9b8;
+  }
+}
