@@ -55,6 +55,27 @@ function frecceNord(X, D, cx, cy){
   return s;
 }
 
+// Il goniometro trasparente centrato in c (coordinate della carta): tacche ogni 10°, numeri ogni 30°,
+// 0° = lato alto della griglia. Sopra, la freccia rossa del nord (a X gradi) e, se c'è declinazione,
+// quella blu tratteggiata del nord magnetico (a X + D). verso: il punto toccato (linea arancione).
+function goniometroSvg(c, X, D, verso){
+  const R = 78, cx = c.x, cy = -c.y;
+  let s = `<g pointer-events="none"><circle cx="${f(cx)}" cy="${f(cy)}" r="${R}" fill="#fff" fill-opacity=".6" stroke="#26241f"/>`;
+  for (let a = 0; a < 360; a += 10){
+    const w = v(a), l = a % 30 ? 5 : 10;
+    s += `<line x1="${f(cx + w.x * R)}" y1="${f(cy - w.y * R)}" x2="${f(cx + w.x * (R - l))}" y2="${f(cy - w.y * (R - l))}" stroke="#26241f" stroke-width="${a % 30 ? .6 : 1}"/>`;
+    if (a % 30 === 0) s += `<text x="${f(cx + w.x * (R - 19))}" y="${f(cy - w.y * (R - 19) + 3.5)}" font-size="9.5" text-anchor="middle" fill="#26241f">${a}</text>`;
+  }
+  s += `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx)}" y2="${f(cy - R)}" stroke="#26241f" stroke-dasharray="3 3"/>`;
+  const freccia = (ang, colore, tratt, nome) => { const w = v(ang); return `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx + w.x * (R + 6))}" y2="${f(cy - w.y * (R + 6))}" stroke="${colore}" stroke-width="2.4" ${tratt ? `stroke-dasharray="5 3"` : ""}/><text x="${f(cx + w.x * (R + 16))}" y="${f(cy - w.y * (R + 16) + 4)}" font-size="11" font-weight="700" text-anchor="middle" fill="${colore}">${nome}</text>`; };
+  s += freccia(X, "#c62828", false, "N");
+  if (D) s += freccia(X + D, "#1f6fb3", true, "NM");
+  if (verso){
+    s += `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(verso.x)}" y2="${f(-verso.y)}" stroke="#c9581f" stroke-width="2.5"/><circle cx="${f(verso.x)}" cy="${f(-verso.y)}" r="5" fill="#c9581f"/>`;
+  }
+  return s + `<circle cx="${f(cx)}" cy="${f(cy)}" r="3" fill="#26241f"/></g>`;
+}
+
 // La carta di un bivio. goniometro: un punto {x, y} toccato → linea e angolo dal bivio.
 // evidenzia: id del sentiero da colorare; meridiani: linee blu parallele al nord.
 export function bivioSvg(b, {goniometro = null, meridiani = false, evidenzia = null, meta = true} = {}){
@@ -76,13 +97,10 @@ export function bivioSvg(b, {goniometro = null, meridiani = false, evidenzia = n
     }
   }
   s += `</g><circle cx="0" cy="0" r="6" fill="#26241f"/><text x="10" y="-8" font-size="11" font-weight="700" fill="#26241f">bivio</text>`;
-  if (goniometro){
-    const g = angoloGriglia({x: 0, y: 0}, goniometro), R = 60;
-    s += `<g pointer-events="none"><circle cx="0" cy="0" r="${R}" fill="#fff" fill-opacity=".5" stroke="#26241f"/>`;
-    for (let a = 0; a < 360; a += 30){ const w = v(a); s += `<line x1="${f(w.x * R)}" y1="${f(-w.y * R)}" x2="${f(w.x * (R - 8))}" y2="${f(-w.y * (R - 8))}" stroke="#26241f"/><text x="${f(w.x * (R - 18))}" y="${f(-w.y * (R - 18) + 4)}" font-size="9" text-anchor="middle">${a}</text>`; }
-    s += `<line x1="0" y1="0" x2="0" y2="${-R}" stroke="#26241f" stroke-dasharray="3 3"/><line x1="0" y1="0" x2="${f(goniometro.x)}" y2="${f(-goniometro.y)}" stroke="#c9581f" stroke-width="2.5"/><circle cx="${f(goniometro.x)}" cy="${f(-goniometro.y)}" r="5" fill="#c9581f"/></g>`;
-    s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla griglia ${tre(g)}°</text>`;
-  }
+  // il goniometro è sempre sul bivio, con la freccia del nord: si legge X senza indovinare
+  s += goniometroSvg({x: 0, y: 0}, b.X, b.D, goniometro);
+  if (goniometro) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla griglia ${tre(angoloGriglia({x: 0, y: 0}, goniometro))}°</text>`;
+  else s += `<text x="180" y="214" font-size="12" text-anchor="end" fill="#26241f">Tocca lungo il sentiero per misurare</text>`;
   s += frecceNord(b.X, b.D, 158, -150);
   if (b.D) s += `<text x="-178" y="198" font-size="12" font-weight="700" fill="#1f6fb3">Declinazione ${Math.abs(b.D)}° ${b.D > 0 ? "E" : "O"}</text>`;
   return s + `</svg>`;
@@ -129,11 +147,8 @@ export function reteSvg(rete, {goniometro = null, segni = [], evidenzia = null} 
   for (const g of segni) s += `<text x="${f(g.x)}" y="${f(-g.y + 8)}" font-size="22" text-anchor="middle">${g.testo}</text>`;
   if (goniometro && goniometro.a){
     const a = goniometro.a, b = goniometro.b;
-    s += `<circle cx="${f(a.x)}" cy="${f(-a.y)}" r="5" fill="#c9581f"/>`;
-    if (b){
-      s += `<line x1="${f(a.x)}" y1="${f(-a.y)}" x2="${f(b.x)}" y2="${f(-b.y)}" stroke="#c9581f" stroke-width="2.5"/><circle cx="${f(b.x)}" cy="${f(-b.y)}" r="5" fill="#c9581f"/>`;
-      s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla griglia ${tre(angoloGriglia(a, b))}°</text>`;
-    }
+    s += goniometroSvg(a, rete.X, rete.D, b);
+    if (b) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla griglia ${tre(angoloGriglia(a, b))}°</text>`;
   }
   s += frecceNord(rete.X, rete.D, 158, -150);
   if (rete.D) s += `<text x="-178" y="198" font-size="12" font-weight="700" fill="#1f6fb3">Declinazione ${Math.abs(rete.D)}° ${rete.D > 0 ? "E" : "O"}</text>`;
