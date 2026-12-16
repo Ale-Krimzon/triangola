@@ -11,16 +11,20 @@
 //     nascosta    true: il navigatore NON sa da dove parte l'esploratore (sezione 8)
 //     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
 //     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
-//     prova       {tratti, urti}: limiti per superare la prova finale
+//     prova       {tratti, urti, minuti}: limiti per superare la prova finale
+//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 11)
+//     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
+//                 in centimetri (sezione 10)
+//     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
 
 import {generatore} from "../motore/caso.js";
 import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
 
-export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null}){
+export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null, declinazione = false, scala = false, lontana = 8}){
   const r = generatore(`${prefisso}-${codice}`);
   for (let t = 0; t < 200; t++){
-    const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : 8});
+    const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : lontana, declinazione});
     if (aggira){
       // un lago di due celle proprio a metà della linea dritta, e niente altro in mezzo
       const m = {x: (campo.partenza.x + campo.bandiera.x) / 2, y: (campo.partenza.y + campo.bandiera.y) / 2};
@@ -44,7 +48,7 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
       const k = trattiMinimi(campo, campo.partenza, campo.bandiera);
       if (k < tratti[0] || k > tratti[1]) continue;
     }
-    return {campo, minimo, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10};
+    return {campo, minimo, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10, scala: scala ? r.scegli([5000, 10000, 20000]) : null};
   }
   throw new Error("Missione non generata");
 }
@@ -70,17 +74,23 @@ function latoLibero(campo, colpo, celle, lato){
 
 export function missioneCampo(el, api, opz){
   const {passi = false, nascosta = false, prova = null, istruzioniNav = "", istruzioniEsp = "", titolo = ""} = opz;
-  const {campo, minimo, passo, inizio} = scenaCampo(api.codice, opz);
+  const {campo, minimo, passo, inizio, scala} = scenaCampo(api.codice, opz);
+  const D = campo.D;
+  const avvisoNord = campo.X
+    ? `⚠️ Su questa carta la freccia del nord non punta verso il lato alto: guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
+    : `Su questa carta il nord è in alto: l'angolo sulla griglia è già l'azimut.`;
+  const avvisoD = D ? ` 🧭 Declinazione <b>${Math.abs(D)}° ${D > 0 ? "est" : "ovest"}</b>: la bussola segna il nord magnetico. Azimut per la bussola = azimut della carta ${D > 0 ? `− ${D}` : `+ ${-D}`}; e al contrario, quello che legge l'esploratore ${D > 0 ? `+ ${D}` : `− ${-D}`}.` : "";
+  const avvisoScala = scala ? ` 📏 Scala <b>1:${scala.toLocaleString("it-IT")}</b>: 1 cm sulla carta = ${scala / 100} m sul terreno. Il goniometro misura in centimetri.` : "";
 
   if (api.ruolo === "nav"){
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
         <p class="domanda">${istruzioniNav}</p>
-        ${campo.X ? `<p class="hint">⚠️ Su questa carta la freccia del nord non punta verso il lato alto: guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.</p>` : `<p class="hint">Su questa carta il nord è in alto: l'angolo sulla griglia è già l'azimut.</p>`}
+        <p class="hint">${avvisoNord}${avvisoD}${avvisoScala}</p>
         <div class="nav-carta"></div>
         <div id="risultato"></div>
       </div>`;
-    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta});
+    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta, scala});
     return api.chiediRisultato(el.querySelector("#risultato"), "Quando l'esploratore arriva alla bandiera, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.");
   }
 
@@ -88,15 +98,29 @@ export function missioneCampo(el, api, opz){
       <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
       <p class="domanda">${istruzioniEsp}</p>
       <p class="hint">Per camminare: metti l'azimut sulla ghiera, girati finché il rosso è nella casa, poi scrivi ${passi ? "i doppi passi" : "i metri"} e premi OK.</p>
+      ${prova && prova.minuti ? `<p class="centro tempo-box">⏱️ Tempo: <b class="tempo">0:00</b> su ${prova.minuti}:00</p>` : ""}
       <div class="esp-marcia"></div>
     </div>`;
+  const inizioOra = Date.now();
+  const minuti = () => (Date.now() - inizioOra) / 60000;
+  const fmt = m => `${Math.floor(m)}:${String(Math.floor(m * 60) % 60).padStart(2, "0")}`;
+  if (prova && prova.minuti){
+    const orologio = setInterval(() => {
+      const t = el.querySelector(".tempo");
+      if (!t){ clearInterval(orologio); return; }
+      t.textContent = fmt(minuti());
+      t.classList.toggle("oltre", minuti() > prova.minuti);
+    }, 1000);
+  }
   marciaEsploratore(el.querySelector(".esp-marcia"), campo, {seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
     const rapporto = metri / minimo;
     let stelle = rapporto <= 1.3 && urti <= 1 ? 3 : rapporto <= 1.8 && urti <= 3 ? 2 : 1;
     let superato = true, extra = "";
     if (prova){
-      superato = tratti <= prova.tratti && urti <= prova.urti;
-      if (!superato){ stelle = 0; extra = ` Per la prova servono al massimo ${prova.tratti} tratti e ${prova.urti} ${prova.urti === 1 ? "urto" : "urti"}.`; }
+      const m = minuti();
+      superato = tratti <= (prova.tratti ?? Infinity) && urti <= (prova.urti ?? Infinity) && (!prova.minuti || m <= prova.minuti);
+      if (prova.minuti) extra += ` Tempo: <b>${fmt(m)}</b>.`;
+      if (!superato){ stelle = 0; extra += ` Per la prova servono ${[prova.tratti != null ? `al massimo ${prova.tratti} tratti` : "", prova.urti != null ? `al massimo ${prova.urti} ${prova.urti === 1 ? "urto" : "urti"}` : "", prova.minuti ? `al massimo ${prova.minuti} minuti` : ""].filter(Boolean).join(", ")}.`; }
     }
     api.fine({stelle, superato, messaggio: `Bandiera raggiunta in <b>${tratti} ${tratti === 1 ? "tratto" : "tratti"}</b>, con ${urti} ${urti === 1 ? "urto" : "urti"} e ${Math.round(metri)} m di cammino (la strada più corta era di circa ${Math.round(minimo / 10) * 10} m).${extra}`});
   }});

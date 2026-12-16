@@ -1046,3 +1046,29 @@ button.link {
 .m-diario .m-urto {
   color: #b23b1e;
 }
+
+/* Sezioni 9–12 */
+.spostarsi-box,
+.bivio-box,
+.figura-quiz {
+  max-width: 420px;
+  margin: 0 auto 8px;
+}
+.spostarsi-svg,
+.bivio-svg,
+.tre-nord-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.figura-quiz .tre-nord-svg {
+  max-width: 280px;
+  margin: 0 auto;
+}
+.bivio-box {
+  cursor: crosshair;
+}
+.tempo-box .tempo.oltre {
+  color: #b23b1e;
+}

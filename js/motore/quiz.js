@@ -44,3 +44,20 @@ export function eseguiQuiz(el, api, {domande, minimo}){
 
   mostra();
 }
+
+// Una domanda a scelta: {testo, figura?, opzioni: [{t, ok?}], spiega}. Le opzioni vengono mescolate con r.
+export function domandaScelta(r, {testo, figura = "", opzioni, spiega}){
+  const ordine = r.mescola(opzioni);
+  return {
+    testo,
+    disegna(corpo, rispondi){
+      corpo.innerHTML = `${figura ? `<div class="figura-quiz">${figura}</div>` : ""}<div class="scelte colonna">${ordine.map((o, i) => `<button class="btn scelta" data-i="${i}">${o.t}</button>`).join("")}</div>`;
+      corpo.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+        const o = ordine[Number(b.dataset.i)];
+        corpo.querySelectorAll("[data-i]").forEach(x => x.classList.toggle("giusta", !!ordine[Number(x.dataset.i)].ok));
+        b.classList.add(o.ok ? "giusta" : "sbagliata");
+        rispondi(!!o.ok, spiega);
+      });
+    },
+  };
+}

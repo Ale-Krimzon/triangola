@@ -3,6 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.8.0 — 16 dicembre 2026
+
+Il percorso del **reparto è completo**: si gioca fino alla sezione 12. Per ora tutto è disegnato; le carte vere arriveranno più avanti.
+
+- **Sezione 9 «Dov'è quella cosa? L'intersezione in avanti»**: teoria; allenamento «Quanto spostarsi?» (da quale punto conviene il secondo rilievo); missione «Caccia alla bandiera»: l'esploratore vede la bandiera da lontano e ne rileva l'azimut, il navigatore traccia le rette dai punti noti e segna 🚩 dove si incrociano; prova finale con due soli azimut ed errore sotto i 25 m.
+- **Sezione 10 «Missione completa»**: teoria con una missione raccontata passo per passo e la scala della carta; tre missioni con tutto insieme (partenza sconosciuta, freccia ruotata, doppi passi e carta con la scala scritta: il goniometro misura in centimetri); la prova finale si fa entro 30 minuti, con il tempo che scorre sul telefono dell'esploratore.
+- **Sezione 11 «I tre nord: la declinazione magnetica»**: teoria con i tre nord; allenamenti «Quale nord?», «Aggiungi o togli» e «Quando si può trascurare?» (1° su 1 km ≈ 17 m); missione e prova con la declinazione: la bussola dell'esploratore segna il nord magnetico e sotto la carta del navigatore ci sono la freccia NM e il valore della declinazione (nel gioco più grande che in Italia, apposta).
+- **Sezione 12 «Tecniche con bussola e carta»**: teoria con i due metodi del bivio (l'azimut del sentiero, la bussola lungo il sentiero) e la loro correzione per la declinazione; allenamenti «L'azimut del sentiero» e «La bussola lungo il sentiero» (vista dall'alto: si orienta la carta e si tocca il sentiero vero); missioni «Al bivio» (l'esploratore vede i sentieri nel paesaggio e tocca quello giusto) e «Che sentiero sto facendo?»; prova finale con quattro bivi di fila.
+- Nel paesaggio compaiono i sentieri, che si possono toccare; la bussola può segnare il nord magnetico.
+- Riferimenti alle sezioni sistemati dopo la nuova numerazione (l'Approfondimento è la sezione 18).
+
 ## 0.7.0 — 16 dicembre 2026
 
 - **Il percorso passa da 14 a 18 sezioni.** Le sezioni 1–10 restano dove sono. Nuove sezioni (per ora con i livelli «in preparazione»):
