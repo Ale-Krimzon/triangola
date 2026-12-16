@@ -81,6 +81,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
       <div class="m-scena"></div>
       <p class="m-davanti" aria-live="polite"></p>
       <div class="m-esito" aria-live="polite"></div>
+      <details class="m-diario" hidden><summary>📋 I tuoi tratti</summary><ol></ol></details>
       <p class="centro m-domanda">${passo ? `Quanti <b>doppi passi</b>? (Il tuo doppio passo è <b>${passo.toLocaleString("it-IT")} m</b>.)` : "Quanti <b>metri</b> cammini dritto davanti a te?"}</p>
       <div class="tastiera-box"></div>
     </div>`;
@@ -110,12 +111,22 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     let msg = `🚶 Hai camminato verso ${tre(dir)}° per ${Math.round(ris.fatti)} m${passo ? ` (${n} doppi passi)` : ""}.`;
     if (ris.urto) msg = `🛑 Ti sei fermato dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""}: davanti c'è ${ris.urto === "bordo" ? "il recinto del campo" : OSTACOLI[ris.urto].nome}. Dillo al navigatore.`;
     if (linea){
-      const scarto = Math.abs(((dir - azLinea + 540) % 360) - 180);
-      if (scarto > 60 && scarto < 120 && ++lati % 2 === 0 && !ris.urto){
+      // tratto di lato: a destra (+) o a sinistra (−) della linea. Si dice se si è tornati sulla linea
+      // solo quando si torna dalla parte opposta (i passi di lato si possono fare a pezzi)
+      const rel = ((dir - azLinea + 540) % 360) - 180, scarto = Math.abs(rel), lato = Math.sign(rel);
+      const ritorno = scarto > 60 && scarto < 120 && lati && lato !== lati;
+      if (scarto > 60 && scarto < 120) lati = lato;
+      if (ritorno && !ris.urto){
         const f = fuoriLinea(pos);
         msg += f < 10 ? " 📏 Sei di nuovo sulla linea dritta: quasi esatto!" : f < 30 ? " 📏 Sei vicino alla linea dritta, un po' fuori: pochi passi di differenza." : " 📏 Sei lontano dalla linea dritta: hai rifatto gli stessi passi del primo tratto di lato?";
       }
     }
+    // il diario dei tratti: azimut e distanza, uno per uno
+    const quanto = passo ? `${ris.urto ? Math.round(ris.fatti / passo) : n} doppi passi (${Math.round(ris.fatti)} m)` : `${Math.round(ris.fatti)} m`;
+    const riga = document.createElement("li");
+    riga.innerHTML = `<b>${tre(dir)}°</b> · ${quanto}${ris.urto ? ` <span class="m-urto">🛑 fermato davanti ${ris.urto === "bordo" ? "al recinto" : `a ${OSTACOLI[ris.urto].nome}`}: ne avevi scritti ${n}</span>` : ""}`;
+    $(".m-diario ol").appendChild(riga);
+    $(".m-diario").hidden = false; $(".m-diario").open = true;
     if (mostraPosizione) msg += ` Ora sei nel quadretto ${String.fromCharCode(65 + Math.floor(pos.x / 100))}${Math.floor(pos.y / 100) + 1}.`;
     t.svuota();
     if (d <= 25){

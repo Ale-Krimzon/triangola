@@ -229,7 +229,7 @@ export const SEZIONI = [
   {
     n: 14,
     titolo: 'Approfondimento',
-    breve: 'Declinazione reale, coordinate, UTM, datum, GPS e carta',
+    breve: 'Declinazione reale, coordinate, UTM, datum, GPS e carta, aggiramento avanzato degli ostacoli',
     eta: 'clan',
     bloccata: true,
     apreCon: [10],
@@ -277,6 +277,14 @@ export const SEZIONI = [
         richiede: ['14.4'],
       },
       { id: '14.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['14.5'] },
+      {
+        id: '14.7',
+        tipo: 'missione',
+        titolo: "Aggirare gli ostacoli: punto di mira oltre l'ostacolo, triangolo dei 60°, ostacoli di sbieco",
+        durata: 20,
+        coppia: true,
+        richiede: ['s7'],
+      },
       { id: '14.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['14.6'] },
     ],
   },
