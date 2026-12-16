@@ -9,6 +9,7 @@ const FILE = [
   'manifest.webmanifest',
   'css/stile.css',
   'js/app.js',
+  'js/test.js',
   'js/dati.js',
   'js/progressi.js',
   'js/feedback.js',

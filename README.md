@@ -31,6 +31,7 @@ Versione **0.8.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG
 - **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore.
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
 - **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
+- **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - Per ora tutto è disegnato: niente carte vere (arriveranno più avanti).
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - Gli altri livelli sono in preparazione.
@@ -55,6 +56,7 @@ js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/imp
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»
 js/gioco.js             pagina di gioco: ruolo, codice a 3 cifre, stelline
+js/test.js              test d'ingresso «Da dove parto?»
 js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti,
                         bussola, serie di domande (quiz.js), carte (carta.js, reticolo.js), il campo delle
                         missioni (campo.js, missione.js), bivi e sentieri (sentieri.js)
