@@ -6,6 +6,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 ## 0.8.1 — 16 dicembre 2026
 
 - Riquadro «La freccia del nord di questa carta, sul goniometro»: la scritta sul lato alto della griglia copriva la N quando la freccia era quasi verticale. Ora sotto la griglia c'è la didascalia «0° = lato alto della griglia», che non copre mai la freccia.
+- Teoria della sezione 7: nuovo riquadro sul doppio passo, da misurare su terreni e pendenze diversi per usare il valore adatto a dove si cammina.
 
 ## 0.8.0 — 16 dicembre 2026
 
