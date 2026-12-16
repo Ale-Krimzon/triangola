@@ -16,15 +16,20 @@
 //     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
 //                 in centimetri (sezione 10)
 //     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
+//     rilievo     true o {ripida}: colline e curve di livello (sezioni 13–17)
+//     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
+//     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
+//     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
 
 import {generatore} from "../motore/caso.js";
 import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
 
-export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null, declinazione = false, scala = false, lontana = 8}){
+export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null, declinazione = false, scala = false, lontana = 8, rilievo = false, prepara = null}){
   const r = generatore(`${prefisso}-${codice}`);
   for (let t = 0; t < 200; t++){
-    const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : lontana, declinazione});
+    const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : lontana, declinazione, rilievo});
+    if (prepara && !prepara(campo, r)) continue;
     if (aggira){
       // un lago di due celle proprio a metà della linea dritta, e niente altro in mezzo
       const m = {x: (campo.partenza.x + campo.bandiera.x) / 2, y: (campo.partenza.y + campo.bandiera.y) / 2};
@@ -42,8 +47,10 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
       // il metodo dei 90° deve funzionare almeno da una parte (destra o sinistra), senza altri ostacoli in mezzo
       if (!latoLibero(campo, dritto.pos, [[c, rr], [c2, r2]], 1) && !latoLibero(campo, dritto.pos, [[c, rr], [c2, r2]], -1)) continue;
     }
-    const minimo = strada(campo, campo.partenza, campo.bandiera);
-    if (!isFinite(minimo)) continue;
+    let minimo = 0, ok = true;
+    const giro = campo.tappe ? [campo.partenza, ...campo.tappe] : [campo.partenza, campo.bandiera];
+    for (let i = 0; i + 1 < giro.length && ok; i++){ const d = strada(campo, giro[i], giro[i + 1]); if (!isFinite(d)) ok = false; minimo += d; }
+    if (!ok) continue;
     if (tratti){
       const k = trattiMinimi(campo, campo.partenza, campo.bandiera);
       if (k < tratti[0] || k > tratti[1]) continue;
@@ -85,13 +92,15 @@ export function missioneCampo(el, api, opz){
   if (api.ruolo === "nav"){
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
-        <p class="domanda">${istruzioniNav}</p>
+        <p class="domanda">${typeof istruzioniNav === "function" ? istruzioniNav(campo) : istruzioniNav}</p>
         <p class="hint">${avvisoNord}${avvisoD}${avvisoScala}</p>
         <div class="nav-carta"></div>
         <div id="risultato"></div>
       </div>`;
-    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta, scala});
-    return api.chiediRisultato(el.querySelector("#risultato"), "Quando l'esploratore arriva alla bandiera, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.");
+    const esp = opz.esploratore || {};
+    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta, scala, bandiera: !campo.tappe, bandieraIcona: esp.bandieraIcona || "🚩",
+      fissi: (campo.tappe || []).map((t, i) => ({...t, testo: `${t.icona || "🚩"}`, grande: true}))});
+    return api.chiediRisultato(el.querySelector("#risultato"), `Quando l'esploratore arriva ${campo.tappe ? "all'ultima tappa" : (opz.esploratore || {}).bandieraIcona ? "alla meta" : "alla bandiera"}, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.`);
   }
 
   el.innerHTML = `<div class="missione">
@@ -112,7 +121,7 @@ export function missioneCampo(el, api, opz){
       t.classList.toggle("oltre", minuti() > prova.minuti);
     }, 1000);
   }
-  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
+  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {...(opz.esploratore || {}), tappe: campo.tappe || null, seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
     const rapporto = metri / minimo;
     let stelle = rapporto <= 1.3 && urti <= 1 ? 3 : rapporto <= 1.8 && urti <= 3 ? 2 : 1;
     let superato = true, extra = "";
@@ -122,6 +131,6 @@ export function missioneCampo(el, api, opz){
       if (prova.minuti) extra += ` Tempo: <b>${fmt(m)}</b>.`;
       if (!superato){ stelle = 0; extra += ` Per la prova servono ${[prova.tratti != null ? `al massimo ${prova.tratti} tratti` : "", prova.urti != null ? `al massimo ${prova.urti} ${prova.urti === 1 ? "urto" : "urti"}` : "", prova.minuti ? `al massimo ${prova.minuti} minuti` : ""].filter(Boolean).join(", ")}.`; }
     }
-    api.fine({stelle, superato, messaggio: `Bandiera raggiunta in <b>${tratti} ${tratti === 1 ? "tratto" : "tratti"}</b>, con ${urti} ${urti === 1 ? "urto" : "urti"} e ${Math.round(metri)} m di cammino (la strada più corta era di circa ${Math.round(minimo / 10) * 10} m).${extra}`});
+    api.fine({stelle, superato, messaggio: `${opz.arrivo || "Bandiera raggiunta"} in <b>${tratti} ${tratti === 1 ? "tratto" : "tratti"}</b>, con ${urti} ${urti === 1 ? "urto" : "urti"} e ${Math.round(metri)} m di cammino (la strada più corta era di circa ${Math.round(minimo / 10) * 10} m).${extra}`});
   }});
 }

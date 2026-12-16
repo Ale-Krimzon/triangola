@@ -1105,3 +1105,71 @@ button.link {
 .test-proposta {
   border: 2px solid #c9581f;
 }
+
+/* Sezioni 13–17 */
+.cartina-svg,
+.profilo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figura-quiz .cartina-svg {
+  max-width: 340px;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.btn.scelta .profilo-svg {
+  max-width: 220px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 6px;
+}
+.m-scena.nebbia {
+  position: relative;
+}
+.m-scena.nebbia .pano-svg {
+  filter: contrast(0.6) brightness(1.18) saturate(0.6);
+}
+.m-quota,
+.m-tappa {
+  margin: 4px 0;
+  font-weight: 600;
+}
+.diario-quiz {
+  margin: 6px 0;
+  padding-left: 1.6em;
+}
+.tabella-marcia {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.tabella-marcia table {
+  border-collapse: collapse;
+  width: auto;
+  margin: 0 auto;
+  font-size: 0.92em;
+}
+.tabella-marcia th,
+.tabella-marcia td {
+  border: 1px solid #e0d6c2;
+  padding: 4px;
+  text-align: center;
+}
+.tabella-marcia input {
+  width: 4.2em !important;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px;
+  font: inherit;
+  text-align: center;
+  border: 1px solid #c9bda4;
+  border-radius: 6px;
+}
+.tabella-marcia input.giusta {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+.tabella-marcia input.sbagliata {
+  border-color: #c62828;
+  background: #fdecea;
+}

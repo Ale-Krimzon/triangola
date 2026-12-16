@@ -22,7 +22,7 @@ Il percorso è diviso in **17 sezioni a difficoltà crescente**, più una sezion
 
 ## Stato
 
-Versione **0.8.1**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.9.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -32,9 +32,10 @@ Versione **0.8.1**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
 - **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
+- **Sezioni 13–17 giocabili** («Altimetria», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello e altimetro, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 18).
 - Per ora tutto è disegnato: niente carte vere (arriveranno più avanti).
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
-- Gli altri livelli sono in preparazione.
+- I livelli dell'Approfondimento (sezione 18) sono in preparazione.
 
 ## Provarlo sul computer
 
@@ -59,7 +60,8 @@ js/gioco.js             pagina di gioco: ruolo, codice a 3 cifre, stelline
 js/test.js              test d'ingresso «Da dove parto?»
 js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti,
                         bussola, serie di domande (quiz.js), carte (carta.js, reticolo.js), il campo delle
-                        missioni (campo.js, missione.js), bivi e sentieri (sentieri.js)
+                        missioni (campo.js, missione.js), bivi e sentieri (sentieri.js), rilievo e curve
+                        di livello (rilievo.js), sentieri e torrenti sul campo (scene.js)
 js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione
 prototipo/index.html    il gioco del prototipo (v0.9)
