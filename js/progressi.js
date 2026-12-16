@@ -1,20 +1,22 @@
 // Progressi salvati solo sul dispositivo (localStorage). Nessun dato lascia il browser.
 //
 // Struttura:
-//   { versione: 2, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10", stelle: 3} } }
+//   { versione: 3, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10", stelle: 3} } }
 //
 // Versioni dei dati:
 //   1  percorso a 12 sezioni
 //   2  percorso a 13 sezioni: è stata inserita la nuova sezione 2 «La bussola»,
 //      quindi i livelli dalla vecchia sezione 2 in poi scalano di uno (2.a1 → 3.a1…).
 //      La teoria 2 resta la 2: il file teoria/02.html è passato alla nuova sezione.
+//   3  percorso a 14 sezioni: è stata inserita la sezione 5 «Il reticolo»,
+//      quindi livelli e teorie dalla vecchia sezione 5 in poi scalano di uno (5.a1 → 6.a1…).
 //
 // Una sezione è "completata" quando la sua prova finale è fatta: è questo che dà il distintivo.
 
 import {SEZIONI, sezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const VERSIONE_DATI = 2;
+const VERSIONE_DATI = 3;
 const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
 
 // Porta i progressi salvati con una versione vecchia alla struttura attuale
@@ -29,6 +31,17 @@ function aggiorna(p){
     const teoria = {};
     for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n), 3)] = v;
     p = {...p, livelli, teoria, versione: 2};
+  }
+  if (p.versione < 3){
+    const sposta = n => n >= 5 ? n + 1 : n;
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n))}.${resto}`] = v;
+    }
+    const teoria = {};
+    for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n))] = v;
+    p = {...p, livelli, teoria, versione: 3};
   }
   return p;
 }

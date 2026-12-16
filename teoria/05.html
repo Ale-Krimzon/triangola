@@ -1,0 +1,111 @@
+<h2>Il reticolo</h2>
+<p>
+  Se dici a un amico «la tenda è vicino al bosco», lui deve indovinare <em>quale</em> bosco e <em>dove</em>.
+  Per dirlo in modo preciso si disegnano sulla carta delle righe e delle colonne che la dividono in quadretti
+  tutti uguali: è il <b>reticolo</b>. Ogni quadretto ha un nome fatto da <b>una lettera e un numero</b>,
+  come nella battaglia navale.
+</p>
+
+<h3>Come si legge</h3>
+<ul>
+  <li>Le <b>colonne</b> hanno le <b>lettere</b>: A, B, C… da sinistra a destra, cioè da ovest verso est.</li>
+  <li>Le <b>righe</b> hanno i <b>numeri</b>: 1, 2, 3… dal <b>basso</b> verso l'alto, cioè da sud verso nord.</li>
+  <li>Il nome di un quadretto si dice <b>prima con la lettera, poi con il numero</b>: F4, mai 4F.</li>
+</ul>
+
+<figure class="larga">
+  <img src="assets/teoria/reticolo-esempio.svg" alt="Una carta divisa in quadretti, con le lettere sopra e sotto e i numeri ai lati. La cascina è nel quadretto colorato, F4." />
+  <figcaption>La cascina 🏡 è nella colonna F e nella riga 4: è in <b>F4</b>. La fontana ⛲ è in C1, il castello 🏰 in E2.</figcaption>
+</figure>
+
+<div class="ricorda">
+  <b>Prima entri in casa, poi sali le scale.</b> Prima vai verso destra fino alla lettera (entri in casa),
+  poi sali fino al numero (le scale). Così non sbagli mai l'ordine.
+</div>
+
+<p class="hint">
+  Nella battaglia navale i numeri vanno spesso dall'alto in basso. Sulle carte topografiche invece crescono andando
+  verso nord, cioè verso l'alto: è la stessa regola delle coordinate vere che troverai nella sezione 14.
+</p>
+
+<h3>Muoversi sul reticolo</h3>
+<p>Ogni passo verso un punto cardinale cambia la lettera o il numero di uno:</p>
+<ul>
+  <li>verso <b>nord</b> il numero cresce: da C3 vai in C4;</li>
+  <li>verso <b>sud</b> il numero cala: da C3 vai in C2;</li>
+  <li>verso <b>est</b> la lettera va avanti: da C3 vai in D3;</li>
+  <li>verso <b>ovest</b> la lettera torna indietro: da C3 vai in B3.</li>
+</ul>
+
+<figure>
+  <svg viewBox="0 0 220 220" role="img" aria-label="I quadretti intorno a C3 con le loro direzioni">
+    <g font-family="system-ui, sans-serif" text-anchor="middle">
+      <rect x="20" y="20" width="180" height="180" fill="#eef5e0" stroke="#26241f" stroke-width="1.5" />
+      <line x1="80" y1="20" x2="80" y2="200" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="140" y1="20" x2="140" y2="200" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="20" y1="80" x2="200" y2="80" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="20" y1="140" x2="200" y2="140" stroke="#26241f" stroke-opacity=".45" />
+      <rect x="82" y="82" width="56" height="56" rx="4" fill="#ffb300" fill-opacity=".35" stroke="#ffb300" stroke-width="3" />
+      <text x="110" y="116" font-size="17" font-weight="700" fill="#26241f">C3</text>
+      <text x="50" y="50" font-size="10" fill="#6d6a5f">NO</text><text x="50" y="66" font-size="14" font-weight="700" fill="#26241f">B4</text>
+      <text x="110" y="50" font-size="10" fill="#c62828">N</text><text x="110" y="66" font-size="14" font-weight="700" fill="#26241f">C4</text>
+      <text x="170" y="50" font-size="10" fill="#6d6a5f">NE</text><text x="170" y="66" font-size="14" font-weight="700" fill="#26241f">D4</text>
+      <text x="50" y="106" font-size="10" fill="#6d6a5f">O</text><text x="50" y="122" font-size="14" font-weight="700" fill="#26241f">B3</text>
+      <text x="170" y="106" font-size="10" fill="#6d6a5f">E</text><text x="170" y="122" font-size="14" font-weight="700" fill="#26241f">D3</text>
+      <text x="50" y="166" font-size="10" fill="#6d6a5f">SO</text><text x="50" y="182" font-size="14" font-weight="700" fill="#26241f">B2</text>
+      <text x="110" y="166" font-size="10" fill="#6d6a5f">S</text><text x="110" y="182" font-size="14" font-weight="700" fill="#26241f">C2</text>
+      <text x="170" y="166" font-size="10" fill="#6d6a5f">SE</text><text x="170" y="182" font-size="14" font-weight="700" fill="#26241f">D2</text>
+    </g>
+  </svg>
+  <figcaption>I quadretti intorno a C3, con la direzione in cui si trovano.</figcaption>
+</figure>
+
+<div class="ricorda"><b>Lettera che va avanti = est. Numero che cresce = nord.</b></div>
+
+<h3>Dal reticolo alla bussola</h3>
+<p>
+  Il reticolo e la bussola parlano la stessa lingua. Se due quadretti sono nella stessa colonna, uno è a nord o a sud
+  dell'altro; se sono nella stessa riga, a est o a ovest. Se ti sposti di <b>tanti quadretti a destra quanti in su</b>,
+  vai in diagonale, verso nord-est.
+</p>
+<table>
+  <thead><tr><th>Direzione</th><th>Azimut</th><th>Lettera</th><th>Numero</th></tr></thead>
+  <tbody>
+    <tr><td>Nord (N)</td><td>000°</td><td>uguale</td><td>cresce</td></tr>
+    <tr><td>Nord-est (NE)</td><td>045°</td><td>avanti</td><td>cresce</td></tr>
+    <tr><td>Est (E)</td><td>090°</td><td>avanti</td><td>uguale</td></tr>
+    <tr><td>Sud-est (SE)</td><td>135°</td><td>avanti</td><td>cala</td></tr>
+    <tr><td>Sud (S)</td><td>180°</td><td>uguale</td><td>cala</td></tr>
+    <tr><td>Sud-ovest (SO)</td><td>225°</td><td>indietro</td><td>cala</td></tr>
+    <tr><td>Ovest (O)</td><td>270°</td><td>indietro</td><td>uguale</td></tr>
+    <tr><td>Nord-ovest (NO)</td><td>315°</td><td>indietro</td><td>cresce</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>Esempio.</b> Dalla fontana in B2 al rifugio in E5: la lettera va avanti di 3 (B → E) e il numero cresce di 3
+  (2 → 5). Tanti a destra quanti in su: il rifugio è a <b>nord-est</b>, con un azimut di <b>045°</b>.
+</p>
+<p>
+  E al contrario: parti da C3 e cammini per 3 quadretti con azimut 090°, cioè verso est. La lettera va avanti di 3
+  (C → F) e il numero resta uguale: arrivi in <b>F3</b>.
+</p>
+
+<h3>Più preciso di un quadretto</h3>
+<p>
+  Un quadretto può essere grande: sulle carte vere spesso è un chilometro per un chilometro. Per essere più precisi
+  si può aggiungere un pezzetto: «la tenda è in C3, nell'angolo nord-est». Le coordinate vere, che vedrai
+  nell'Approfondimento, fanno la stessa cosa con numeri più lunghi.
+</p>
+
+<h3>Nel gioco</h3>
+<p>
+  Le carte di questa sezione hanno un fiume con due ponti, un lago, dei boschi e delle pareti di roccia.
+  Acqua e roccia non si attraversano: per passare il fiume bisogna trovare un ponte. Per dire un quadretto usi i
+  tasti: prima la lettera, poi il numero, proprio come si dice a voce.
+</p>
+
+<div class="ricorda">
+  <b>Per i capi: fuori, con la carta vera.</b> Disegnate il reticolo sulla pianta del campo o della sede, con le
+  lettere in basso e i numeri a sinistra, e nascondete degli oggetti da ritrovare dando solo le coordinate.
+  La battaglia topografica si può giocare anche su un grande foglio, con le tende vere o con dei sassi.
+</div>
