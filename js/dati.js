@@ -16,10 +16,13 @@
 // Campi di un livello:
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
 //   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
-//   link          pagina esterna del gioco (per ora il prototipo)
+//   link          pagina esterna del gioco (facoltativo)
 //   richiede      solo nella sezione 14: id dei livelli o "sN" (sezione N completata)
 
-const P = 'prototipo/index.html'; // il gioco del prototipo, finché le sezioni non hanno i loro giochi
+// Il prototipo del gioco resta disponibile come «gioco libero» dalla home
+export const PROTOTIPO = 'prototipo/index.html';
+// Il repository del progetto (pulsante in Info)
+export const REPOSITORY = 'https://github.com/triangola-scout/triangola';
 
 export const ETA = {
   lupetti: { nome: 'Dai lupetti in su', breve: '8+ anni' },
@@ -118,26 +121,12 @@ export const SEZIONI = [
     breve: 'La freccia del nord e la correzione degli angoli',
     eta: 'reparto',
     prima: [3, 4],
-    teoria: null,
+    teoria: '06.html',
     livelli: [
-      { id: '6.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5 },
-      {
-        id: '6.m1',
-        tipo: 'missione',
-        titolo: 'Missione superfacile (prototipo)',
-        durata: 15,
-        coppia: true,
-        link: P + '?l=s&z=b',
-      },
-      {
-        id: '6.m2',
-        tipo: 'missione',
-        titolo: 'Missione facile (prototipo)',
-        durata: 15,
-        coppia: true,
-        link: P + '?l=f&z=b',
-      },
-      { id: '6.p', tipo: 'prova', titolo: 'Missione facile senza errori di orientamento', durata: 15, coppia: true },
+      { id: '6.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5, gioco: '6-freccia' },
+      { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
+      { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },
+      { id: '6.p', tipo: 'prova', titolo: 'Alla bandiera senza errori di orientamento', durata: 15, coppia: true, gioco: '6-prova' },
     ],
   },
   {
@@ -146,13 +135,13 @@ export const SEZIONI = [
     breve: 'Azimut e distanza, doppio passo, tornare indietro, aggirare gli ostacoli',
     eta: 'reparto',
     prima: [6],
-    teoria: null,
+    teoria: '07.html',
     livelli: [
-      { id: '7.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5 },
-      { id: '7.a2', tipo: 'allenamento', titolo: 'Torna indietro: il bianco nella casa', durata: 5 },
-      { id: '7.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 10, coppia: true },
-      { id: '7.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true },
-      { id: '7.p', tipo: 'prova', titolo: 'Alla bandiera in meno di 4 tratti', durata: 15, coppia: true },
+      { id: '7.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5, gioco: '7-passi' },
+      { id: '7.a2', tipo: 'allenamento', titolo: 'Torna indietro: il bianco nella casa', durata: 5, gioco: '7-indietro' },
+      { id: '7.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 15, coppia: true, gioco: '7-ostacoli' },
+      { id: '7.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true, gioco: '7-aggira' },
+      { id: '7.p', tipo: 'prova', titolo: 'Alla bandiera in 4 tratti, senza urti', durata: 15, coppia: true, gioco: '7-prova' },
     ],
   },
   {
@@ -161,27 +150,13 @@ export const SEZIONI = [
     breve: "Il reciproco, intersezione inversa, triangolo d'errore",
     eta: 'reparto',
     prima: [6, 7],
-    teoria: null,
+    teoria: '08.html',
     livelli: [
-      { id: '8.a1', tipo: 'allenamento', titolo: 'Il reciproco: dal bianco nella casa ai numeri', durata: 5 },
-      { id: '8.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 5 },
-      {
-        id: '8.m1',
-        tipo: 'missione',
-        titolo: 'Missione facile (prototipo)',
-        durata: 15,
-        coppia: true,
-        link: P + '?l=f&z=b',
-      },
-      {
-        id: '8.m2',
-        tipo: 'missione',
-        titolo: 'Missione intermedia (prototipo)',
-        durata: 15,
-        coppia: true,
-        link: P + '?l=m&z=b',
-      },
-      { id: '8.p', tipo: 'prova', titolo: "Triangolo d'errore sotto i 10 m", durata: 15, coppia: true },
+      { id: '8.a1', tipo: 'allenamento', titolo: 'Il reciproco: dal bianco nella casa ai numeri', durata: 5, gioco: '8-reciproco' },
+      { id: '8.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 10, gioco: '8-rette' },
+      { id: '8.m1', tipo: 'missione', titolo: 'Dove sono? Nord in alto', durata: 20, coppia: true, gioco: '8-facile' },
+      { id: '8.m2', tipo: 'missione', titolo: 'Dove sono? Freccia ruotata', durata: 20, coppia: true, gioco: '8-ruotata' },
+      { id: '8.p', tipo: 'prova', titolo: 'Dove sono? Errore sotto i 35 m', durata: 15, gioco: '8-prova' },
     ],
   },
   {
@@ -193,14 +168,7 @@ export const SEZIONI = [
     teoria: null,
     livelli: [
       { id: '9.a1', tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5 },
-      {
-        id: '9.m1',
-        tipo: 'missione',
-        titolo: 'Caccia alla bandiera (prototipo, intermedio)',
-        durata: 15,
-        coppia: true,
-        link: P + '?l=m&z=b',
-      },
+      { id: '9.m1', tipo: 'missione', titolo: 'Caccia alla bandiera', durata: 15, coppia: true },
       { id: '9.p', tipo: 'prova', titolo: 'La bandiera con due soli azimut', durata: 15, coppia: true },
     ],
   },
@@ -212,22 +180,8 @@ export const SEZIONI = [
     prima: [6, 7, 8, 9],
     teoria: null,
     livelli: [
-      {
-        id: '10.m1',
-        tipo: 'missione',
-        titolo: 'Missione difficile breve (prototipo)',
-        durata: 20,
-        coppia: true,
-        link: P + '?l=d&z=b',
-      },
-      {
-        id: '10.m2',
-        tipo: 'missione',
-        titolo: 'Missione difficile lunga (prototipo)',
-        durata: 30,
-        coppia: true,
-        link: P + '?l=d&z=l',
-      },
+      { id: '10.m1', tipo: 'missione', titolo: 'Missione difficile breve', durata: 20, coppia: true },
+      { id: '10.m2', tipo: 'missione', titolo: 'Missione difficile lunga', durata: 30, coppia: true },
       { id: '10.p', tipo: 'prova', titolo: 'Missione difficile entro il tempo', durata: 30, coppia: true },
     ],
   },

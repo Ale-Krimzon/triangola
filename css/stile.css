@@ -937,3 +937,53 @@ button.link {
   font-size: 0.85rem;
   white-space: nowrap;
 }
+
+/* ---------- sezioni 6-8: il campo delle missioni ---------- */
+.campo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+  margin: 0 auto;
+  user-select: none;
+  cursor: crosshair;
+}
+.carta-nav .strumenti {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+.carta-nav .strumenti .btn {
+  font-size: 0.9rem;
+  padding: 8px 4px;
+}
+.carta-nav .lettura {
+  text-align: center;
+  min-height: 1.5em;
+  margin: 6px 0;
+}
+.btn.piccolo {
+  font-size: 0.85rem;
+  padding: 4px 8px;
+}
+.freccia-box {
+  max-width: 260px;
+  margin: 0 auto;
+}
+.freccia-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.misure {
+  font-size: 1.05rem;
+}
+.marcia .m-domanda {
+  margin-bottom: 0;
+}
+.freccia-pannello {
+  margin: 8px 0;
+  text-align: center;
+}
+.freccia-pannello summary {
+  cursor: pointer;
+  font-weight: 600;
+}

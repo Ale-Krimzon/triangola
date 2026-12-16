@@ -1,0 +1,62 @@
+<h2>Dove sono? La triangolazione</h2>
+<p>
+  Sei sul terreno, hai la carta, ma non sai in che punto ti trovi. Se vedi almeno due o tre punti di riferimento che
+  sono anche sulla carta (un campanile, una torre, un'antenna), con la bussola puoi trovare la tua posizione.
+  Si chiama <b>intersezione inversa</b>, o triangolazione.
+</p>
+
+<h3>Il reciproco</h3>
+<p>
+  Nella sezione 7 hai imparato a tornare indietro con il bianco nella casa. Detto con i numeri, quella direzione è
+  il <b>reciproco</b>: l'azimut opposto, girato di 180°.
+</p>
+<div class="ricorda">
+  <b>Reciproco:</b> se l'azimut è <b>meno di 180°</b>, aggiungi 180. Se è <b>180° o più</b>, togli 180.<br>
+  070° → 250°. 300° → 120°. Il reciproco del reciproco è l'azimut di partenza.
+</div>
+<p>
+  Perché serve? Se tu vedi la torre con azimut 070°, allora <b>la torre vede te</b> con azimut 250°. Sulla carta tu
+  non sai dove sei, ma sai dov'è la torre: dalla torre tracci la retta a 250°, e tu sei da qualche parte su quella retta.
+</p>
+
+<h3>Trovare la propria posizione</h3>
+<ol>
+  <li>Scegli due o tre punti di riferimento che vedi e che trovi sulla carta. Meglio se sono <b>lontani tra loro
+  come direzione</b>: almeno 60° di differenza, così le rette si incrociano bene.</li>
+  <li>Rileva con la bussola l'azimut di ognuno, con tre cifre.</li>
+  <li>Calcola il reciproco di ogni azimut. Se la griglia della carta è ruotata, aggiungi X (sezione 6).</li>
+  <li>Da ogni punto di riferimento traccia sulla carta la retta con quell'angolo.</li>
+  <li>Dove le rette si incrociano, lì sei tu.</li>
+</ol>
+<figure>
+  <svg viewBox="0 0 220 180" role="img" aria-label="Tre rette tracciate dai punti di riferimento si incrociano formando un piccolo triangolo">
+    <g font-family="system-ui, sans-serif">
+      <rect x="2" y="2" width="216" height="176" fill="#f6f1e3" stroke="#26241f" />
+      <line x1="30" y1="30" x2="150" y2="140" stroke="#c62828" stroke-width="2" />
+      <line x1="195" y1="35" x2="95" y2="140" stroke="#1f6fb3" stroke-width="2" />
+      <line x1="20" y1="120" x2="200" y2="103" stroke="#2e7d32" stroke-width="2" />
+      <polygon points="117,110 131,112 124,103" fill="#ffb300" fill-opacity=".6" stroke="#26241f" stroke-width=".8" />
+      <text x="22" y="30" font-size="18">⛪</text><text x="186" y="34" font-size="18">🗼</text><text x="10" y="128" font-size="18">📡</text>
+      <text x="136" y="96" font-size="10" fill="#26241f">triangolo d'errore</text>
+    </g>
+  </svg>
+  <figcaption>Le tre rette quasi mai si incrociano in un punto solo: formano un piccolo triangolo. Tu sei lì dentro.</figcaption>
+</figure>
+<p>
+  Il <b>triangolo d'errore</b> nasce dai piccoli sbagli di ogni misura. Se è piccolo, le misure sono buone e ti metti
+  al suo centro. Se è grande, rifai il rilevamento: probabilmente una delle misure è sbagliata.
+</p>
+
+<h3>Nel gioco</h3>
+<p>
+  Nelle missioni di questa sezione il navigatore non sa da dove parte l'esploratore. L'esploratore rileva gli
+  azimut dei punti alti che vede e li detta. Il navigatore usa <b>✏️ Traccia una retta</b>: tocca il punto di
+  riferimento, scrive l'angolo sulla griglia (reciproco + X) e la retta compare. Poi segna 🧒 dove si incrociano e
+  guida l'esploratore alla bandiera.
+</p>
+
+<div class="ricorda">
+  <b>Per i capi: fuori, con la carta vera.</b> Da un punto panoramico che conoscete, fate rilevare tre punti
+  ben visibili che sono anche sulla carta e tracciare le rette a matita. Poi confrontate: di quanti metri è grande il
+  triangolo d'errore di ognuno?
+</div>
