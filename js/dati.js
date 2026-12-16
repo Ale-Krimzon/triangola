@@ -73,11 +73,13 @@ export const SEZIONI = [
     breve: 'Leggere un azimut e dirlo con tre cifre',
     eta: 'reparto',
     prima: [2],
-    teoria: null,
+    teoria: '03.html',
     livelli: [
-      { id: '3.a1', tipo: 'allenamento', titolo: 'Punta e leggi', durata: 5 },
-      { id: '3.m1', tipo: 'missione', titolo: 'Cosa vedi a 120°?', durata: 10, coppia: true },
-      { id: '3.p', tipo: 'prova', titolo: 'Cinque rilevamenti precisi', durata: 10, coppia: true },
+      { id: '3.a1', tipo: 'allenamento', titolo: 'Leggi la ghiera', durata: 5, gioco: '3-ghiera' },
+      { id: '3.a2', tipo: 'allenamento', titolo: 'Dalle lettere ai gradi', durata: 5, gioco: '3-lettere' },
+      { id: '3.a3', tipo: 'allenamento', titolo: 'Punta e leggi', durata: 10, gioco: '3-punta' },
+      { id: '3.m1', tipo: 'missione', titolo: 'Cosa vedi a 120°?', durata: 10, coppia: true, gioco: '3-cosavedi' },
+      { id: '3.p', tipo: 'prova', titolo: 'Cinque rilevamenti precisi', durata: 10, gioco: '3-prova' },
     ],
   },
   {
@@ -86,12 +88,12 @@ export const SEZIONI = [
     breve: 'Simboli, scala, misurare distanze',
     eta: 'reparto',
     prima: [1],
-    teoria: null,
+    teoria: '04.html',
     livelli: [
-      { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5 },
-      { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 5 },
-      { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true },
-      { id: '4.p', tipo: 'prova', titolo: 'Dettato con scala variabile', durata: 15, coppia: true },
+      { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '4-simboli' },
+      { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '4-scala' },
+      { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '4-dettato' },
+      { id: '4.p', tipo: 'prova', titolo: 'Dettato con scala variabile', durata: 15, coppia: true, gioco: '4-variabile' },
     ],
   },
   {
@@ -141,12 +143,13 @@ export const SEZIONI = [
   {
     n: 7,
     titolo: "Marciare all'azimut",
-    breve: 'Azimut e distanza, doppio passo, aggirare gli ostacoli',
+    breve: 'Azimut e distanza, doppio passo, tornare indietro, aggirare gli ostacoli',
     eta: 'reparto',
     prima: [6],
     teoria: null,
     livelli: [
       { id: '7.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5 },
+      { id: '7.a2', tipo: 'allenamento', titolo: 'Torna indietro: il bianco nella casa', durata: 5 },
       { id: '7.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 10, coppia: true },
       { id: '7.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true },
       { id: '7.p', tipo: 'prova', titolo: 'Alla bandiera in meno di 4 tratti', durata: 15, coppia: true },
@@ -155,12 +158,12 @@ export const SEZIONI = [
   {
     n: 8,
     titolo: 'Dove sono? La triangolazione',
-    breve: "Reciproco, intersezione inversa, triangolo d'errore",
+    breve: "Il reciproco, intersezione inversa, triangolo d'errore",
     eta: 'reparto',
     prima: [6, 7],
     teoria: null,
     livelli: [
-      { id: '8.a1', tipo: 'allenamento', titolo: 'Calcola i reciproci', durata: 5 },
+      { id: '8.a1', tipo: 'allenamento', titolo: 'Il reciproco: dal bianco nella casa ai numeri', durata: 5 },
       { id: '8.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 5 },
       {
         id: '8.m1',

@@ -855,3 +855,85 @@ button.link {
 .teoria-testo th {
   background: #f3eee2;
 }
+
+/* ---------- tastierino numerico e lente della bussola ---------- */
+.tastierino {
+  max-width: 260px;
+  margin: 10px auto;
+}
+.tastierino .display {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--linea);
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-bottom: 6px;
+}
+.tastierino .display .vuoto {
+  color: #c9c2b5;
+}
+.tasti-numeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.tasti-numeri .largo {
+  grid-column: 1 / -1;
+}
+.lente-box {
+  max-width: 200px;
+  margin: 2px auto 0;
+}
+.lente-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bussola-giro {
+  flex-wrap: wrap;
+}
+
+/* ---------- sezione 4: la carta ---------- */
+.carta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 460px;
+  margin: 0 auto;
+  user-select: none;
+  cursor: crosshair;
+}
+.simbolo-grande {
+  max-width: 200px;
+  margin: 6px auto 10px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.simbolo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scelte.simboli .btn.scelta {
+  padding: 6px;
+}
+.misura-letta {
+  text-align: center;
+  min-height: 1.4em;
+  margin: 4px 0;
+}
+/* pulsanti della ghiera tutti su una riga, anche quando sono 4 */
+.bussola-giro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 4px;
+}
+.bussola-giro .btn {
+  padding: 6px 2px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}

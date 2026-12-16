@@ -3,6 +3,24 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.5.0 — 16 dicembre 2026
+
+- **Sezione 3 «L'azimut», giocabile.**
+  - Teoria: che cos'è l'azimut, la ghiera con i gradi e la lente, come si rileva, gli errori più comuni (il bianco nella casa, leggere nel posto sbagliato, cifre scambiate) e perché serve la precisione.
+  - Allenamento «Leggi la ghiera»: leggere l'azimut sull'indice, con e senza lente, e scriverlo con tre cifre.
+  - Allenamento «Dalle lettere ai gradi»: da NE a 045° e ritorno, e come si dice un azimut con tre cifre.
+  - Allenamento «Punta e leggi»: rilevare 5 oggetti nel paesaggio, con l'errore in gradi.
+  - Missione in coppia «Cosa vedi a 120°?»: il navigatore detta gli azimut, l'esploratore trova le cose.
+  - Prova finale «Cinque rilevamenti precisi»: errore medio fino a 3°.
+- **Sezione 4 «La carta», giocabile.**
+  - Teoria: simboli e legenda, la scala («togli due zeri»), la scala grafica, misurare una distanza in linea d'aria, descrivere un punto.
+  - Carte topografiche generate dal codice: fiume con ponte, strade, sentiero, ferrovia, paese con la chiesa, cascina, rifugio, vetta con la quota, sorgente, lago e boschi, a 1:25.000 e a 1:10.000, con la scala grafica.
+  - Righello: due tocchi sulla carta e si legge la distanza in centimetri.
+  - Allenamenti «Riconosci i simboli» e «Misura con la scala».
+  - Missione in coppia «Dettato di carta» e prova finale «Dettato con scala variabile» (il navigatore a 1:25.000, l'esploratore a 1:10.000).
+- Bussola con la ghiera in gradi, pulsanti da 1° e 10° e la lente sull'indice; tastierino per scrivere azimut e distanze; nel paesaggio pulsanti da 1°.
+- Sezione 7: previsto l'allenamento «Torna indietro: il bianco nella casa»; il reciproco con i numeri è nella sezione 8.
+
 ## 0.4.0 — 16 dicembre 2026
 
 - **Nuova sezione 5 «Il reticolo», giocabile.** I quadretti della carta hanno un nome fatto da una lettera e un numero (C3): lettere da ovest a est, numeri dal basso verso l'alto, come sulle carte topografiche («prima entri in casa, poi sali le scale»). Il percorso passa da 13 a 14 sezioni: dalla vecchia sezione 5 in poi le sezioni scalano di uno e l'Approfondimento è ora la sezione 14. «La carta» non parla più di coordinate: sono tutte qui.
