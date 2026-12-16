@@ -26,7 +26,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
       <div class="lettura" aria-live="polite"></div>
       <div class="retta-box"></div>
       <div class="rette-elenco"></div>
-      ${campo.X ? `<details class="freccia-pannello"><summary>🧭 La freccia del nord di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X)}</div></details>` : ""}
+      ${campo.X || campo.D ? `<details class="freccia-pannello" open><summary>🧭 La freccia del nord${campo.D ? " (e del nord magnetico)" : ""} di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X, campo.D)}</div></details>` : ""}
     </div>`;
   const box = el.querySelector(".campo-box"), lettura = el.querySelector(".lettura");
   const aggancio = p => {
