@@ -230,7 +230,7 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
   if (partenza) s += `<circle cx="${f(campo.partenza.x)}" cy="${f(Y(campo.partenza.y))}" r="16" fill="#1f6fb3" stroke="#fff" stroke-width="5"/>`;
   if (bandiera) s += `<text x="${f(campo.bandiera.x + 10)}" y="${f(Y(campo.bandiera.y) + 8)}" font-size="56" text-anchor="middle">🚩</text>`;
   for (const g of segni) s += `<text x="${f(g.x)}" y="${f(Y(g.y) + (g.grande ? 20 : 14))}" font-size="${g.grande ? 60 : 42}" text-anchor="middle">${g.testo}</text>`;
-  if (goniometro && goniometro.a) s += goniometroSvg(goniometro.a, goniometro.b, Y);
+  if (goniometro && goniometro.a) s += goniometroSvg(goniometro.a, goniometro.b, Y, campo);
   s += `</g><rect x="0" y="0" width="${LATO}" height="${LATO}" fill="none" stroke="#26241f" stroke-width="4"/>`;
   for (let k = 0; k < N; k++){
     s += `<text x="${k * CELLA + 50}" y="${LATO + 46}" font-size="34" font-weight="700" text-anchor="middle" fill="#26241f">${LETTERE[k]}</text>`;
@@ -250,8 +250,9 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
 }
 
 // Goniometro trasparente centrato in a: 0° = lato alto della griglia, senso orario
-function goniometroSvg(a, b, Y){
-  const R = 110;
+// Sopra ci sono la freccia rossa del nord (a X gradi) e, con la declinazione, quella blu del nord magnetico.
+function goniometroSvg(a, b, Y, campo = {X: 0, D: 0}){
+  const R = 150;
   let s = `<g pointer-events="none"><circle cx="${f(a.x)}" cy="${f(Y(a.y))}" r="${R}" fill="#ffffff" fill-opacity=".55" stroke="#26241f" stroke-width="2"/>`;
   for (let g = 0; g < 360; g += 10){
     const v = vettore(g), l = g % 30 ? 10 : 20;
@@ -259,6 +260,12 @@ function goniometroSvg(a, b, Y){
     if (g % 30 === 0) s += `<text x="${f(a.x + v.x * (R - 36))}" y="${f(Y(a.y + v.y * (R - 36)) + 8)}" font-size="22" text-anchor="middle" fill="#26241f">${g}</text>`;
   }
   s += `<line x1="${f(a.x)}" y1="${f(Y(a.y))}" x2="${f(a.x)}" y2="${f(Y(a.y + R))}" stroke="#26241f" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const freccia = (ang, colore, tratt, nome, oltre) => {
+    const w = vettore(ang);
+    return `<line x1="${f(a.x)}" y1="${f(Y(a.y))}" x2="${f(a.x + w.x * (R + oltre - 20))}" y2="${f(Y(a.y + w.y * (R + oltre - 20)))}" stroke="${colore}" stroke-width="5" ${tratt ? `stroke-dasharray="12 6"` : ""}/><text x="${f(a.x + w.x * (R + oltre))}" y="${f(Y(a.y + w.y * (R + oltre)) + 10)}" font-size="30" font-weight="700" text-anchor="middle" fill="${colore}" stroke="#fff" stroke-width="6" paint-order="stroke">${nome}</text>`;
+  };
+  if (campo.X || campo.D) s += freccia(campo.X, "#c62828", false, "N", 30);
+  if (campo.D) s += freccia(campo.X + campo.D, "#1f6fb3", true, "NM", 75);
   if (b && dist(a, b) > 1){
     const g = angoloGriglia(a, b), v0 = vettore(0), v1 = vettore(g), r = 60;
     s += `<path d="M${f(a.x + v0.x * r)} ${f(Y(a.y + v0.y * r))} A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${f(a.x + v1.x * r)} ${f(Y(a.y + v1.y * r))}" fill="none" stroke="#c9581f" stroke-width="5"/>`;
@@ -319,7 +326,7 @@ export function davanti(campo, pos, azimut){
 }
 
 // Griglia con il goniometro e la freccia del nord a X gradi (sezione 6)
-export function frecciaSvg(X){
+export function frecciaSvg(X, D = 0){
   const R = 80, f = v => Math.round(v * 10) / 10;
   let s = `<svg viewBox="-110 -110 220 220" class="freccia-svg" role="img" aria-label="Griglia con goniometro e freccia del nord">`;
   s += `<rect x="-100" y="-100" width="200" height="200" fill="#f6f1e3" stroke="#26241f" stroke-width="1.5"/>`;
@@ -335,5 +342,9 @@ export function frecciaSvg(X){
   const v = vettore(X);
   s += `<line x1="0" y1="0" x2="${f(v.x * (R + 8))}" y2="${f(-v.y * (R + 8))}" stroke="#c62828" stroke-width="3"/>`;
   s += `<g transform="translate(${f(v.x * (R + 14))} ${f(-v.y * (R + 14))}) rotate(${X})"><polygon points="0,-8 5,2 -5,2" fill="#c62828"/><text x="0" y="-11" font-size="10" font-weight="700" text-anchor="middle" fill="#c62828">N</text></g>`;
+  if (D){
+    const w = vettore(X + D);
+    s += `<line x1="0" y1="0" x2="${f(w.x * (R - 4))}" y2="${f(-w.y * (R - 4))}" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="5 3"/><text x="${f(w.x * (R - 30))}" y="${f(-w.y * (R - 30) + 4)}" font-size="9" font-weight="700" text-anchor="middle" fill="#1f6fb3" stroke="#fff" stroke-width="3" paint-order="stroke">NM</text>`;
+  }
   return s + `<circle r="3" fill="#26241f"/></svg>`;
 }
