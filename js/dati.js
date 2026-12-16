@@ -1,4 +1,4 @@
-// Dati del percorso: le 13 sezioni, i loro livelli e i prerequisiti.
+// Dati del percorso: le 14 sezioni, i loro livelli e i prerequisiti.
 // Per aggiungere o modificare una sezione basta cambiare questo file.
 //
 // Campi di una sezione:
@@ -7,7 +7,7 @@
 //   eta           "lupetti" | "reparto" | "clan"   (fascia consigliata)
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
-//   bloccata      true solo per la sezione speciale 13
+//   bloccata      true solo per la sezione speciale 14
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   teoria        file della teoria in /teoria, o null se in preparazione
 //   livelli       elenco di allenamenti (tipo "allenamento"), missioni (tipo "missione")
@@ -17,7 +17,7 @@
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
 //   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
 //   link          pagina esterna del gioco (per ora il prototipo)
-//   richiede      solo nella sezione 13: id dei livelli o "sN" (sezione N completata)
+//   richiede      solo nella sezione 14: id dei livelli o "sN" (sezione N completata)
 
 const P = 'prototipo/index.html'; // il gioco del prototipo, finché le sezioni non hanno i loro giochi
 
@@ -83,7 +83,7 @@ export const SEZIONI = [
   {
     n: 4,
     titolo: 'La carta',
-    breve: 'Simboli, coordinate, scala, misurare distanze',
+    breve: 'Simboli, scala, misurare distanze',
     eta: 'reparto',
     prima: [1],
     teoria: null,
@@ -96,15 +96,31 @@ export const SEZIONI = [
   },
   {
     n: 5,
+    titolo: 'Il reticolo',
+    breve: 'In che quadretto sei? Lettere, numeri e direzioni sulla carta',
+    eta: 'reparto',
+    prima: [3, 4],
+    teoria: '05.html',
+    livelli: [
+      { id: '5.a1', tipo: 'allenamento', titolo: 'Leggi il quadretto', durata: 5, gioco: '5-leggi' },
+      { id: '5.a2', tipo: 'allenamento', titolo: "Cammina e di' dove sei", durata: 5, gioco: '5-cammina' },
+      { id: '5.a3', tipo: 'allenamento', titolo: 'Da qui a là: direzione e azimut', durata: 5, gioco: '5-daquiala' },
+      { id: '5.m1', tipo: 'missione', titolo: 'Battaglia topografica', durata: 15, coppia: true, gioco: '5-battaglia' },
+      { id: '5.m2', tipo: 'missione', titolo: 'Il percorso dettato', durata: 10, coppia: true, gioco: '5-percorso' },
+      { id: '5.p', tipo: 'prova', titolo: 'La patente del cartografo', durata: 10, gioco: '5-patente' },
+    ],
+  },
+  {
+    n: 6,
     titolo: 'Orientare la carta',
     breve: 'La freccia del nord e la correzione degli angoli',
     eta: 'reparto',
     prima: [3, 4],
     teoria: null,
     livelli: [
-      { id: '5.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5 },
+      { id: '6.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5 },
       {
-        id: '5.m1',
+        id: '6.m1',
         tipo: 'missione',
         titolo: 'Missione superfacile (prototipo)',
         durata: 15,
@@ -112,42 +128,42 @@ export const SEZIONI = [
         link: P + '?l=s&z=b',
       },
       {
-        id: '5.m2',
+        id: '6.m2',
         tipo: 'missione',
         titolo: 'Missione facile (prototipo)',
         durata: 15,
         coppia: true,
         link: P + '?l=f&z=b',
       },
-      { id: '5.p', tipo: 'prova', titolo: 'Missione facile senza errori di orientamento', durata: 15, coppia: true },
-    ],
-  },
-  {
-    n: 6,
-    titolo: "Marciare all'azimut",
-    breve: 'Azimut e distanza, doppio passo, aggirare gli ostacoli',
-    eta: 'reparto',
-    prima: [5],
-    teoria: null,
-    livelli: [
-      { id: '6.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5 },
-      { id: '6.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 10, coppia: true },
-      { id: '6.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true },
-      { id: '6.p', tipo: 'prova', titolo: 'Alla bandiera in meno di 4 tratti', durata: 15, coppia: true },
+      { id: '6.p', tipo: 'prova', titolo: 'Missione facile senza errori di orientamento', durata: 15, coppia: true },
     ],
   },
   {
     n: 7,
+    titolo: "Marciare all'azimut",
+    breve: 'Azimut e distanza, doppio passo, aggirare gli ostacoli',
+    eta: 'reparto',
+    prima: [6],
+    teoria: null,
+    livelli: [
+      { id: '7.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5 },
+      { id: '7.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 10, coppia: true },
+      { id: '7.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true },
+      { id: '7.p', tipo: 'prova', titolo: 'Alla bandiera in meno di 4 tratti', durata: 15, coppia: true },
+    ],
+  },
+  {
+    n: 8,
     titolo: 'Dove sono? La triangolazione',
     breve: "Reciproco, intersezione inversa, triangolo d'errore",
     eta: 'reparto',
-    prima: [5, 6],
+    prima: [6, 7],
     teoria: null,
     livelli: [
-      { id: '7.a1', tipo: 'allenamento', titolo: 'Calcola i reciproci', durata: 5 },
-      { id: '7.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 5 },
+      { id: '8.a1', tipo: 'allenamento', titolo: 'Calcola i reciproci', durata: 5 },
+      { id: '8.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 5 },
       {
-        id: '7.m1',
+        id: '8.m1',
         tipo: 'missione',
         titolo: 'Missione facile (prototipo)',
         durata: 15,
@@ -155,46 +171,46 @@ export const SEZIONI = [
         link: P + '?l=f&z=b',
       },
       {
-        id: '7.m2',
+        id: '8.m2',
         tipo: 'missione',
         titolo: 'Missione intermedia (prototipo)',
         durata: 15,
         coppia: true,
         link: P + '?l=m&z=b',
       },
-      { id: '7.p', tipo: 'prova', titolo: "Triangolo d'errore sotto i 10 m", durata: 15, coppia: true },
+      { id: '8.p', tipo: 'prova', titolo: "Triangolo d'errore sotto i 10 m", durata: 15, coppia: true },
     ],
   },
   {
-    n: 8,
+    n: 9,
     titolo: "Dov'è quella cosa? L'intersezione in avanti",
     breve: 'Trovare la bandiera da due posizioni',
     eta: 'reparto',
-    prima: [7],
+    prima: [8],
     teoria: null,
     livelli: [
-      { id: '8.a1', tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5 },
+      { id: '9.a1', tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5 },
       {
-        id: '8.m1',
+        id: '9.m1',
         tipo: 'missione',
         titolo: 'Caccia alla bandiera (prototipo, intermedio)',
         durata: 15,
         coppia: true,
         link: P + '?l=m&z=b',
       },
-      { id: '8.p', tipo: 'prova', titolo: 'La bandiera con due soli azimut', durata: 15, coppia: true },
+      { id: '9.p', tipo: 'prova', titolo: 'La bandiera con due soli azimut', durata: 15, coppia: true },
     ],
   },
   {
-    n: 9,
+    n: 10,
     titolo: 'Missione completa',
     breve: 'Tutto insieme: prima persona, scala variabile',
     eta: 'reparto',
-    prima: [5, 6, 7, 8],
+    prima: [6, 7, 8, 9],
     teoria: null,
     livelli: [
       {
-        id: '9.m1',
+        id: '10.m1',
         tipo: 'missione',
         titolo: 'Missione difficile breve (prototipo)',
         durata: 20,
@@ -202,108 +218,108 @@ export const SEZIONI = [
         link: P + '?l=d&z=b',
       },
       {
-        id: '9.m2',
+        id: '10.m2',
         tipo: 'missione',
         titolo: 'Missione difficile lunga (prototipo)',
         durata: 30,
         coppia: true,
         link: P + '?l=d&z=l',
       },
-      { id: '9.p', tipo: 'prova', titolo: 'Missione difficile entro il tempo', durata: 30, coppia: true },
-    ],
-  },
-  {
-    n: 10,
-    titolo: 'Altimetria',
-    breve: 'Quote, curve di livello, pendenze e profili',
-    eta: 'clan',
-    prima: [4, 6],
-    teoria: null,
-    livelli: [
-      { id: '10.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5 },
-      { id: '10.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10 },
-      { id: '10.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true },
-      { id: '10.p', tipo: 'prova', titolo: 'Missione con il rilievo', durata: 20, coppia: true },
+      { id: '10.p', tipo: 'prova', titolo: 'Missione difficile entro il tempo', durata: 30, coppia: true },
     ],
   },
   {
     n: 11,
-    titolo: 'Tecniche da esperti',
-    breve: "Corrimano, mira di lato, punto d'attacco",
+    titolo: 'Altimetria',
+    breve: 'Quote, curve di livello, pendenze e profili',
     eta: 'clan',
-    prima: [9, 10],
+    prima: [4, 7],
     teoria: null,
     livelli: [
-      { id: '11.m1', tipo: 'missione', titolo: 'La strada breve non è la più sicura', durata: 20, coppia: true },
-      { id: '11.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true },
-      { id: '11.p', tipo: 'prova', titolo: 'Il traguardo nascosto', durata: 20, coppia: true },
+      { id: '11.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5 },
+      { id: '11.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10 },
+      { id: '11.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true },
+      { id: '11.p', tipo: 'prova', titolo: 'Missione con il rilievo', durata: 20, coppia: true },
     ],
   },
   {
     n: 12,
-    titolo: "Preparare un'uscita",
-    breve: 'Tabella di marcia, tempi di percorrenza, alternative',
+    titolo: 'Tecniche da esperti',
+    breve: "Corrimano, mira di lato, punto d'attacco",
     eta: 'clan',
-    prima: [9, 10],
+    prima: [10, 11],
     teoria: null,
     livelli: [
-      { id: '12.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10 },
-      { id: '12.m1', tipo: 'missione', titolo: 'Prepara e percorri la tabella di marcia', durata: 30, coppia: true },
-      { id: '12.p', tipo: 'prova', titolo: 'Uscita a più tappe', durata: 30, coppia: true },
+      { id: '12.m1', tipo: 'missione', titolo: 'La strada breve non è la più sicura', durata: 20, coppia: true },
+      { id: '12.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true },
+      { id: '12.p', tipo: 'prova', titolo: 'Il traguardo nascosto', durata: 20, coppia: true },
     ],
   },
   {
     n: 13,
+    titolo: "Preparare un'uscita",
+    breve: 'Tabella di marcia, tempi di percorrenza, alternative',
+    eta: 'clan',
+    prima: [10, 11],
+    teoria: null,
+    livelli: [
+      { id: '13.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10 },
+      { id: '13.m1', tipo: 'missione', titolo: 'Prepara e percorri la tabella di marcia', durata: 30, coppia: true },
+      { id: '13.p', tipo: 'prova', titolo: 'Uscita a più tappe', durata: 30, coppia: true },
+    ],
+  },
+  {
+    n: 14,
     titolo: 'Approfondimento',
     breve: 'Declinazione reale, coordinate, UTM, datum, GPS e carta',
     eta: 'clan',
     bloccata: true,
-    apreCon: [9],
-    prima: [9],
+    apreCon: [10],
+    prima: [10],
     teoria: null,
     livelli: [
       {
-        id: '13.1',
+        id: '14.1',
         tipo: 'missione',
         titolo: 'Il nord vero e la declinazione reale',
         durata: 15,
         coppia: true,
-        richiede: ['s5', 's9'],
+        richiede: ['s6', 's10'],
       },
       {
-        id: '13.2',
+        id: '14.2',
         tipo: 'missione',
         titolo: 'Coordinate geografiche',
         durata: 15,
         coppia: true,
-        richiede: ['s4', '13.1'],
+        richiede: ['s5', '14.1'],
       },
       {
-        id: '13.3',
+        id: '14.3',
         tipo: 'missione',
         titolo: 'Proiezioni cartografiche',
         durata: 15,
         coppia: true,
-        richiede: ['13.2'],
+        richiede: ['14.2'],
       },
       {
-        id: '13.4',
+        id: '14.4',
         tipo: 'missione',
         titolo: 'Il reticolato chilometrico e le coordinate UTM',
         durata: 20,
         coppia: true,
-        richiede: ['13.3'],
+        richiede: ['14.3'],
       },
       {
-        id: '13.5',
+        id: '14.5',
         tipo: 'missione',
         titolo: 'Datum e sistemi di riferimento',
         durata: 20,
         coppia: true,
-        richiede: ['13.4'],
+        richiede: ['14.4'],
       },
-      { id: '13.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['13.5'] },
-      { id: '13.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['13.6'] },
+      { id: '14.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['14.5'] },
+      { id: '14.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['14.6'] },
     ],
   },
 ];

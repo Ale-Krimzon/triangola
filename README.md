@@ -4,18 +4,18 @@ Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per g
 
 Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti di riferimento, un **esploratore** è sul terreno con la sola bussola. Comunicando azimut e distanze, devono trovare dove si trova l'esploratore, dov'è il traguardo e la strada per arrivarci.
 
-Il percorso è diviso in **13 sezioni a difficoltà crescente**. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
+Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
 | Fascia                                 | Sezioni                                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola (fermata consigliata per i lupetti)                                                                                  |
-| Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Orientare la carta — 6 · Marciare all'azimut — 7 · Triangolazione — 8 · Intersezione in avanti — 9 · Missione completa |
-| Reparto avanzato, noviziato e clan     | 10 · Altimetria — 11 · Tecniche da esperti — 12 · Preparare un'uscita                                                                                    |
-| Sezione speciale (si sblocca giocando) | 13 · Approfondimento: declinazione, coordinate, UTM, datum, GPS                                                                                          |
+| Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa |
+| Reparto avanzato, noviziato e clan     | 11 · Altimetria — 12 · Tecniche da esperti — 13 · Preparare un'uscita |
+| Sezione speciale (si sblocca giocando) | 14 · Approfondimento: declinazione, coordinate, UTM, datum, GPS |
 
 ## Principi
 
-- Tutto aperto, tranne la sezione 13: se si salta avanti, il sito avvisa cosa conviene fare prima.
+- Tutto aperto, tranne la sezione 14: se si salta avanti, il sito avvisa cosa conviene fare prima.
 - Nessun account e nessun server: i progressi restano sul dispositivo di chi gioca.
 - Funziona nel browser, anche offline (PWA installabile).
 - Teoria breve e concreta: quanto basta per giocare e per uscire davvero con carta e bussola.
@@ -26,7 +26,7 @@ Versione **0.3.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
-- Le missioni delle sezioni 5–9 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
+- Le missioni delle sezioni 6–10 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
 - Gli altri livelli sono in preparazione.
 
 ## Provarlo sul computer
@@ -44,7 +44,7 @@ versione.js             numero di versione (si cambia solo qui)
 CHANGELOG.md            cosa è cambiato in ogni versione
 css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
-js/dati.js              le 13 sezioni, i livelli e i prerequisiti: si modifica qui
+js/dati.js              le 14 sezioni, i livelli e i prerequisiti: si modifica qui
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»

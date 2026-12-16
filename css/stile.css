@@ -771,3 +771,87 @@ button.link {
     background: #ffe9b8;
   }
 }
+
+/* ---------- sezione 5: il reticolo ---------- */
+.reticolo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 440px;
+  margin: 0 auto;
+  user-select: none;
+}
+.reticolo-svg .cella {
+  cursor: pointer;
+}
+.reticolo-svg .cella:hover {
+  fill: rgba(255, 179, 0, 0.18);
+}
+.tastiera {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.tasti-riga {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.btn.tasto {
+  padding: 8px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.btn.tasto.scelto {
+  background: var(--accento);
+  border-color: var(--accento);
+  color: #fff;
+}
+.btn.tasto:disabled {
+  opacity: 0.45;
+}
+.frecce {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-areas: ". n ." "o . e" ". s .";
+  gap: 4px;
+  justify-content: center;
+  margin: 10px 0;
+}
+.frecce [data-d="N"] { grid-area: n; }
+.frecce [data-d="O"] { grid-area: o; }
+.frecce [data-d="E"] { grid-area: e; }
+.frecce [data-d="S"] { grid-area: s; }
+.btn.freccia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+.btn.freccia small {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.schede {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.teoria-testo table {
+  border-collapse: collapse;
+  margin: 10px auto;
+  font-size: 0.95rem;
+}
+.teoria-testo th,
+.teoria-testo td {
+  border: 1px solid var(--linea);
+  padding: 4px 10px;
+  text-align: center;
+}
+.teoria-testo th {
+  background: #f3eee2;
+}

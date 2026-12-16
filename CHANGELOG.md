@@ -3,8 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.3.3 — in preparazione
+## 0.4.0 — in preparazione
 
+- **Nuova sezione 5 «Il reticolo», giocabile.** I quadretti della carta hanno un nome fatto da una lettera e un numero (C3): lettere da ovest a est, numeri dal basso verso l'alto, come sulle carte topografiche («prima entri in casa, poi sali le scale»). Il percorso passa da 13 a 14 sezioni: dalla vecchia sezione 5 in poi le sezioni scalano di uno e l'Approfondimento è ora la sezione 14. «La carta» non parla più di coordinate: sono tutte qui.
+  - Teoria: come si legge il reticolo, come ci si muove, la tabella che collega reticolo, direzioni e azimut.
+  - Allenamento «Leggi il quadretto»: in che quadretto è un luogo, cosa c'è in un quadretto, tocca un quadretto.
+  - Allenamento «Cammina e di' dove sei»: dopo ogni passo bisogna dire il quadretto in cui si è arrivati; fiume, lago e rocce non si attraversano.
+  - Allenamento «Da qui a là»: spostamenti sul reticolo, direzione e azimut tra due quadretti, dove si arriva camminando con un azimut.
+  - Missione in coppia «Battaglia topografica»: come la battaglia navale, con le tende della pattuglia su una carta vera; «acqua» dice anche in che direzione è la tenda più vicina.
+  - Missione in coppia «Il percorso dettato»: il navigatore guida l'esploratore al tesoro solo con coordinate e azimut.
+  - Prova finale «La patente del cartografo».
+- I progressi già salvati sul telefono vengono spostati da soli alla nuova numerazione.
 - Dopo aver disinstallato l'app, il sito propone di nuovo «📲 Installa»: prima ricordava che era stata installata e non lo mostrava più.
 
 ## 0.3.2 — 15 dicembre 2026
