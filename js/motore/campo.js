@@ -328,10 +328,10 @@ export function davanti(campo, pos, azimut){
 // Griglia con il goniometro e la freccia del nord a X gradi (sezione 6)
 export function frecciaSvg(X, D = 0){
   const R = 80, f = v => Math.round(v * 10) / 10;
-  let s = `<svg viewBox="-110 -110 220 220" class="freccia-svg" role="img" aria-label="Griglia con goniometro e freccia del nord">`;
+  let s = `<svg viewBox="-110 -110 220 232" class="freccia-svg" role="img" aria-label="Griglia con goniometro e freccia del nord">`;
   s += `<rect x="-100" y="-100" width="200" height="200" fill="#f6f1e3" stroke="#26241f" stroke-width="1.5"/>`;
   for (const k of [-50, 0, 50]) s += `<line x1="${k}" y1="-100" x2="${k}" y2="100" stroke="#26241f" stroke-opacity=".25"/><line x1="-100" y1="${k}" x2="100" y2="${k}" stroke="#26241f" stroke-opacity=".25"/>`;
-  s += `<text x="0" y="-104" font-size="8" text-anchor="middle" fill="#6d6a5f">lato alto della griglia</text>`;
+
   s += `<circle r="${R}" fill="#fff" fill-opacity=".7" stroke="#26241f" stroke-width="1"/>`;
   for (let g = 0; g < 360; g += 5){
     const v = vettore(g), l = g % 30 === 0 ? 10 : g % 10 === 0 ? 6 : 3;
@@ -346,5 +346,7 @@ export function frecciaSvg(X, D = 0){
     const w = vettore(X + D);
     s += `<line x1="0" y1="0" x2="${f(w.x * (R - 4))}" y2="${f(-w.y * (R - 4))}" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="5 3"/><text x="${f(w.x * (R - 30))}" y="${f(-w.y * (R - 30) + 4)}" font-size="9" font-weight="700" text-anchor="middle" fill="#1f6fb3" stroke="#fff" stroke-width="3" paint-order="stroke">NM</text>`;
   }
+  // la didascalia sotto la griglia, così non copre mai la freccia
+  s += `<text x="0" y="114" font-size="8.5" text-anchor="middle" fill="#6d6a5f">0° = lato alto della griglia</text>`;
   return s + `<circle r="3" fill="#26241f"/></svg>`;
 }
