@@ -995,3 +995,31 @@ button.link {
   border: 1px solid #e6d7b5;
   text-align: center;
 }
+
+/* Sezione 6 · orientare la carta con la bussola */
+.orienta-box {
+  max-width: 420px;
+  margin: 0 auto;
+}
+.orienta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.orienta-comandi {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.orienta-comandi > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.orienta-comandi span {
+  font-weight: 700;
+  min-width: 70px;
+}

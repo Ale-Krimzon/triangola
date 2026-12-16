@@ -49,6 +49,7 @@ const FILE = [
   'js/livelli/4-variabile.js',
   'js/livelli/campo-missione.js',
   'js/livelli/6-freccia.js',
+  'js/livelli/6-orienta.js',
   'js/livelli/6-nordalto.js',
   'js/livelli/6-ruotata.js',
   'js/livelli/6-prova.js',

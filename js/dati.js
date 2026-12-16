@@ -118,12 +118,13 @@ export const SEZIONI = [
   {
     n: 6,
     titolo: 'Orientare la carta',
-    breve: 'La freccia del nord e la correzione degli angoli',
+    breve: 'Orientare la carta con la bussola, la freccia del nord e la correzione degli angoli',
     eta: 'reparto',
     prima: [3, 4],
     teoria: '06.html',
     livelli: [
       { id: '6.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5, gioco: '6-freccia' },
+      { id: '6.a2', tipo: 'allenamento', titolo: 'Orienta la carta con la bussola', durata: 5, gioco: '6-orienta' },
       { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
       { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },
       { id: '6.p', tipo: 'prova', titolo: 'Alla bandiera senza errori di orientamento', durata: 15, coppia: true, gioco: '6-prova' },
