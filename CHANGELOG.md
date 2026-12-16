@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.6.3 — 16 dicembre 2026
+
+- **Aggiornamenti più affidabili**: quando esce una versione nuova, l'app scarica i file sempre dalla rete e non dalla cache del browser (GitHub Pages la tiene 10 minuti). Prima poteva succedere che la versione nuova partisse con qualche file vecchio, per esempio senza i livelli nuovi, fino alla visita successiva.
+
 ## 0.6.2 — 16 dicembre 2026
 
 - **Nuovo allenamento nella sezione 6: «Orienta la carta con la bussola»**. La carta è sul tavolo, vista dall'alto, con la bussola appoggiata sopra. Si gira la ghiera finché le linee meridiane della bussola sono parallele ai meridiani blu della carta (con la N verso il nord della carta), poi si gira tutta la carta finché l'ago rosso entra nella casa. Cinque carte: la prima con il nord in alto, le altre con la freccia del nord ruotata. Gli errori sono spiegati: ghiera al contrario, linee non parallele, bianco nella casa, ago non ancora nella casa.
