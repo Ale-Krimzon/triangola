@@ -97,7 +97,9 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches
       .open(VERSIONE)
-      .then((c) => c.addAll(FILE))
+      // cache: 'reload' = sempre dalla rete, mai dalla cache HTTP del browser (GitHub Pages la tiene
+      // 10 minuti): altrimenti la versione nuova potrebbe salvare file vecchi
+      .then((c) => c.addAll(FILE.map((f) => new Request(f, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -116,7 +118,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.open(VERSIONE).then(async (cache) => {
       const salvata = await cache.match(e.request, { ignoreSearch: true });
-      const dallaRete = fetch(e.request).then((r) => {
+      const dallaRete = fetch(e.request, { cache: 'no-cache' }).then((r) => {
         if (r.ok) cache.put(e.request, r.clone());
         return r;
       });
