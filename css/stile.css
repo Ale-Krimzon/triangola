@@ -987,3 +987,11 @@ button.link {
   cursor: pointer;
   font-weight: 600;
 }
+.m-davanti {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff8e8;
+  border: 1px solid #e6d7b5;
+  text-align: center;
+}

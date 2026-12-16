@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.6.1 — 16 dicembre 2026
+
+- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo *proprio davanti*, *vicino*, *più avanti*, oppure *libero, fin dove vedi bene*.
+- Nel paesaggio gli ostacoli si vedono solo **entro 100 m**, disegnati come **fasce larghe**: si capisce dove cominciano e dove finiscono. I punti di riferimento alti si vedono sempre.
+- **Aggirare l'ostacolo** (sezione 7): il metodo dei 90° si fa **dalla parte dove c'è spazio**, a destra o a sinistra, e poi dalla parte opposta (istruzioni e teoria aggiornate). Il gioco tiene solo campi in cui almeno da una parte il giro si può fare senza altri ostacoli. Dopo il secondo tratto di lato l'esploratore sa se è tornato sulla linea dritta (*quasi esatto*, *un po' fuori*, *lontano*).
+- **Prova finale della sezione 6**: campo con circa il 30% di ostacoli, senza linea dritta libera (servono 2 o 3 tratti), al massimo **5 tratti** e 1 urto.
+
 ## 0.6.0 — 16 dicembre 2026
 
 - **Sezioni 6, 7 e 8 giocabili**, con giochi nuovi al posto del prototipo. Il campo delle missioni (1 km × 1 km, quadretti da 100 m con lettere e numeri) ha ostacoli (laghi, pareti di roccia, rovi), punti di riferimento alti e bassi, la partenza e la bandiera; il navigatore ha la carta con 📐 goniometro, 🧒 «segna l'esploratore» e ✏️ «traccia una retta»; l'esploratore cammina nel paesaggio con la bussola in gradi e si ferma se sbatte contro un ostacolo.

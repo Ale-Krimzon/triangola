@@ -38,12 +38,16 @@
       <text x="174" y="108" font-size="10" fill="#c9581f">3 · 90° a sinistra</text>
     </g>
   </svg>
-  <figcaption>Si scansa il lago con tre tratti ad angolo retto e si torna sulla linea dritta.</figcaption>
+  <figcaption>Si scansa il lago con tre tratti ad angolo retto e si torna sulla linea dritta. Qui si gira prima a
+    destra; se a destra non c'è spazio si fa lo stesso a sinistra, al contrario.</figcaption>
 </figure>
 <ol>
-  <li>Quando arrivi all'ostacolo, gira di <b>90° a destra</b> (azimut + 90) e cammina finché puoi passare. Conta i passi!</li>
-  <li>Riprendi l'<b>azimut di prima</b> e supera l'ostacolo. Questi passi contano per la distanza.</li>
-  <li>Gira di <b>90° a sinistra</b> (azimut − 90) e rifai <b>gli stessi passi</b> del punto 1: sei di nuovo sulla linea.</li>
+  <li>Quando arrivi all'ostacolo, gira di <b>90° dalla parte dove c'è spazio</b>, o dove l'ostacolo finisce prima:
+    a destra è azimut + 90, a sinistra è azimut − 90. Cammina finché puoi passare, e conta i passi!</li>
+  <li>Riprendi l'<b>azimut di prima</b> e supera l'ostacolo. Questi passi contano per la distanza. Se l'ostacolo è
+    più lungo di quanto pensavi e ci sbatti ancora, fai altri passi di lato (e contali insieme ai primi).</li>
+  <li>Gira di <b>90° dalla parte opposta</b> (se prima eri andato a destra, ora vai a sinistra, e al contrario) e
+    rifai <b>gli stessi passi</b> del punto 1: sei di nuovo sulla linea.</li>
   <li>Riprendi l'azimut di prima e finisci la distanza che mancava.</li>
 </ol>
 
@@ -61,7 +65,9 @@
 <p>
   L'esploratore conosce la lunghezza del suo doppio passo (scritta sullo schermo). Il navigatore detta l'azimut e
   i <b>metri</b>; l'esploratore li trasforma in doppi passi e li scrive. Se sbatte contro un ostacolo si ferma, e il
-  telefono gli dice quanti metri ha fatto.
+  telefono gli dice quanti metri ha fatto. Sotto la bussola, <b>👀 Davanti a te</b> dice che cosa c'è nella direzione
+  in cui guarda, fino a un centinaio di metri: un ostacolo <i>proprio davanti</i>, <i>vicino</i>, <i>più avanti</i>,
+  oppure <i>libero</i>. Gli ostacoli più lontani non si vedono, come sul campo vero.
 </p>
 
 <div class="ricorda">

@@ -10,13 +10,14 @@
 //     passi       true: l'esploratore cammina contando i doppi passi (sezione 7)
 //     nascosta    true: il navigatore NON sa da dove parte l'esploratore (sezione 8)
 //     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
+//     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
 //     prova       {tratti, urti}: limiti per superare la prova finale
 
 import {generatore} from "../motore/caso.js";
-import {creaCampo, strada, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
+import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
 
-export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false}){
+export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null}){
   const r = generatore(`${prefisso}-${codice}`);
   for (let t = 0; t < 200; t++){
     const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : 8});
@@ -34,12 +35,37 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
       if (urtoIn(campo, campo.partenza) || urtoIn(campo, campo.bandiera)) continue;
       const dritto = cammina(campo, campo.partenza, azimutTra(campo, campo.partenza, campo.bandiera), dist(campo.partenza, campo.bandiera));
       if (dritto.urto !== "lago") continue;
+      // il metodo dei 90° deve funzionare almeno da una parte (destra o sinistra), senza altri ostacoli in mezzo
+      if (!latoLibero(campo, dritto.pos, [[c, rr], [c2, r2]], 1) && !latoLibero(campo, dritto.pos, [[c, rr], [c2, r2]], -1)) continue;
     }
     const minimo = strada(campo, campo.partenza, campo.bandiera);
     if (!isFinite(minimo)) continue;
+    if (tratti){
+      const k = trattiMinimi(campo, campo.partenza, campo.bandiera);
+      if (k < tratti[0] || k > tratti[1]) continue;
+    }
     return {campo, minimo, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10};
   }
   throw new Error("Missione non generata");
+}
+
+// Dal punto dove si sbatte contro il lago, girando di 90° dalla parte «lato» (1 destra, −1 sinistra):
+// esiste un numero di passi di lato con cui si supera il lago e si torna sulla linea senza urti?
+function latoLibero(campo, colpo, celle, lato){
+  const az = azimutTra(campo, campo.partenza, campo.bandiera), v = vettore(az + campo.X);
+  // quanto avanti bisogna andare per superare il lago, più un po' di margine
+  let oltre = 0;
+  for (const [x, y] of celle) for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]])
+    oltre = Math.max(oltre, (x * CELLA + dx * CELLA - colpo.x) * v.x + (y * CELLA + dy * CELLA - colpo.y) * v.y);
+  oltre += 30;
+  for (let L = 20; L <= 300; L += 10){
+    const s1 = cammina(campo, colpo, az + 90 * lato, L); if (s1.urto) return false;
+    const s2 = cammina(campo, s1.pos, az, oltre); if (s2.urto) continue;
+    const s3 = cammina(campo, s2.pos, az - 90 * lato, L); if (s3.urto) continue;
+    const s4 = cammina(campo, s3.pos, azimutTra(campo, s3.pos, campo.bandiera), dist(s3.pos, campo.bandiera)); if (s4.urto) continue;
+    return true;
+  }
+  return false;
 }
 
 export function missioneCampo(el, api, opz){
@@ -64,7 +90,7 @@ export function missioneCampo(el, api, opz){
       <p class="hint">Per camminare: metti l'azimut sulla ghiera, girati finché il rosso è nella casa, poi scrivi ${passi ? "i doppi passi" : "i metri"} e premi OK.</p>
       <div class="esp-marcia"></div>
     </div>`;
-  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, onArrivo: ({tratti, urti, metri}) => {
+  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
     const rapporto = metri / minimo;
     let stelle = rapporto <= 1.3 && urti <= 1 ? 3 : rapporto <= 1.8 && urti <= 3 ? 2 : 1;
     let superato = true, extra = "";

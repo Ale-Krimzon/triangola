@@ -3,6 +3,7 @@
 //
 //   const p = creaPanorama(contenitore, {oggetti, seme, nastro: "lettere" | "gradi" | "nessuno", onTocca, onGira})
 //   oggetti: [{id, icona, gradi, distanza?}]   distanza in metri (facoltativa: cambia la grandezza)
+//            con da, a, vicino, colore, bordo: una fascia larga a terra (un ostacolo vicino), da «da» ad «a» gradi
 //   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
 //   onGira(gradi): chiamata ogni volta che chi gioca si gira
 //   passi: i pulsanti per girarsi, in gradi (default [-45, -10, 10, 45])
@@ -39,7 +40,17 @@ export function creaPanorama(el, opz){
     for (let px = 0; px <= 400; px += 4){ const b = Math.round(norm(dir + (px - 200) / 400 * FOV)) % 360; p += ` L${px} ${H - 16 - colline[b]}`; }
     s += `<path d="${p} L400 ${H} Z" fill="#a3b9a1"/><rect x="0" y="${H}" width="400" height="${200 - H}" fill="#86a862"/>`;
     for (const o of oggetti.slice().sort((a, b) => (b.distanza || 0) - (a.distanza || 0))){
-      const rr = rel(o.gradi); if (Math.abs(rr) > FOV / 2 + 12) continue;
+      const rr = rel(o.gradi), mezza = o.da !== undefined ? (o.a - o.da) / 2 : 0; if (Math.abs(rr) > FOV / 2 + 12 + mezza) continue;
+      if (o.da !== undefined){
+        // fascia a terra: più è vicina, più è alta e in basso
+        const x1 = x(rel(o.gradi) + (o.da - o.gradi)), x2 = x(rel(o.gradi) + (o.a - o.gradi));
+        const t = Math.max(0, Math.min(1, o.vicino / 100)), alto = H + 2 + t * 10, basso = H + 14 + (1 - t) * 52;
+        s += `<g class="ogg fascia" data-id="${o.id}"><rect x="${x1}" y="${alto}" width="${Math.max(2, x2 - x1)}" height="${basso - alto}" fill="${o.colore}" stroke="${o.bordo}" stroke-width="1.2" rx="3"/>`;
+        const vx = Math.max(x1 + 12, Math.min(x2 - 12, x(rr)));
+        if (x2 - x1 > 18) s += `<text x="${vx}" y="${(alto + basso) / 2 + 7}" font-size="${Math.min(22, 10 + (basso - alto) / 4)}" text-anchor="middle">${o.icona}</text>`;
+        s += `</g>`;
+        continue;
+      }
       const size = o.distanza ? Math.max(18, Math.min(56, 1400 / o.distanza)) : 44;
       const cls = segni[o.id] ? `ogg ${segni[o.id]}` : "ogg";
       s += `<g class="${cls}" data-id="${o.id}"><text x="${x(rr)}" y="${H + 14}" font-size="${size}" text-anchor="middle">${o.icona}</text></g>`;

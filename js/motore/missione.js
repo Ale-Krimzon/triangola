@@ -10,7 +10,7 @@
 import {generatore} from "./caso.js";
 import {scenaConBussola} from "./bussola.js";
 import {tastierino} from "./tasti.js";
-import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, OSTACOLI, frecciaSvg} from "./campo.js";
+import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, frecciaSvg} from "./campo.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
@@ -71,20 +71,30 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 }
 
 // passo: metri di un doppio passo (sezione 7), oppure null per scrivere i metri
-export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false} = {}){
+// linea: {da, a} la linea dritta da seguire (metodo dei 90°): dopo il secondo tratto di lato
+//        l'esploratore sa, a parole, se è tornato sulla linea
+export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null} = {}){
   let pos = {...partenza}, dir = inizio, ghiera = 0, tratti = 0, urti = 0, metri = 0, finito = false;
   const percorso = [{...pos}];
   el.innerHTML = `<div class="marcia">
       <div class="quiz-testa"><span>Tratti: <b class="m-tratti">0</b> · urti: <b class="m-urti">0</b></span><span>Metri: <b class="m-metri">0</b></span></div>
       <div class="m-scena"></div>
+      <p class="m-davanti" aria-live="polite"></p>
       <div class="m-esito" aria-live="polite"></div>
       <p class="centro m-domanda">${passo ? `Quanti <b>doppi passi</b>? (Il tuo doppio passo è <b>${passo.toLocaleString("it-IT")} m</b>.)` : "Quanti <b>metri</b> cammini dritto davanti a te?"}</p>
       <div class="tastiera-box"></div>
     </div>`;
   const $ = s => el.querySelector(s);
-  let scena;
+  let scena, lati = 0;
+  const azLinea = linea ? azimutTra(campo, linea.da, linea.a) : 0;
+  // distanza di p dalla linea dritta
+  const fuoriLinea = p => {
+    const {da, a} = linea, L = dist(da, a);
+    return Math.abs((a.x - da.x) * (da.y - p.y) - (da.x - p.x) * (a.y - da.y)) / L;
+  };
   function mostraScena(){
-    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: visibili(campo, pos), gradi: true, inizio: dir, ghiera, seme});
+    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: visibili(campo, pos), gradi: true, inizio: dir, ghiera, seme,
+      onGira: d => { $(".m-davanti").innerHTML = `👀 Davanti a te: ${davanti(campo, pos, d).testo}`; }});
   }
   mostraScena();
   const t = tastierino($(".tastiera-box"), {cifre: 4, unita: passo ? " doppi passi" : " m", onInvio: n => {
@@ -99,6 +109,13 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     const d = dist(pos, campo.bandiera);
     let msg = `🚶 Hai camminato verso ${tre(dir)}° per ${Math.round(ris.fatti)} m${passo ? ` (${n} doppi passi)` : ""}.`;
     if (ris.urto) msg = `🛑 Ti sei fermato dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""}: davanti c'è ${ris.urto === "bordo" ? "il recinto del campo" : OSTACOLI[ris.urto].nome}. Dillo al navigatore.`;
+    if (linea){
+      const scarto = Math.abs(((dir - azLinea + 540) % 360) - 180);
+      if (scarto > 60 && scarto < 120 && ++lati % 2 === 0 && !ris.urto){
+        const f = fuoriLinea(pos);
+        msg += f < 10 ? " 📏 Sei di nuovo sulla linea dritta: quasi esatto!" : f < 30 ? " 📏 Sei vicino alla linea dritta, un po' fuori: pochi passi di differenza." : " 📏 Sei lontano dalla linea dritta: hai rifatto gli stessi passi del primo tratto di lato?";
+      }
+    }
     if (mostraPosizione) msg += ` Ora sei nel quadretto ${String.fromCharCode(65 + Math.floor(pos.x / 100))}${Math.floor(pos.y / 100) + 1}.`;
     t.svuota();
     if (d <= 25){

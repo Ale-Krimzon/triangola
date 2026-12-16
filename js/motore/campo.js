@@ -10,6 +10,8 @@
 //   creaCampo(r, opzioni)       → campo
 //   cammina(campo, da, azimut, metri) → {pos, fatti, urto}
 //   azimutTra(campo, a, b)      → azimut vero da a verso b
+//   visibili(campo, pos)        → che cosa vede l'esploratore (ostacoli solo entro VISTA = 100 m)
+//   davanti(campo, pos, azimut) → che cosa c'è davanti, a parole (proprio davanti, vicino, più avanti, libero)
 //   strada(campo, a, b)         → lunghezza della strada più corta che evita gli ostacoli
 //   campoSvg(campo, opzioni)    → la carta del navigatore (1 unità = 1 metro)
 
@@ -167,6 +169,27 @@ export function strada(campo, a, b){
   return D[1];
 }
 
+// Il minimo numero di tratti dritti per andare da a a b senza urti (grafo di visibilità
+// sugli angoli degli ostacoli). Serve a scegliere campi né troppo facili né impossibili.
+export function trattiMinimi(campo, a, b){
+  const nodi = [a, b], off = 6;
+  for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
+    const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
+    for (const [x, y] of [[c * CELLA - off, r * CELLA - off], [(c + 1) * CELLA + off, r * CELLA - off], [c * CELLA - off, (r + 1) * CELLA + off], [(c + 1) * CELLA + off, (r + 1) * CELLA + off]]){
+      const p = {x, y};
+      if (!urtoIn(campo, p, 3)) nodi.push(p);
+    }
+  }
+  const livello = Array(nodi.length).fill(-1), coda = [0];
+  livello[0] = 0;
+  while (coda.length){
+    const u = coda.shift();
+    if (u === 1) return livello[1];
+    for (let v = 0; v < nodi.length; v++) if (livello[v] < 0 && libera(campo, nodi[u], nodi[v])){ livello[v] = livello[u] + 1; coda.push(v); }
+  }
+  return Infinity;
+}
+
 // ---------- la carta del navigatore ----------
 const M = 70;   // margine per lettere, numeri, freccia del nord e scala
 const f = v => Math.round(v * 10) / 10;
@@ -243,6 +266,11 @@ export function inMetriCampo(svg, e){
 }
 
 // Quello che l'esploratore vede intorno a sé dalla posizione pos (azimut veri)
+// Quanto lontano si vedono gli ostacoli (i punti di riferimento alti si vedono sempre)
+export const VISTA = 100;
+
+// Che cosa vede l'esploratore da pos: punti di riferimento (alti sempre, bassi entro 350 m),
+// ostacoli entro VISTA metri come fasce larghe (da, a in gradi), la bandiera entro 150 m.
 export function visibili(campo, pos, {conBandiera = true} = {}){
   const ogg = [];
   for (const p of campo.punti){
@@ -251,12 +279,33 @@ export function visibili(campo, pos, {conBandiera = true} = {}){
   }
   for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
     const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
-    const q = centro(c, r), d = dist(pos, q);
-    if (d < 230) ogg.push({id: `o${c}-${r}`, icona: OSTACOLI[g.tipo].icona, gradi: azimutTra(campo, pos, q), distanza: 25 + d * .15, ostacolo: true});
+    // distanza dal punto più vicino del quadretto
+    const x0 = c * CELLA, y0 = r * CELLA;
+    const dx = Math.max(x0 - pos.x, 0, pos.x - x0 - CELLA), dy = Math.max(y0 - pos.y, 0, pos.y - y0 - CELLA), d = Math.hypot(dx, dy);
+    if (d > VISTA) continue;
+    // fascia: solo la parte del quadretto entro VISTA metri (punti di prova sparsi nel quadretto)
+    const q = centro(c, r), mezzo = azimutTra(campo, pos, q), rel = [];
+    for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++){
+      const pt = {x: x0 + i * CELLA / 10, y: y0 + j * CELLA / 10};
+      if (dist(pos, pt) <= VISTA) rel.push(((azimutTra(campo, pos, pt) - mezzo + 540) % 360) - 180);
+    }
+    if (!rel.length) continue;
+    let da = Math.min(...rel), a = Math.max(...rel);
+    if (a - da > 178){ da = -89; a = 89; }   // ci sei proprio attaccato
+    ogg.push({id: `o${c}-${r}`, icona: OSTACOLI[g.tipo].icona, gradi: mezzo, da: mezzo + da, a: mezzo + a, vicino: d, colore: OSTACOLI[g.tipo].colore, bordo: OSTACOLI[g.tipo].bordo, distanza: 25 + Math.max(d, 10) * .6, ostacolo: true});
   }
   const db = dist(pos, campo.bandiera);
   if (conBandiera && db < 150) ogg.push({id: "bandiera", icona: "🚩", nome: "la bandiera", gradi: azimutTra(campo, pos, campo.bandiera), distanza: 20 + db * .2});
   return ogg;
+}
+
+// Che cosa c'è davanti, guardando verso azimut, entro VISTA metri: a parole, senza metri.
+export function davanti(campo, pos, azimut){
+  const ris = cammina(campo, pos, azimut, VISTA);
+  if (!ris.urto) return {libero: true, testo: "<b>libero</b>, fin dove vedi bene"};
+  const cosa = ris.urto === "bordo" ? "🚧 il recinto del campo" : `${OSTACOLI[ris.urto].icona} ${OSTACOLI[ris.urto].nome.replace(/^(un|una) /, "")}`;
+  const dove = ris.fatti < 20 ? "proprio davanti" : ris.fatti < 50 ? "vicino" : "più avanti";
+  return {libero: false, urto: ris.urto, testo: `${cosa} <b>${dove}</b>`};
 }
 
 // Griglia con il goniometro e la freccia del nord a X gradi (sezione 6)
