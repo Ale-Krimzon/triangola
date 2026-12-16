@@ -22,13 +22,14 @@ Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.5.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.6.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
 - **Sezioni 3 e 4 giocabili** («L'azimut» e «La carta»): bussola con la ghiera in gradi e la lente, carte topografiche con simboli, scala e righello.
 - **Sezione 5 giocabile** («Il reticolo»): carte a quadretti con lettere e numeri, battaglia topografica e percorso dettato.
-- Le missioni delle sezioni 6–10 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
+- **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore.
+- Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - Gli altri livelli sono in preparazione.
 
 ## Provarlo sul computer
