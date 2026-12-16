@@ -10,14 +10,16 @@
 import {generatore} from "./caso.js";
 import {scenaConBussola} from "./bussola.js";
 import {tastierino} from "./tasti.js";
-import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, frecciaSvg} from "./campo.js";
+import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, LINEE, frecciaSvg, incrocioLinee, quotaIn, vicinoLinea} from "./campo.js";
+import {salita as pendioTra} from "./rilievo.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
 
 // scala: es. 10000 → il goniometro dà la distanza in centimetri sulla carta, da trasformare in metri (sezione 10)
 // segnaBandiera: in più lo strumento «🚩 Segna la bandiera» (sezione 9)
-export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false} = {}){
+// fissi: segni sempre disegnati (per esempio le tappe); bandieraIcona: al posto di 🚩
+export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false, fissi = [], bandieraIcona = "🚩"} = {}){
   let modo = "goniometro", gon = {a: null, b: null}, marcatore = null, lineeTracciate = [], puntoRetta = null, bandieraSegnata = null;
   const strumenti = [["goniometro", "📐 Goniometro"], ...(esploratore ? [["esploratore", "🧒 Segna l'esploratore"]] : []), ...(rette ? [["retta", "✏️ Traccia una retta"]] : []), ...(segnaBandiera ? [["bandiera", "🚩 Segna la bandiera"]] : [])];
   el.innerHTML = `<div class="carta-nav">
@@ -42,8 +44,8 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     retta: "Tocca il punto da cui parte la retta (per esempio un punto di riferimento), poi scrivi l'angolo sulla griglia.",
   };
   function disegna(){
-    box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
-      segni: [...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
+    box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, bandieraIcona, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
+      segni: [...fissi, ...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
     el.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("primario", b.dataset.m === modo));
     if (modo === "goniometro" && gon.a && gon.b) lettura.innerHTML = `📐 Angolo sulla griglia: <b>${tre(angoloGriglia(gon.a, gon.b))}°</b> · ${scala ? `sulla carta: <b>${(dist(gon.a, gon.b) / (scala / 100)).toLocaleString("it-IT", {maximumFractionDigits: 1, minimumFractionDigits: 1})} cm</b> (scala 1:${scala.toLocaleString("it-IT")})` : `distanza: <b>${Math.round(dist(gon.a, gon.b) / 5) * 5} m</b>`}`;
     else lettura.innerHTML = `<span class="hint">${spiega[modo]}</span>`;
@@ -79,13 +81,29 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //        l'esploratore sa, a parole, se è tornato sulla linea
 // bandieraSempre: la bandiera si vede da lontano (sezione 9); arrivo: false = arrivare alla bandiera non finisce il gioco
 // La bussola indica il nord magnetico (campo.D): le letture dell'esploratore sono azimut magnetici.
-export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true} = {}){
-  const D = campo.D || 0;
+// Opzioni delle sezioni 13–17:
+//   altimetro   mostra la quota dove si trova l'esploratore
+//   salita      con i doppi passi: in salita il passo si accorcia, in discesa si allunga un poco
+//   nebbia      si vede solo entro tanti metri (niente punti alti lontani)
+//   errore      gradi massimi di errore della bussola a ogni tratto (nebbia, terreno difficile)
+//   raggio      quanto vicino bisogna arrivare alla bandiera (default 25 m); bandieraVista: da quanto lontano si vede
+//   tappe       [{x, y, nome, icona}] da raggiungere una dopo l'altra (l'ultima è la bandiera)
+//   bandieraIcona  per esempio 🏠 il rifugio
+// Sentieri e torrenti (campo.linee) fermano il cammino quando li incontri: li hai trovati!
+export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true,
+    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null} = {}){
+  const D = campo.D || 0, casoErrore = generatore(`${seme}-errore`);
+  if (window.__TRIANGOLA_TEST) Object.assign(window.__TRIANGOLA_TEST, {campo, pos: {...partenza}, passo, tappe});   // solo per i test automatici
+  let tappa = 0;
+  if (tappe) campo.bandiera = tappe[0];
+  const icona = () => tappe ? (tappe[tappa].icona || "🚩") : bandieraIcona;
   let pos = {...partenza}, dir = inizio, ghiera = 0, tratti = 0, urti = 0, metri = 0, finito = false;
   const percorso = [{...pos}];
   el.innerHTML = `<div class="marcia">
       <div class="quiz-testa"><span>Tratti: <b class="m-tratti">0</b> · urti: <b class="m-urti">0</b></span><span>Metri: <b class="m-metri">0</b></span></div>
-      <div class="m-scena"></div>
+      ${tappe ? `<p class="centro m-tappa"></p>` : ""}
+      <div class="m-scena${nebbia ? " nebbia" : ""}"></div>
+      ${altimetro ? `<p class="centro m-quota"></p>` : ""}
       <p class="m-davanti" aria-live="polite"></p>
       <div class="m-esito" aria-live="polite"></div>
       <details class="m-diario" hidden><summary>📋 I tuoi tratti</summary><ol></ol></details>
@@ -101,21 +119,40 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     return Math.abs((a.x - da.x) * (da.y - p.y) - (da.x - p.x) * (a.y - da.y)) / L;
   };
   function mostraScena(){
-    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: visibili(campo, pos, {bandieraSempre}), gradi: true, inizio: dir, ghiera, seme, declinazione: D,
+    if (altimetro) $(".m-quota").innerHTML = `⛰️ Altimetro: <b>${Math.round(quotaIn(campo, pos))} m</b>`;
+    if (tappe) $(".m-tappa").innerHTML = `Tappa <b>${tappa + 1} di ${tappe.length}</b>${tappe[tappa].nome ? `: ${tappe[tappa].icona || ""} ${tappe[tappa].nome}` : ""}`;
+    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: visibili(campo, pos, {bandieraSempre, nebbia, bandieraVista, bandieraIcona: icona()}), gradi: true, inizio: dir, ghiera, seme, declinazione: D,
       onGira: d => { $(".m-davanti").innerHTML = `👀 Davanti a te: ${davanti(campo, pos, d).testo}`; }});
   }
   mostraScena();
   const t = tastierino($(".tastiera-box"), {cifre: 4, unita: passo ? " doppi passi" : " m", onInvio: n => {
     if (finito || !n) return;
     dir = scena.pano.direzione(); ghiera = scena.bussola.ghiera();
-    const m = passo ? n * passo : n;
-    const ris = cammina(campo, pos, dir, m);
+    let m = passo ? n * passo : n, nota = "";
+    // in salita il doppio passo si accorcia (in discesa si allunga un poco)
+    if (salita && passo && campo.rilievo){
+      const v = {x: Math.sin((dir + campo.X) * Math.PI / 180), y: Math.cos((dir + campo.X) * Math.PI / 180)};
+      const p = pendioTra(campo.rilievo, pos, {x: pos.x + v.x * m, y: pos.y + v.y * m});
+      const k = p > 0 ? Math.max(.55, 1 - 1.6 * p) : Math.min(1.1, 1 - .4 * p);
+      if (k < .95) nota = ` ⛰️ In salita il passo si accorcia: ${n} doppi passi sono stati solo ${Math.round(m * k)} m.`;
+      else if (k > 1.03) nota = ` In discesa il passo si allunga un poco: ${Math.round(m * k)} m.`;
+      m *= k;
+    }
+    // la bussola non è perfetta (nebbia, terreno difficile): qualche grado di errore
+    const dirVera = errore ? dir + (casoErrore() * 2 - 1) * errore : dir;
+    const ris = cammina(campo, pos, dirVera, m);
+    // sentieri e torrenti: se li incontri, ti fermi lì
+    const inc = incrocioLinee(campo, pos, ris.pos);
+    if (inc){ ris.pos = inc.p; ris.fatti = inc.d; ris.urto = null; ris.linea = inc.linea; }
     tratti++; metri += ris.fatti;
     if (ris.urto) urti++;
     pos = ris.pos; percorso.push({...pos});
+    if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.pos = {...pos};   // solo per i test automatici
     $(".m-tratti").textContent = tratti; $(".m-urti").textContent = urti; $(".m-metri").textContent = Math.round(metri);
     const d = dist(pos, campo.bandiera);
     let msg = `🚶 Hai camminato verso ${tre(dir - D + 360)}° per ${Math.round(ris.fatti)} m${passo ? ` (${n} doppi passi)` : ""}.`;
+    msg += nota;
+    if (ris.linea) msg = `${LINEE[ris.linea.tipo].icona} Dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""} sei arrivato <b>${LINEE[ris.linea.tipo].su}</b>! Ti sei fermato lì. Dillo al navigatore.`;
     if (ris.urto) msg = `🛑 Ti sei fermato dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""}: davanti c'è ${ris.urto === "bordo" ? "il recinto del campo" : OSTACOLI[ris.urto].nome}. Dillo al navigatore.`;
     if (linea){
       // tratto di lato: a destra (+) o a sinistra (−) della linea. Si dice se si è tornati sulla linea
@@ -131,19 +168,25 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     // il diario dei tratti: azimut e distanza, uno per uno
     const quanto = passo ? `${ris.urto ? Math.round(ris.fatti / passo) : n} doppi passi (${Math.round(ris.fatti)} m)` : `${Math.round(ris.fatti)} m`;
     const riga = document.createElement("li");
-    riga.innerHTML = `<b>${tre(dir - D + 360)}°</b> · ${quanto}${ris.urto ? ` <span class="m-urto">🛑 fermato davanti ${ris.urto === "bordo" ? "al recinto" : `a ${OSTACOLI[ris.urto].nome}`}: ne avevi scritti ${n}</span>` : ""}`;
+    riga.innerHTML = `<b>${tre(dir - D + 360)}°</b> · ${quanto}${ris.linea ? ` <span>${LINEE[ris.linea.tipo].icona} fermato ${LINEE[ris.linea.tipo].su}</span>` : ""}${ris.urto ? ` <span class="m-urto">🛑 fermato davanti ${ris.urto === "bordo" ? "al recinto" : `a ${OSTACOLI[ris.urto].nome}`}: ne avevi scritti ${n}</span>` : ""}`;
     $(".m-diario ol").appendChild(riga);
     $(".m-diario").hidden = false; $(".m-diario").open = true;
     if (mostraPosizione) msg += ` Ora sei nel quadretto ${String.fromCharCode(65 + Math.floor(pos.x / 100))}${Math.floor(pos.y / 100) + 1}.`;
     t.svuota();
-    if (arrivo && d <= 25){
+    if (onTratto) onTratto({pos, ris, tratti, urti, metri});
+    if (arrivo && d <= raggio && tappe && tappa + 1 < tappe.length){
+      tappa++; campo.bandiera = tappe[tappa];
+      $(".m-esito").innerHTML = `<div class="msg bene">✅ Tappa ${tappa} raggiunta! Ora la tappa ${tappa + 1}: chiedi al navigatore.</div>`;
+      return mostraScena();
+    }
+    if (arrivo && d <= raggio){
       finito = true;
-      $(".m-esito").innerHTML = `<div class="msg bene">🚩 Sei arrivato alla bandiera!</div>`;
+      $(".m-esito").innerHTML = `<div class="msg bene">${icona()} Sei arrivato${tappe ? " all'ultima tappa" : bandieraIcona === "🚩" ? " alla bandiera" : ""}!</div>`;
       t.blocca(true);
       return setTimeout(() => onArrivo({tratti, urti, metri, percorso}), 900);
     }
-    $(".m-esito").innerHTML = `<div class="msg ${ris.urto ? "avviso" : ""}">${msg}${d < 150 ? " Vedi la bandiera 🚩!" : ""}</div>`;
+    $(".m-esito").innerHTML = `<div class="msg ${ris.urto ? "avviso" : ""}">${msg}${d < (bandieraSempre ? 0 : Math.min(bandieraVista, nebbia || Infinity)) ? ` Vedi ${icona()}!` : ""}</div>`;
     mostraScena();
   }});
-  return {posizione: () => pos, percorso: () => percorso};
+  return {posizione: () => pos, percorso: () => percorso, tappa: () => tappa};
 }

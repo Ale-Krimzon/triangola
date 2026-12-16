@@ -16,6 +16,7 @@
 //   campoSvg(campo, opzioni)    → la carta del navigatore (1 unità = 1 metro)
 
 import {norm} from "./direzioni.js";
+import {creaRilievo, quota, pendenza, isoipseSvg} from "./rilievo.js";
 
 export const CELLA = 100, N = 10, LATO = CELLA * N;
 export const LETTERE = "ABCDEFGHIJ";
@@ -24,6 +25,13 @@ export const OSTACOLI = {
   lago: {nome: "un lago", icona: "🌊", colore: "#a9d6f0", bordo: "#1f78c8"},
   roccia: {nome: "una parete di roccia", icona: "🪨", colore: "#d8d1c4", bordo: "#8f8677"},
   rovi: {nome: "un bosco di rovi", icona: "🌿", colore: "#b9d9a6", bordo: "#5c9a4a"},
+  // un pendio troppo ripido (sezioni 13–17): sulla carta NON è colorato, si capisce dalle curve di livello fitte
+  ripido: {nome: "un pendio troppo ripido", icona: "⛰️", colore: "#d9c3a0", bordo: "#8a6a3a", nascosto: true},
+};
+// Linee lunghe sulla carta (sezioni 14–17): sentieri e torrenti. campo.linee = [{tipo, punti, nome}]
+export const LINEE = {
+  sentiero: {nome: "il sentiero", su: "sul sentiero", icona: "🥾", colore: "#8a5a2b", colorePano: "#cdb084"},
+  torrente: {nome: "il torrente", su: "al torrente", icona: "🏞️", colore: "#1f78c8", colorePano: "#7fbfe6"},
 };
 export const ALTI = [
   {icona: "⛪", nome: "il campanile"}, {icona: "🗼", nome: "la torre"}, {icona: "📡", nome: "l'antenna"},
@@ -47,7 +55,9 @@ export const nomeCella = p => LETTERE[Math.floor(p.x / CELLA)] + (Math.floor(p.y
 //   bassi      quanti punti di riferimento bassi, oltre ai 3 alti
 //   declinazione  true: c'è una declinazione magnetica D (da 5° a 12°, est o ovest; nel gioco più grande
 //                 che in Italia, apposta). La bussola indica il nord magnetico: azimut magnetico = azimut − D
-export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi = 1, declinazione = false} = {}){
+//   rilievo    true o {ripida, soglia}: colline e curve di livello; i quadretti dove il pendio supera
+//              «soglia» (metri di salita per metro) diventano ostacoli «ripido», non colorati sulla carta
+export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi = 1, declinazione = false, rilievo = false} = {}){
   const X = ruotata ? 10 + 5 * r.intero(69) : 0;
   const D = declinazione ? [-1, 1][r.intero(2)] * (5 + r.intero(8)) : 0;
   for (let tentativo = 0; tentativo < 400; tentativo++){
@@ -84,6 +94,18 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
       }
       macchia++;
     }
+    let ril = null;
+    if (rilievo){
+      const o = rilievo === true ? {} : rilievo;
+      ril = creaRilievo(r, {ripida: !!o.ripida});
+      const soglia = o.soglia ?? 1;   // 100% = 45°: lì non si passa
+      if (o.ripida) for (let c = 0; c < N; c++) for (let rr = 0; rr < N; rr++){
+        if (griglia[c][rr]) continue;
+        let max = 0;
+        for (const [i, j] of [[.2, .2], [.5, .2], [.8, .2], [.2, .5], [.5, .5], [.8, .5], [.2, .8], [.5, .8], [.8, .8]]) max = Math.max(max, pendenza(ril, {x: (c + i) * CELLA, y: (rr + j) * CELLA}));
+        if (max > soglia) griglia[c][rr] = {tipo: "ripido", macchia: 998};
+      }
+    }
     const libere = [];
     for (let c = 0; c < N; c++) for (let rr = 0; rr < N; rr++) if (!griglia[c][rr]) libere.push({c, r: rr});
     const p = r.scegli(libere);
@@ -93,7 +115,7 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
     if (!raggiungibile(griglia, p, b)) continue;
     const scosta = v => v + r() * 40 - 20;
     const cp = centro(p.c, p.r), cb = centro(b.c, b.r);
-    return {X, D, griglia, punti, partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
+    return {X, D, griglia, punti, rilievo: ril, linee: [], partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
   }
   throw new Error("Campo non generato");
 }
@@ -205,17 +227,25 @@ let contatore = 0;
 //   goniometro {a, b}                  goniometro centrato in a, verso b
 //   tratti     [[p1, p2, …]]           percorsi disegnati
 //   scala      es. 10000: al posto della barra in metri si scrive «Scala 1:10 000» (sezione 10)
-export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null} = {}){
+//   bandieraIcona  al posto di 🚩 (per esempio 🏠 il rifugio)
+export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩"} = {}){
   const Y = y => LATO - y, id = `campo${++contatore}`;
   let s = `<svg viewBox="${-M} ${-M} ${LATO + 2 * M} ${LATO + 2 * M + 60}" class="campo-svg" role="img" aria-label="Carta del campo" font-family="system-ui, sans-serif">`;
   s += `<defs><clipPath id="${id}"><rect x="0" y="0" width="${LATO}" height="${LATO}"/></clipPath></defs>`;
   s += `<rect x="0" y="0" width="${LATO}" height="${LATO}" fill="#f6f1e3"/>`;
   s += `<g clip-path="url(#${id})">`;
   for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
-    const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
+    const g = campo.griglia[c][r]; if (!g || g.tipo === "punto" || OSTACOLI[g.tipo].nascosto) continue;
     const o = OSTACOLI[g.tipo], x = c * CELLA, y = Y((r + 1) * CELLA);
     s += `<rect x="${x}" y="${y}" width="${CELLA}" height="${CELLA}" fill="${o.colore}"/>`;
     s += `<text x="${x + 50}" y="${y + 64}" font-size="38" text-anchor="middle" opacity=".75">${o.icona}</text>`;
+  }
+  if (campo.rilievo) s += isoipseSvg(campo.rilievo, {Y, equi: 10, lato: LATO, passo: 20});
+  for (const l of campo.linee || []){
+    const L = LINEE[l.tipo], pts = l.punti.map(p => `${f(p.x)},${f(Y(p.y))}`).join(" ");
+    if (l.tipo === "torrente") s += `<polyline points="${pts}" fill="none" stroke="${L.colore}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`;
+    else s += `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" opacity=".7"/><polyline points="${pts}" fill="none" stroke="${L.colore}" stroke-width="7" stroke-dasharray="18 10" stroke-linejoin="round"/>`;
+    for (const m of l.segni || []) s += `<text x="${f(m.x)}" y="${f(Y(m.y) + 18)}" font-size="${m.grande ? 56 : 44}" text-anchor="middle">${m.icona}</text>`;
   }
   for (let k = 0; k <= N; k++){
     s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" stroke="#26241f" stroke-opacity=".3" stroke-width="2"/>`;
@@ -228,7 +258,7 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
   }
   for (const p of campo.punti) s += `<text x="${f(p.x)}" y="${f(Y(p.y) + 22)}" font-size="${p.alto ? 62 : 50}" text-anchor="middle">${p.icona}</text>`;
   if (partenza) s += `<circle cx="${f(campo.partenza.x)}" cy="${f(Y(campo.partenza.y))}" r="16" fill="#1f6fb3" stroke="#fff" stroke-width="5"/>`;
-  if (bandiera) s += `<text x="${f(campo.bandiera.x + 10)}" y="${f(Y(campo.bandiera.y) + 8)}" font-size="56" text-anchor="middle">🚩</text>`;
+  if (bandiera) s += `<text x="${f(campo.bandiera.x + 10)}" y="${f(Y(campo.bandiera.y) + 8)}" font-size="56" text-anchor="middle">${bandieraIcona}</text>`;
   for (const g of segni) s += `<text x="${f(g.x)}" y="${f(Y(g.y) + (g.grande ? 20 : 14))}" font-size="${g.grande ? 60 : 42}" text-anchor="middle">${g.testo}</text>`;
   if (goniometro && goniometro.a) s += goniometroSvg(goniometro.a, goniometro.b, Y, campo);
   s += `</g><rect x="0" y="0" width="${LATO}" height="${LATO}" fill="none" stroke="#26241f" stroke-width="4"/>`;
@@ -288,31 +318,45 @@ export const VISTA = 100;
 
 // Che cosa vede l'esploratore da pos: punti di riferimento (alti sempre, bassi entro 350 m),
 // ostacoli entro VISTA metri come fasce larghe (da, a in gradi), la bandiera entro 150 m.
-export function visibili(campo, pos, {conBandiera = true, bandieraSempre = false} = {}){
-  const ogg = [];
+// nebbia: si vede solo entro tanti metri (sezioni 15 e 17); bandieraVista: da quanto lontano si vede la bandiera
+export function visibili(campo, pos, {conBandiera = true, bandieraSempre = false, nebbia = null, bandieraVista = 150, bandieraIcona = "🚩"} = {}){
+  const ogg = [], vista = nebbia ? Math.min(VISTA, nebbia) : VISTA;
   for (const p of campo.punti){
     const d = dist(pos, p);
-    if (p.alto || d < 350) ogg.push({id: p.id, icona: p.icona, nome: p.nome, gradi: azimutTra(campo, pos, p), distanza: p.alto ? 40 + d * .02 : 35 + d * .1});
+    if (nebbia ? d < nebbia : (p.alto || d < 350)) ogg.push({id: p.id, icona: p.icona, nome: p.nome, gradi: azimutTra(campo, pos, p), distanza: p.alto ? 40 + d * .02 : 35 + d * .1});
   }
   for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
     const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
     // distanza dal punto più vicino del quadretto
     const x0 = c * CELLA, y0 = r * CELLA;
     const dx = Math.max(x0 - pos.x, 0, pos.x - x0 - CELLA), dy = Math.max(y0 - pos.y, 0, pos.y - y0 - CELLA), d = Math.hypot(dx, dy);
-    if (d > VISTA) continue;
+    if (d > vista) continue;
     // fascia: solo la parte del quadretto entro VISTA metri (punti di prova sparsi nel quadretto)
     const q = centro(c, r), mezzo = azimutTra(campo, pos, q), rel = [];
     for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++){
       const pt = {x: x0 + i * CELLA / 10, y: y0 + j * CELLA / 10};
-      if (dist(pos, pt) <= VISTA) rel.push(((azimutTra(campo, pos, pt) - mezzo + 540) % 360) - 180);
+      if (dist(pos, pt) <= vista) rel.push(((azimutTra(campo, pos, pt) - mezzo + 540) % 360) - 180);
     }
     if (!rel.length) continue;
     let da = Math.min(...rel), a = Math.max(...rel);
     if (a - da > 178){ da = -89; a = 89; }   // ci sei proprio attaccato
     ogg.push({id: `o${c}-${r}`, icona: OSTACOLI[g.tipo].icona, gradi: mezzo, da: mezzo + da, a: mezzo + a, vicino: d, colore: OSTACOLI[g.tipo].colore, bordo: OSTACOLI[g.tipo].bordo, distanza: 25 + Math.max(d, 10) * .6, ostacolo: true});
   }
+  // sentieri e torrenti: una fascia a terra per la parte entro la vista; se ci sei sopra, il sentiero davanti e dietro
+  for (const [k, l] of (campo.linee || []).entries()){
+    const L = LINEE[l.tipo], vicini = puntiLinea(l, 5).filter(q => dist(pos, q) <= vista);
+    if (!vicini.length) continue;
+    const vic = Math.min(...vicini.map(q => dist(pos, q)));
+    if (vic < 8){
+      const {dir} = vicinoLinea(l, pos);
+      for (const [i, a] of [norm(dir - campo.X), norm(dir - campo.X + 180)].entries()) ogg.push({id: `l${k}-${i}`, gradi: a, sentiero: true, colore: L.colorePano});
+      continue;
+    }
+    const mezzo = azimutTra(campo, pos, vicinoLinea(l, pos).p), rel = vicini.map(q => ((azimutTra(campo, pos, q) - mezzo + 540) % 360) - 180);
+    ogg.push({id: `l${k}`, icona: L.icona, gradi: mezzo, da: mezzo + Math.min(...rel), a: mezzo + Math.max(...rel), vicino: vic, colore: L.colorePano, bordo: L.colore, distanza: 25 + vic * .6, ostacolo: true});
+  }
   const db = dist(pos, campo.bandiera);
-  if (conBandiera && (db < 150 || bandieraSempre)) ogg.push({id: "bandiera", icona: "🚩", nome: "la bandiera", gradi: azimutTra(campo, pos, campo.bandiera), distanza: 20 + db * .2});
+  if (conBandiera && (db < bandieraVista || bandieraSempre)) ogg.push({id: "bandiera", icona: bandieraIcona, nome: "la bandiera", gradi: azimutTra(campo, pos, campo.bandiera), distanza: 20 + db * .2});
   return ogg;
 }
 
@@ -350,3 +394,51 @@ export function frecciaSvg(X, D = 0){
   s += `<text x="0" y="114" font-size="8.5" text-anchor="middle" fill="#6d6a5f">0° = lato alto della griglia</text>`;
   return s + `<circle r="3" fill="#26241f"/></svg>`;
 }
+
+// ---------- linee lunghe: sentieri e torrenti ----------
+// Punti fitti lungo la linea, ogni «passo» metri
+export function puntiLinea(l, passo = 5){
+  const out = [];
+  for (let i = 0; i + 1 < l.punti.length; i++){
+    const a = l.punti[i], b = l.punti[i + 1], d = dist(a, b), n = Math.max(1, Math.ceil(d / passo));
+    for (let k = 0; k < n; k++) out.push({x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n});
+  }
+  out.push(l.punti.at(-1));
+  return out;
+}
+// Il punto della linea più vicino a p, la distanza e la direzione della linea lì (angolo sulla griglia)
+export function vicinoLinea(l, p){
+  let best = null;
+  for (let i = 0; i + 1 < l.punti.length; i++){
+    const a = l.punti[i], b = l.punti[i + 1], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy;
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (L2 || 1)));
+    const q = {x: a.x + dx * t, y: a.y + dy * t}, d = dist(p, q);
+    if (!best || d < best.d) best = {p: q, d, dir: angoloGriglia(a, b), lungo: i, t};
+  }
+  return best;
+}
+// Lunghezza di una linea fino al punto più vicino a p (per «quanta strada ho fatto»)
+export function lungoLinea(l, p){
+  const v = vicinoLinea(l, p);
+  let s = 0;
+  for (let i = 0; i < v.lungo; i++) s += dist(l.punti[i], l.punti[i + 1]);
+  return s + dist(l.punti[v.lungo], v.p);
+}
+// Il primo punto in cui il segmento a→b incrocia una delle linee (oltre «salta» metri da a)
+export function incrocioLinee(campo, a, b, salta = 3){
+  let best = null;
+  for (const l of campo.linee || []){
+    if (vicinoLinea(l, a).d < 8) continue;   // ci sei già sopra: camminarci lungo non ti ferma
+    for (let i = 0; i + 1 < l.punti.length; i++){
+      const p = l.punti[i], q = l.punti[i + 1];
+      const r = {x: b.x - a.x, y: b.y - a.y}, s = {x: q.x - p.x, y: q.y - p.y}, den = r.x * s.y - r.y * s.x;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((p.x - a.x) * s.y - (p.y - a.y) * s.x) / den, u = ((p.x - a.x) * r.y - (p.y - a.y) * r.x) / den;
+      if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+      const d = t * Math.hypot(r.x, r.y);
+      if (d > salta && (!best || d < best.d)) best = {d, p: {x: a.x + r.x * t, y: a.y + r.y * t}, linea: l};
+    }
+  }
+  return best;
+}
+export const quotaIn = (campo, p) => campo.rilievo ? quota(campo.rilievo, p) : null;

@@ -3,6 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.9.0 — 16 dicembre 2026
+
+**Tutto il percorso è giocabile**, dalla sezione 1 alla 17. Manca solo l'Approfondimento (sezione 18). Ancora tutto disegnato, niente carte vere.
+
+- **Sezione 13 «Altimetria»**: teoria (curve di livello, equidistanza, curve maestre, profilo, in salita il passo si accorcia); allenamenti «Sali o scendi?» (sali, scendi, colle; dove è più ripido; che quota ha un punto) e «Disegna il profilo» (quale profilo è quello giusto); missione «Marcia in salita» con l'altimetro, in cui il doppio passo si accorcia in salita; prova finale con pendii troppo ripidi per passare, che sulla carta non sono colorati e si capiscono solo dalle curve fittissime.
+- **Sezione 14 «Sapere sempre dove sei»**: teoria (velocità media, cronometro fermo nelle soste, tempo × velocità, una retta e un sentiero, quota e curve di livello); allenamenti «La mia velocità» e «Quanta strada ho fatto?» (si tocca la carta lungo il sentiero); missioni «Una retta e un sentiero» (basta un azimut) e «Quota e curve di livello» (con l'altimetro); prova finale con carta ruotata e declinazione, errore sotto i 35 m.
+- **Sezione 15 «Tecniche da esperti»**: teoria (la strada breve non è la più sicura, punto d'attacco e punto di mira, nebbia); missioni «La strada breve non è la più sicura» e «Nebbia» (si vede solo a pochi metri e la bussola sbaglia di qualche grado); prova finale «Il traguardo nascosto», una lanterna che si vede solo da 15 m, da raggiungere con il punto d'attacco.
+- **Sezione 16 «Preparare un'uscita»**: teoria (tabella di marcia, regola dei tempi del gioco, alternative); allenamento «Calcola i tempi»; missione e prova in cui il navigatore compila e controlla la tabella di marcia (azimut, metri, dislivello, minuti) e poi guida l'esploratore di tappa in tappa.
+- **Sezione 17 «Ritrovare il sentiero»**: teoria (fermarsi, restare insieme, tornare all'ultimo punto sicuro, corrimano, mira di lato, quando chiamare il 112 secondo CAI e Soccorso Alpino); allenamenti «Prima di tutto fermati» e «Torna all'ultimo punto sicuro»; missioni «Il corrimano» (perso nella nebbia, trovare il torrente e poi il ponte) e «Mira di lato verso il sentiero»; prova finale «Ritrova il sentiero e arriva al rifugio».
+- Il campo delle missioni ha ora colline e curve di livello, l'altimetro, sentieri e torrenti che fermano il cammino quando li incontri, la nebbia, l'errore della bussola e le tappe una dopo l'altra.
+
 ## 0.8.1 — 16 dicembre 2026
 
 - Riquadro «La freccia del nord di questa carta, sul goniometro»: la scritta sul lato alto della griglia copriva la N quando la freccia era quasi verticale. Ora sotto la griglia c'è la didascalia «0° = lato alto della griglia», che non copre mai la freccia.
