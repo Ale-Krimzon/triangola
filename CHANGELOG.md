@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.6.2 — 16 dicembre 2026
+
+- **Nuovo allenamento nella sezione 6: «Orienta la carta con la bussola»**. La carta è sul tavolo, vista dall'alto, con la bussola appoggiata sopra. Si gira la ghiera finché le linee meridiane della bussola sono parallele ai meridiani blu della carta (con la N verso il nord della carta), poi si gira tutta la carta finché l'ago rosso entra nella casa. Cinque carte: la prima con il nord in alto, le altre con la freccia del nord ruotata. Gli errori sono spiegati: ghiera al contrario, linee non parallele, bianco nella casa, ago non ancora nella casa.
+- Teoria della sezione 6: nuovo paragrafo «Orientare la carta con la bussola».
+
 ## 0.6.1 — 16 dicembre 2026
 
 - **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo *proprio davanti*, *vicino*, *più avanti*, oppure *libero, fin dove vedi bene*.
