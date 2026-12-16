@@ -7,7 +7,8 @@
 //     parti    true = ogni parte si può toccare (data-parte="…")
 //     colori   {parte: colore} per evidenziare delle parti, es. {ago: "#ffb300"}
 //
-//   creaBussola(el, {ghiera, onCambia})  → bussola "viva" con i pulsanti per girare la ghiera
+//   creaBussola(el, {ghiera, gradi, onCambia})  → bussola "viva" con i pulsanti per girare la ghiera
+//     gradi = true: ghiera con i gradi, pulsanti da 1° e 10° e la lente per leggere il grado esatto
 //     .gira(dir)      chi gioca guarda verso dir (gradi): l'ago si sposta di conseguenza
 //     .ghiera()       la lettura all'indice (gradi)
 //     .rossoInCasa()  true se l'ago è dentro la freccia di orientamento
@@ -34,7 +35,7 @@ export const parte = id => PARTI.find(p => p.id === id);
 const CY = 25;            // centro della ghiera
 const R_GHIERA = 59, R_CAPSULA = 39;
 
-export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}} = {}){
+export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false} = {}){
   const c = (id, normale) => colori[id] || normale;
   const tocca = id => parti ? ` data-parte="${id}" class="parte"` : ` data-pz="${id}"`;
   const spesso = id => colori[id] ? 3 : 0;
@@ -51,12 +52,25 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}} = {
   // ghiera (gira: la lettura «ghiera» sta in alto, all'indice)
   s += `<g${tocca("ghiera")}><circle cx="0" cy="${CY}" r="${R_GHIERA}" fill="${c("ghiera", "#26241f")}"/></g>`;
   s += `<g transform="rotate(${-ghiera} 0 ${CY})" pointer-events="none">`;
-  for (let g = 0; g < 360; g += 15){
+  const bianco = colori.ghiera ? "#26241f" : "#fff";
+  if (gradi){
+    // ghiera con i gradi: un segno ogni 5°, più lungo ogni 10°, numeri ogni 30° e lettere N, E, S, O
+    for (let g = 0; g < 360; g += 5){
+      const a = g * Math.PI / 180, r1 = R_GHIERA - 1.5, r2 = R_GHIERA - (g % 10 ? 4 : 7);
+      s += `<line x1="${r1 * Math.sin(a)}" y1="${CY - r1 * Math.cos(a)}" x2="${r2 * Math.sin(a)}" y2="${CY - r2 * Math.cos(a)}" stroke="${bianco}" stroke-width="${g % 10 ? .6 : 1}"/>`;
+    }
+    for (let g = 0; g < 360; g += 30){
+      const a = g * Math.PI / 180, r = R_GHIERA - 13;
+      const x = r * Math.sin(a), y = CY - r * Math.cos(a);
+      const testo = {0: "N", 90: "E", 180: "S", 270: "O"}[g] ?? g;
+      s += `<text x="${x}" y="${y + 3}" font-size="${g % 90 ? 7.5 : 10.5}" font-weight="700" text-anchor="middle" fill="${g === 0 ? "#ff8a7a" : bianco}" transform="rotate(${g} ${x} ${y})">${testo}</text>`;
+    }
+  } else for (let g = 0; g < 360; g += 15){
     if (g % 45 === 0) continue;   // sulle 8 direzioni c'è la lettera
     const a = g * Math.PI / 180, r1 = R_GHIERA - 2, r2 = R_GHIERA - 6;
-    s += `<line x1="${r1 * Math.sin(a)}" y1="${CY - r1 * Math.cos(a)}" x2="${r2 * Math.sin(a)}" y2="${CY - r2 * Math.cos(a)}" stroke="${colori.ghiera ? "#26241f" : "#fff"}" stroke-width="1"/>`;
+    s += `<line x1="${r1 * Math.sin(a)}" y1="${CY - r1 * Math.cos(a)}" x2="${r2 * Math.sin(a)}" y2="${CY - r2 * Math.cos(a)}" stroke="${bianco}" stroke-width="1"/>`;
   }
-  for (const d of DIREZIONI){
+  if (!gradi) for (const d of DIREZIONI){
     const a = d.gradi * Math.PI / 180, r = R_GHIERA - 10;
     const x = r * Math.sin(a), y = CY - r * Math.cos(a);
     s += `<text x="${x}" y="${y + (d.gradi % 90 ? 3 : 4)}" font-size="${d.gradi % 90 ? 8.5 : 11.5}" font-weight="700" text-anchor="middle" fill="${d.gradi === 0 ? "#ff8a7a" : colori.ghiera ? "#26241f" : "#fff"}" transform="rotate(${d.gradi} ${x} ${y})">${d.sigla}</text>`;
@@ -87,18 +101,23 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}} = {
 // Differenza tra due direzioni, da 0 a 180
 export const scarto = (a, b) => { const d = Math.abs(norm(a) - norm(b)) % 360; return d > 180 ? 360 - d : d; };
 
-export function creaBussola(el, {ghiera = 0, ghieraMobile = true, onCambia = () => {}} = {}){
+export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, onCambia = () => {}} = {}){
   let dir = 0, g = ghiera;
+  const passi = gradi ? [-10, -1, 1, 10] : [-45, 45];
+  const nome = p => gradi ? (p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`) : (p < 0 ? "⟲ ghiera" : "ghiera ⟳");
   el.innerHTML = `<div class="bussola-box">
       <div class="bussola-disegno"></div>
+      ${gradi ? `<div class="lente-box" aria-hidden="true"></div>` : ""}
       ${ghieraMobile ? `<div class="bussola-giro">
-        <button class="btn" data-ghiera="-45" aria-label="Gira la ghiera a sinistra">⟲ ghiera</button>
-        <button class="btn" data-ghiera="45" aria-label="Gira la ghiera a destra">ghiera ⟳</button>
+        ${passi.map(p => `<button class="btn" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a sinistra" : "a destra"}${gradi ? ` di ${Math.abs(p)} gradi` : ""}">${nome(p)}</button>`).join("")}
       </div>` : ""}
     </div>`;
-  const disegno = el.querySelector(".bussola-disegno");
+  const disegno = el.querySelector(".bussola-disegno"), lente = el.querySelector(".lente-box");
   // l'ago indica il nord: se guardo verso dir, il nord è a -dir rispetto alla freccia di direzione
-  const ridisegna = () => { disegno.innerHTML = bussolaSvg({ago: norm(-dir), ghiera: g}); };
+  const ridisegna = () => {
+    disegno.innerHTML = bussolaSvg({ago: norm(-dir), ghiera: g, gradi});
+    if (lente) lente.innerHTML = lenteSvg(g);
+  };
   el.querySelectorAll("[data-ghiera]").forEach(b => b.onclick = () => { g = norm(g + Number(b.dataset.ghiera)); ridisegna(); onCambia(g); });
   ridisegna();
   return {
@@ -109,13 +128,28 @@ export function creaBussola(el, {ghiera = 0, ghieraMobile = true, onCambia = () 
   };
 }
 
+// La lente sopra l'indice: la ghiera vista da vicino, per leggere il grado esatto
+export function lenteSvg(g){
+  let s = `<svg viewBox="0 0 200 40" class="lente-svg" role="img" aria-label="Lente sull'indice della ghiera">`;
+  s += `<rect x="0" y="0" width="200" height="40" rx="8" fill="#26241f"/>`;
+  for (let d = Math.floor(g) - 16; d <= Math.ceil(g) + 16; d++){
+    const x = 100 + (d - g) * 6;
+    if (x < 4 || x > 196) continue;
+    const b = norm(d), L = b % 10 === 0 ? 12 : b % 5 === 0 ? 8 : 5;
+    s += `<line x1="${x}" y1="40" x2="${x}" y2="${40 - L}" stroke="#fff" stroke-width="${b % 10 === 0 ? 1.4 : .8}"/>`;
+    if (b % 10 === 0) s += `<text x="${x}" y="19" font-size="12" font-weight="700" text-anchor="middle" fill="${b === 0 ? "#ff8a7a" : "#fff"}">${String(b).padStart(3, "0")}</text>`;
+  }
+  s += `<line x1="100" y1="2" x2="100" y2="40" stroke="#ff7043" stroke-width="2"/><polygon points="94,0 106,0 100,7" fill="#ff7043"/>`;
+  return s + `</svg>`;
+}
+
 const SFONDO = ["🌳", "🌲", "🏠", "⛰️", "🌳", "🪨"];
 
 // Panorama + bussola, collegati: quando ti giri, l'ago si sposta
-export function scenaConBussola(corpo, r, {oggetti, onTocca} = {}){
+export function scenaConBussola(corpo, r, {oggetti, onTocca, gradi = false, inizio} = {}){
   corpo.innerHTML = `<div class="con-bussola"><div class="cb-pano"></div><div class="cb-bussola"></div></div>`;
-  const b = creaBussola(corpo.querySelector(".cb-bussola"));
+  const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi});
   const ogg = oggetti || r.mescola(DIREZIONI).slice(0, 5).map((d, k) => ({id: k, icona: SFONDO[k], gradi: (d.gradi + 10 + r.intero(25)) % 360}));
-  const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: String(r()), nastro: "nessuno", inizio: 10 * r.intero(36), onGira: d => b.gira(d), onTocca});
+  const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: String(r()), nastro: "nessuno", inizio: inizio ?? 10 * r.intero(36), onGira: d => b.gira(d), onTocca, ...(gradi ? {passi: [-45, -10, -1, 1, 10, 45]} : {})});
   return {pano: p, bussola: b};
 }

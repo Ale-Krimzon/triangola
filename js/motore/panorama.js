@@ -5,6 +5,7 @@
 //   oggetti: [{id, icona, gradi, distanza?}]   distanza in metri (facoltativa: cambia la grandezza)
 //   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
 //   onGira(gradi): chiamata ogni volta che chi gioca si gira
+//   passi: i pulsanti per girarsi, in gradi (default [-45, -10, 10, 45])
 //   p.evidenzia(id, "giusto" | "sbagliato")    p.direzione()   p.distruggi()
 
 import {generatore} from "./caso.js";
@@ -13,7 +14,8 @@ import {DIREZIONI, norm} from "./direzioni.js";
 const FOV = 100;   // gradi visibili
 
 export function creaPanorama(el, opz){
-  const {oggetti, seme = "colline", nastro = "lettere", onTocca = () => {}, onGira = () => {}} = opz;
+  const {oggetti, seme = "colline", nastro = "lettere", onTocca = () => {}, onGira = () => {}, passi = [-45, -10, 10, 45]} = opz;
+  const nomePasso = g => ({"-45": "⟲", "-10": "◀", "10": "▶", "45": "⟳", "-1": "‹1°", "1": "1°›"})[g] || (g > 0 ? `${g}°›` : `‹${-g}°`);
   let dir = opz.inizio ?? 0;
   const segni = {};
   const r = generatore(seme + "-colline");
@@ -23,10 +25,7 @@ export function creaPanorama(el, opz){
   el.innerHTML = `<div class="pano">
       <svg viewBox="0 0 400 200" class="pano-svg" role="img" aria-label="Il paesaggio intorno a te"></svg>
       <div class="pano-giro">
-        <button class="btn" data-g="-45" aria-label="Gira a sinistra di molto">⟲</button>
-        <button class="btn" data-g="-10" aria-label="Gira a sinistra">◀</button>
-        <button class="btn" data-g="10" aria-label="Gira a destra">▶</button>
-        <button class="btn" data-g="45" aria-label="Gira a destra di molto">⟳</button>
+        ${passi.map(g => `<button class="btn" data-g="${g}" aria-label="Gira a ${g < 0 ? "sinistra" : "destra"} di ${Math.abs(g)} gradi">${nomePasso(g)}</button>`).join("")}
       </div>
     </div>`;
   const svg = el.querySelector("svg");
