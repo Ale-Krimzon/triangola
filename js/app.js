@@ -5,7 +5,7 @@
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
 
-import { SEZIONI, ETA, TIPO, sezione, PROTOTIPO, REPOSITORY } from './dati.js';
+import { SEZIONI, ETA, TIPO, sezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
@@ -65,12 +65,18 @@ function paginaHome() {
   h += `<section class="fascia speciale"><h3 class="fascia-titolo">Sezione speciale <span class="hint">si sblocca giocando</span></h3><div class="percorso">
       <a class="sez ${st.cls}" href="#/sezione/${sx.n}"><span class="num">${sx.n}</span><span class="txt"><b>${sx.titolo}</b><span>${sx.breve}</span></span><span class="stato">${st.txt}</span></a></div></section>`;
   h += `<section class="fascia gioco-libero"><h3 class="fascia-titolo">Gioco libero <span class="hint">il primo prototipo di Triangola!</span></h3>
-      <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, con carta e bussola: per allenarsi quando si vuole, fuori dal percorso.</span></span><span class="stato">↗</span></a></section>`;
+      <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, con carta e bussola: per allenarsi quando si vuole, fuori dal percorso.</span></span><span class="stato">↗</span></a>
+      <a class="sez" href="${SPECIALE}"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! Animali che si muovono e un traguardo che cambia: usa tutte le tecniche che conosci. (In costruzione)</span></span><span class="stato">↗</span></a></section>`;
+
   const d = PR.distintivi();
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
   const salta = $('#saltaTest');
-  if (salta) salta.onclick = () => { rimandaTest(); paginaHome(); };
+  if (salta)
+    salta.onclick = () => {
+      rimandaTest();
+      paginaHome();
+    };
 }
 
 /* ---------- pagina di una sezione ---------- */
@@ -284,8 +290,7 @@ function vai() {
     dove = 'test di ingresso';
     main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Da dove parto?</h2><div id="area-test"></div>`;
     paginaTest($('#area-test'));
-  }
-  else if (parti[0] === 'gioca') {
+  } else if (parti[0] === 'gioca') {
     dove = `livello ${parti[1]}`;
     paginaGioco(main(), parti[1], mio, () => giro);
   } else paginaHome();

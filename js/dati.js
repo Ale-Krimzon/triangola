@@ -21,6 +21,8 @@
 
 // Il prototipo del gioco resta disponibile come «gioco libero» dalla home
 export const PROTOTIPO = 'prototipo/index.html';
+// La missione speciale
+export const SPECIALE = 'speciale/index.html';
 // Il repository del progetto (pulsante in Info)
 export const REPOSITORY = 'https://github.com/triangola-scout/triangola';
 
@@ -66,7 +68,14 @@ export const SEZIONI = [
       { id: '2.a3', tipo: 'allenamento', titolo: 'Girati verso…', durata: 5, gioco: '2-girati' },
       { id: '2.a4', tipo: 'allenamento', titolo: 'Che direzione è?', durata: 5, gioco: '2-direzione' },
       { id: '2.m1', tipo: 'missione', titolo: 'Il messaggio segreto', durata: 10, coppia: true, gioco: '2-messaggio' },
-      { id: '2.m2', tipo: 'missione', titolo: 'Descrivi il paesaggio, con la bussola', durata: 10, coppia: true, gioco: '2-descrivi' },
+      {
+        id: '2.m2',
+        tipo: 'missione',
+        titolo: 'Descrivi il paesaggio, con la bussola',
+        durata: 10,
+        coppia: true,
+        gioco: '2-descrivi',
+      },
       { id: '2.p', tipo: 'prova', titolo: 'La patente della bussola', durata: 10, gioco: '2-patente' },
     ],
   },
@@ -96,7 +105,14 @@ export const SEZIONI = [
       { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '4-simboli' },
       { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '4-scala' },
       { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '4-dettato' },
-      { id: '4.p', tipo: 'prova', titolo: 'Dettato con scala variabile', durata: 15, coppia: true, gioco: '4-variabile' },
+      {
+        id: '4.p',
+        tipo: 'prova',
+        titolo: 'Dettato con scala variabile',
+        durata: 15,
+        coppia: true,
+        gioco: '4-variabile',
+      },
     ],
   },
   {
@@ -123,11 +139,24 @@ export const SEZIONI = [
     prima: [3, 4],
     teoria: '06.html',
     livelli: [
-      { id: '6.a1', tipo: 'allenamento', titolo: "Leggi la freccia e correggi l'angolo", durata: 5, gioco: '6-freccia' },
+      {
+        id: '6.a1',
+        tipo: 'allenamento',
+        titolo: "Leggi la freccia e correggi l'angolo",
+        durata: 5,
+        gioco: '6-freccia',
+      },
       { id: '6.a2', tipo: 'allenamento', titolo: 'Orienta la carta con la bussola', durata: 5, gioco: '6-orienta' },
       { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
       { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },
-      { id: '6.p', tipo: 'prova', titolo: 'Alla bandiera senza errori di orientamento', durata: 15, coppia: true, gioco: '6-prova' },
+      {
+        id: '6.p',
+        tipo: 'prova',
+        titolo: 'Alla bandiera senza errori di orientamento',
+        durata: 15,
+        coppia: true,
+        gioco: '6-prova',
+      },
     ],
   },
   {
@@ -139,10 +168,30 @@ export const SEZIONI = [
     teoria: '07.html',
     livelli: [
       { id: '7.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5, gioco: '7-passi' },
-      { id: '7.a2', tipo: 'allenamento', titolo: 'Torna indietro: il bianco nella casa', durata: 5, gioco: '7-indietro' },
-      { id: '7.m1', tipo: 'missione', titolo: 'Partenza nota, percorso tra gli ostacoli', durata: 15, coppia: true, gioco: '7-ostacoli' },
+      {
+        id: '7.a2',
+        tipo: 'allenamento',
+        titolo: 'Torna indietro: il bianco nella casa',
+        durata: 5,
+        gioco: '7-indietro',
+      },
+      {
+        id: '7.m1',
+        tipo: 'missione',
+        titolo: 'Partenza nota, percorso tra gli ostacoli',
+        durata: 15,
+        coppia: true,
+        gioco: '7-ostacoli',
+      },
       { id: '7.m2', tipo: 'missione', titolo: "Aggirare l'ostacolo", durata: 10, coppia: true, gioco: '7-aggira' },
-      { id: '7.p', tipo: 'prova', titolo: 'Alla bandiera in 4 tratti, senza urti', durata: 15, coppia: true, gioco: '7-prova' },
+      {
+        id: '7.p',
+        tipo: 'prova',
+        titolo: 'Alla bandiera in 4 tratti, senza urti',
+        durata: 15,
+        coppia: true,
+        gioco: '7-prova',
+      },
     ],
   },
   {
@@ -153,10 +202,23 @@ export const SEZIONI = [
     prima: [6, 7],
     teoria: '08.html',
     livelli: [
-      { id: '8.a1', tipo: 'allenamento', titolo: 'Il reciproco: dal bianco nella casa ai numeri', durata: 5, gioco: '8-reciproco' },
+      {
+        id: '8.a1',
+        tipo: 'allenamento',
+        titolo: 'Il reciproco: dal bianco nella casa ai numeri',
+        durata: 5,
+        gioco: '8-reciproco',
+      },
       { id: '8.a2', tipo: 'allenamento', titolo: 'Traccia le rette', durata: 10, gioco: '8-rette' },
       { id: '8.m1', tipo: 'missione', titolo: 'Dove sono? Nord in alto', durata: 20, coppia: true, gioco: '8-facile' },
-      { id: '8.m2', tipo: 'missione', titolo: 'Dove sono? Freccia ruotata', durata: 20, coppia: true, gioco: '8-ruotata' },
+      {
+        id: '8.m2',
+        tipo: 'missione',
+        titolo: 'Dove sono? Freccia ruotata',
+        durata: 20,
+        coppia: true,
+        gioco: '8-ruotata',
+      },
       { id: '8.p', tipo: 'prova', titolo: 'Dove sono? Errore sotto i 35 m', durata: 15, gioco: '8-prova' },
     ],
   },
@@ -170,7 +232,14 @@ export const SEZIONI = [
     livelli: [
       { id: '9.a1', tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5, gioco: '9-spostarsi' },
       { id: '9.m1', tipo: 'missione', titolo: 'Caccia alla bandiera', durata: 15, coppia: true, gioco: '9-caccia' },
-      { id: '9.p', tipo: 'prova', titolo: 'La bandiera con due soli azimut, errore sotto i 25 m', durata: 15, coppia: true, gioco: '9-prova' },
+      {
+        id: '9.p',
+        tipo: 'prova',
+        titolo: 'La bandiera con due soli azimut, errore sotto i 25 m',
+        durata: 15,
+        coppia: true,
+        gioco: '9-prova',
+      },
     ],
   },
   {
@@ -181,9 +250,23 @@ export const SEZIONI = [
     prima: [6, 7, 8, 9],
     teoria: '10.html',
     livelli: [
-      { id: '10.m1', tipo: 'missione', titolo: 'Missione completa breve', durata: 20, coppia: true, gioco: '10-missione' },
+      {
+        id: '10.m1',
+        tipo: 'missione',
+        titolo: 'Missione completa breve',
+        durata: 20,
+        coppia: true,
+        gioco: '10-missione',
+      },
       { id: '10.m2', tipo: 'missione', titolo: 'Missione completa lunga', durata: 30, coppia: true, gioco: '10-lunga' },
-      { id: '10.p', tipo: 'prova', titolo: 'Missione completa entro 30 minuti', durata: 30, coppia: true, gioco: '10-prova' },
+      {
+        id: '10.p',
+        tipo: 'prova',
+        titolo: 'Missione completa entro 30 minuti',
+        durata: 30,
+        coppia: true,
+        gioco: '10-prova',
+      },
     ],
   },
   {
@@ -195,10 +278,30 @@ export const SEZIONI = [
     teoria: '11.html',
     livelli: [
       { id: '11.a1', tipo: 'allenamento', titolo: 'Quale nord?', durata: 5, gioco: '11-quale' },
-      { id: '11.a2', tipo: 'allenamento', titolo: 'Aggiungi o togli: dalla carta alla bussola e ritorno', durata: 10, gioco: '11-aggiungi' },
+      {
+        id: '11.a2',
+        tipo: 'allenamento',
+        titolo: 'Aggiungi o togli: dalla carta alla bussola e ritorno',
+        durata: 10,
+        gioco: '11-aggiungi',
+      },
       { id: '11.a3', tipo: 'allenamento', titolo: 'Quando si può trascurare?', durata: 5, gioco: '11-trascurare' },
-      { id: '11.m1', tipo: 'missione', titolo: 'Alla bandiera con la declinazione', durata: 15, coppia: true, gioco: '11-missione' },
-      { id: '11.p', tipo: 'prova', titolo: 'Carta, bussola e declinazione: in 5 tratti', durata: 15, coppia: true, gioco: '11-prova' },
+      {
+        id: '11.m1',
+        tipo: 'missione',
+        titolo: 'Alla bandiera con la declinazione',
+        durata: 15,
+        coppia: true,
+        gioco: '11-missione',
+      },
+      {
+        id: '11.p',
+        tipo: 'prova',
+        titolo: 'Carta, bussola e declinazione: in 5 tratti',
+        durata: 15,
+        coppia: true,
+        gioco: '11-prova',
+      },
     ],
   },
   {
@@ -212,8 +315,22 @@ export const SEZIONI = [
       { id: '12.a1', tipo: 'allenamento', titolo: "L'azimut del sentiero", durata: 10, gioco: '12-azimut' },
       { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10, gioco: '12-lungo' },
       { id: '12.m1', tipo: 'missione', titolo: 'Al bivio', durata: 15, coppia: true, gioco: '12-bivio' },
-      { id: '12.m2', tipo: 'missione', titolo: 'Che sentiero sto facendo?', durata: 15, coppia: true, gioco: '12-sentiero' },
-      { id: '12.p', tipo: 'prova', titolo: 'Una catena di bivi: al massimo un errore', durata: 20, coppia: true, gioco: '12-prova' },
+      {
+        id: '12.m2',
+        tipo: 'missione',
+        titolo: 'Che sentiero sto facendo?',
+        durata: 15,
+        coppia: true,
+        gioco: '12-sentiero',
+      },
+      {
+        id: '12.p',
+        tipo: 'prova',
+        titolo: 'Una catena di bivi: al massimo un errore',
+        durata: 20,
+        coppia: true,
+        gioco: '12-prova',
+      },
     ],
   },
   {
@@ -227,7 +344,14 @@ export const SEZIONI = [
       { id: '13.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5, gioco: '13-sali' },
       { id: '13.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10, gioco: '13-profilo' },
       { id: '13.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true, gioco: '13-salita' },
-      { id: '13.p', tipo: 'prova', titolo: 'Missione con il rilievo: 6 tratti, al massimo 1 urto', durata: 20, coppia: true, gioco: '13-prova' },
+      {
+        id: '13.p',
+        tipo: 'prova',
+        titolo: 'Missione con il rilievo: 6 tratti, al massimo 1 urto',
+        durata: 20,
+        coppia: true,
+        gioco: '13-prova',
+      },
     ],
   },
   {
@@ -241,8 +365,22 @@ export const SEZIONI = [
       { id: '14.a1', tipo: 'allenamento', titolo: 'La mia velocità', durata: 10, gioco: '14-velocita' },
       { id: '14.a2', tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10, gioco: '14-strada' },
       { id: '14.m1', tipo: 'missione', titolo: 'Una retta e un sentiero', durata: 15, coppia: true, gioco: '14-dove' },
-      { id: '14.m2', tipo: 'missione', titolo: 'Quota e curve di livello', durata: 15, coppia: true, gioco: '14-quota' },
-      { id: '14.p', tipo: 'prova', titolo: 'Dove sono sul sentiero? Errore sotto i 35 m', durata: 20, coppia: true, gioco: '14-prova' },
+      {
+        id: '14.m2',
+        tipo: 'missione',
+        titolo: 'Quota e curve di livello',
+        durata: 15,
+        coppia: true,
+        gioco: '14-quota',
+      },
+      {
+        id: '14.p',
+        tipo: 'prova',
+        titolo: 'Dove sono sul sentiero? Errore sotto i 35 m',
+        durata: 20,
+        coppia: true,
+        gioco: '14-prova',
+      },
     ],
   },
   {
@@ -253,9 +391,23 @@ export const SEZIONI = [
     prima: [10, 13],
     teoria: '15.html',
     livelli: [
-      { id: '15.m1', tipo: 'missione', titolo: 'La strada breve non è la più sicura', durata: 20, coppia: true, gioco: '15-breve' },
+      {
+        id: '15.m1',
+        tipo: 'missione',
+        titolo: 'La strada breve non è la più sicura',
+        durata: 20,
+        coppia: true,
+        gioco: '15-breve',
+      },
       { id: '15.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true, gioco: '15-nebbia' },
-      { id: '15.p', tipo: 'prova', titolo: 'Il traguardo nascosto: in 6 tratti', durata: 20, coppia: true, gioco: '15-prova' },
+      {
+        id: '15.p',
+        tipo: 'prova',
+        titolo: 'Il traguardo nascosto: in 6 tratti',
+        durata: 20,
+        coppia: true,
+        gioco: '15-prova',
+      },
     ],
   },
   {
@@ -267,8 +419,22 @@ export const SEZIONI = [
     teoria: '16.html',
     livelli: [
       { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '16-tempi' },
-      { id: '16.m1', tipo: 'missione', titolo: 'Prepara e percorri la tabella di marcia', durata: 30, coppia: true, gioco: '16-tabella' },
-      { id: '16.p', tipo: 'prova', titolo: 'Uscita a più tappe: al massimo 2 urti', durata: 30, coppia: true, gioco: '16-prova' },
+      {
+        id: '16.m1',
+        tipo: 'missione',
+        titolo: 'Prepara e percorri la tabella di marcia',
+        durata: 30,
+        coppia: true,
+        gioco: '16-tabella',
+      },
+      {
+        id: '16.p',
+        tipo: 'prova',
+        titolo: 'Uscita a più tappe: al massimo 2 urti',
+        durata: 30,
+        coppia: true,
+        gioco: '16-prova',
+      },
     ],
   },
   {
@@ -282,8 +448,22 @@ export const SEZIONI = [
       { id: '17.a1', tipo: 'allenamento', titolo: 'Prima di tutto fermati', durata: 5, gioco: '17-fermati' },
       { id: '17.a2', tipo: 'allenamento', titolo: "Torna all'ultimo punto sicuro", durata: 10, gioco: '17-indietro' },
       { id: '17.m1', tipo: 'missione', titolo: 'Il corrimano', durata: 15, coppia: true, gioco: '17-corrimano' },
-      { id: '17.m2', tipo: 'missione', titolo: 'Mira di lato verso il sentiero', durata: 15, coppia: true, gioco: '17-mira' },
-      { id: '17.p', tipo: 'prova', titolo: 'Ritrova il sentiero e arriva al rifugio: 8 tratti, 2 urti', durata: 20, coppia: true, gioco: '17-prova' },
+      {
+        id: '17.m2',
+        tipo: 'missione',
+        titolo: 'Mira di lato verso il sentiero',
+        durata: 15,
+        coppia: true,
+        gioco: '17-mira',
+      },
+      {
+        id: '17.p',
+        tipo: 'prova',
+        titolo: 'Ritrova il sentiero e arriva al rifugio: 8 tratti, 2 urti',
+        durata: 20,
+        coppia: true,
+        gioco: '17-prova',
+      },
     ],
   },
   {
