@@ -3,10 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.6.1 — 16 dicembre 2026
+
+- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo *proprio davanti*, *vicino*, *più avanti*, oppure *libero, fin dove vedi bene*.
+- Nel paesaggio gli ostacoli si vedono solo **entro 100 m**, disegnati come **fasce larghe**: si capisce dove cominciano e dove finiscono. I punti di riferimento alti si vedono sempre.
+- **Aggirare l'ostacolo** (sezione 7): il metodo dei 90° si fa **dalla parte dove c'è spazio**, a destra o a sinistra, e poi dalla parte opposta (istruzioni e teoria aggiornate). Il gioco tiene solo campi in cui almeno da una parte il giro si può fare senza altri ostacoli. Dopo il secondo tratto di lato l'esploratore sa se è tornato sulla linea dritta (*quasi esatto*, *un po' fuori*, *lontano*).
+- **Prova finale della sezione 6**: campo con circa il 30% di ostacoli, senza linea dritta libera (servono 2 o 3 tratti), al massimo **5 tratti** e 1 urto.
+
 ## 0.6.0 — 16 dicembre 2026
 
 - **Sezioni 6, 7 e 8 giocabili**, con giochi nuovi al posto del prototipo. Il campo delle missioni (1 km × 1 km, quadretti da 100 m con lettere e numeri) ha ostacoli (laghi, pareti di roccia, rovi), punti di riferimento alti e bassi, la partenza e la bandiera; il navigatore ha la carta con 📐 goniometro, 🧒 «segna l'esploratore» e ✏️ «traccia una retta»; l'esploratore cammina nel paesaggio con la bussola in gradi e si ferma se sbatte contro un ostacolo.
-- **Sezione 6 «Orientare la carta»**: teoria (la freccia del nord, X, angolo sulla griglia = azimut + X e azimut = angolo − X, il controllo del nord); allenamento «Leggi la freccia e correggi l'angolo»; missioni «Il nord in alto» e «La freccia ruotata»; prova finale in un campo pieno di ostacoli (circa il 30%), in 5 tratti al massimo.
+- **Sezione 6 «Orientare la carta»**: teoria (la freccia del nord, X, angolo sulla griglia = azimut + X e azimut = angolo − X, il controllo del nord); allenamento «Leggi la freccia e correggi l'angolo»; missioni «Il nord in alto» e «La freccia ruotata»; prova finale in 4 tratti al massimo.
 - **Sezione 7 «Marciare all'azimut»**: teoria (doppio passo, punto di mira, metodo dei 90°, tornare indietro con il bianco nella casa); allenamenti «Passi e metri» e «Torna indietro: il bianco nella casa»; missioni «Percorso tra gli ostacoli» e «Aggirare l'ostacolo», contando i doppi passi; prova finale in 4 tratti senza urti.
 - **Sezione 8 «Dove sono? La triangolazione»**: teoria (il reciproco come «bianco nella casa» detto con i numeri, l'intersezione inversa, il triangolo d'errore); allenamenti «Il reciproco» e «Traccia le rette»; missioni in cui il navigatore non sa da dove parte l'esploratore (nord in alto e freccia ruotata); prova finale «Dove sono? Errore sotto i 35 m».
 - Nessun livello rimanda più al prototipo. Il prototipo resta nella home come **🎲 Gioco libero**.

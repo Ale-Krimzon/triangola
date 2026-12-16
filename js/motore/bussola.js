@@ -146,10 +146,10 @@ export function lenteSvg(g){
 const SFONDO = ["🌳", "🌲", "🏠", "⛰️", "🌳", "🪨"];
 
 // Panorama + bussola, collegati: quando ti giri, l'ago si sposta
-export function scenaConBussola(corpo, r, {oggetti, onTocca, gradi = false, inizio, ghiera = 0, seme} = {}){
+export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, gradi = false, inizio, ghiera = 0, seme} = {}){
   corpo.innerHTML = `<div class="con-bussola"><div class="cb-pano"></div><div class="cb-bussola"></div></div>`;
   const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi, ghiera});
   const ogg = oggetti || r.mescola(DIREZIONI).slice(0, 5).map((d, k) => ({id: k, icona: SFONDO[k], gradi: (d.gradi + 10 + r.intero(25)) % 360}));
-  const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: seme ?? String(r()), nastro: "nessuno", inizio: inizio ?? 10 * r.intero(36), onGira: d => b.gira(d), onTocca, ...(gradi ? {passi: [-45, -10, -1, 1, 10, 45]} : {})});
+  const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: seme ?? String(r()), nastro: "nessuno", inizio: inizio ?? 10 * r.intero(36), onGira: d => { b.gira(d); onGira(d); }, onTocca, ...(gradi ? {passi: [-45, -10, -1, 1, 10, 45]} : {})});
   return {pano: p, bussola: b};
 }
