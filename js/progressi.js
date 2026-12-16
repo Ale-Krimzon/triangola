@@ -1,7 +1,7 @@
 // Progressi salvati solo sul dispositivo (localStorage). Nessun dato lascia il browser.
 //
 // Struttura:
-//   { versione: 3, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10", stelle: 3} } }
+//   { versione: 4, teoria: { "1": true }, livelli: { "1.a1": {fatto: true, quando: "2026-12-10", stelle: 3} } }
 //
 // Versioni dei dati:
 //   1  percorso a 12 sezioni
@@ -10,13 +10,16 @@
 //      La teoria 2 resta la 2: il file teoria/02.html è passato alla nuova sezione.
 //   3  percorso a 14 sezioni: è stata inserita la sezione 5 «Il reticolo»,
 //      quindi livelli e teorie dalla vecchia sezione 5 in poi scalano di uno (5.a1 → 6.a1…).
+//   4  percorso a 18 sezioni: nuove sezioni 11 «I tre nord», 12 «Tecniche con bussola e carta»,
+//      14 «Sapere sempre dove sei» e 17 «Ritrovare il sentiero». Le vecchie 11, 12, 13 e 14
+//      diventano 13, 15, 16 e 18 (11.a1 → 13.a1, 12.m1 → 15.m1, 13.p → 16.p, 14.1 → 18.1).
 //
 // Una sezione è "completata" quando la sua prova finale è fatta: è questo che dà il distintivo.
 
 import {SEZIONI, sezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const VERSIONE_DATI = 3;
+const VERSIONE_DATI = 4;
 const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
 
 // Porta i progressi salvati con una versione vecchia alla struttura attuale
@@ -42,6 +45,18 @@ function aggiorna(p){
     const teoria = {};
     for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n))] = v;
     p = {...p, livelli, teoria, versione: 3};
+  }
+  if (p.versione < 4){
+    const nuovo = {11: 13, 12: 15, 13: 16, 14: 18};
+    const sposta = n => nuovo[n] || n;
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n))}.${resto}`] = v;
+    }
+    const teoria = {};
+    for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n))] = v;
+    p = {...p, livelli, teoria, versione: 4};
   }
   return p;
 }

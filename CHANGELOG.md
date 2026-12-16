@@ -3,6 +3,18 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.7.0 — 16 dicembre 2026
+
+- **Il percorso passa da 14 a 18 sezioni.** Le sezioni 1–10 restano dove sono. Nuove sezioni (per ora con i livelli «in preparazione»):
+  - **11 · I tre nord: la declinazione magnetica** (reparto): nord geografico, magnetico e della carta, quando la declinazione conta e come si corregge.
+  - **12 · Tecniche con bussola e carta** (reparto): al bivio con l'azimut del sentiero oppure con la bussola lungo il sentiero, ognuno con la sua correzione della declinazione; che sentiero sto facendo?
+  - **14 · Sapere sempre dove sei**: velocità media con i doppi passi e il cronometro, strada fatta lungo il sentiero, una retta e un sentiero, quota e curve di livello.
+  - **17 · Ritrovare il sentiero**: fermarsi, tornare all'ultimo punto sicuro, il corrimano, la mira di lato.
+- Le vecchie sezioni cambiano numero: Altimetria 11 → 13, Tecniche da esperti 12 → 15 (corrimano e mira di lato passano alla 17), Preparare un'uscita 13 → 16 (userà anche la velocità media), Approfondimento 14 → 18.
+- Approfondimento: la declinazione diventa «la declinazione nel tempo e il nord del reticolo»; nuova lezione **«Mi sono perso»**, un caso completo con la sicurezza.
+- I progressi salvati vengono spostati da soli sui nuovi numeri (dati versione 4).
+- La teoria della sezione 6 rimanda alla sezione 11 per i nord veri.
+
 ## 0.6.4 — 16 dicembre 2026
 
 - **📋 I tuoi tratti**: nelle missioni sul campo l'esploratore vede l'elenco dei tratti fatti, uno per uno, con azimut e distanza (in doppi passi e metri nella sezione 7). Se si è fermato contro un ostacolo, il tratto lo dice, insieme a quanti ne aveva scritti.

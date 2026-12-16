@@ -37,7 +37,7 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Quattordici sezioni, dalle basi fino al GPS: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Diciotto sezioni, dalle basi fino al GPS: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo l'approfondimento finale si sblocca giocando.</p>
     </section>`;
