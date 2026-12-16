@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.6.4 — 16 dicembre 2026
+
+- **📋 I tuoi tratti**: nelle missioni sul campo l'esploratore vede l'elenco dei tratti fatti, uno per uno, con azimut e distanza (in doppi passi e metri nella sezione 7). Se si è fermato contro un ostacolo, il tratto lo dice, insieme a quanti ne aveva scritti.
+- Approfondimento: in programma una lezione sull'aggiramento avanzato degli ostacoli (punto di mira oltre l'ostacolo, triangolo dei 60°, ostacoli presi di sbieco).
+
 ## 0.6.3 — 16 dicembre 2026
 
 - **Aggiornamenti più affidabili**: quando esce una versione nuova, l'app scarica i file sempre dalla rete e non dalla cache del browser (GitHub Pages la tiene 10 minuti). Prima poteva succedere che la versione nuova partisse con qualche file vecchio, per esempio senza i livelli nuovi, fino alla visita successiva.
