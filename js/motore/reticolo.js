@@ -47,7 +47,8 @@ export function creaCarta(r, {colonne = 8, righe = 8, luoghi = 6, senza = []} = 
   for (let tentativo = 0; tentativo < 200; tentativo++){
     const celle = Array.from({length: C}, () => Array(R).fill("prato"));
     const dentro = (c, rr) => c >= 0 && rr >= 0 && c < C && rr < R;
-    const libere = () => { const l = []; for (let c = 0; c < C; c++) for (let rr = 0; rr < R; rr++) if (celle[c][rr] === "prato") l.push({c, r: rr}); return l; };
+    const riservate = new Set();   // le due celle ai capi di ogni ponte: niente lago né roccia
+    const libere = (anche = false) => { const l = []; for (let c = 0; c < C; c++) for (let rr = 0; rr < R; rr++) if (celle[c][rr] === "prato" && (anche || !riservate.has(`${c},${rr}`))) l.push({c, r: rr}); return l; };
 
     // fiume, da un lato all'altro, con qualche curva
     const verticale = r() < .5;
@@ -69,16 +70,21 @@ export function creaCarta(r, {colonne = 8, righe = 8, luoghi = 6, senza = []} = 
     const p1 = ponti[0], p2 = ponti.find(p => Math.abs((verticale ? p.r - p1.r : p.c - p1.c)) >= 3);
     if (!p2) continue;
     celle[p1.c][p1.r] = "ponte"; celle[p2.c][p2.r] = "ponte";
+    // ai due capi di ogni ponte ci deve essere terreno libero, così si vede che il ponte si attraversa
+    for (const p of [p1, p2]) for (const d of [-1, 1]){
+      const q = verticale ? {c: p.c + d, r: p.r} : {c: p.c, r: p.r + d};
+      riservate.add(`${q.c},${q.r}`);
+    }
     // lago di 3 celle
     let l = r.scegli(libere()); const lago = [l]; celle[l.c][l.r] = "lago";
     for (let k = 0; k < 2; k++){
-      const vicini = lago.flatMap(q => Object.values(PASSI).map(d => ({c: q.c + d.c, r: q.r + d.r}))).filter(q => dentro(q.c, q.r) && celle[q.c][q.r] === "prato");
+      const vicini = lago.flatMap(q => Object.values(PASSI).map(d => ({c: q.c + d.c, r: q.r + d.r}))).filter(q => dentro(q.c, q.r) && celle[q.c][q.r] === "prato" && !riservate.has(`${q.c},${q.r}`));
       if (!vicini.length) break;
       l = r.scegli(vicini); lago.push(l); celle[l.c][l.r] = "lago";
     }
     // pareti di roccia e boschi
     for (let k = 0; k < 2; k++){ const q = r.scegli(libere()); celle[q.c][q.r] = "roccia"; }
-    for (let k = 0; k < 6; k++){ const q = r.scegli(libere()); celle[q.c][q.r] = "bosco"; }
+    for (let k = 0; k < 6; k++){ const q = r.scegli(libere(true)); celle[q.c][q.r] = "bosco"; }
 
     // tutte le celle percorribili devono essere collegate
     const passabile = (c, rr) => dentro(c, rr) && TERRENO[celle[c][rr]].passa;
@@ -95,7 +101,7 @@ export function creaCarta(r, {colonne = 8, righe = 8, luoghi = 6, senza = []} = 
 
     // luoghi su celle di prato, non attaccati tra loro
     const posti = [];
-    for (const q of r.mescola(libere())){
+    for (const q of r.mescola(libere(true))){
       if (posti.length >= luoghi) break;
       if (posti.every(p => Math.abs(p.c - q.c) + Math.abs(p.r - q.r) >= 2)) posti.push(q);
     }

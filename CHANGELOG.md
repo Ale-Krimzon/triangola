@@ -14,6 +14,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - Missione in coppia «Il percorso dettato»: il navigatore guida l'esploratore al tesoro solo con coordinate e azimut.
   - Prova finale «La patente del cartografo».
 - I progressi già salvati sul telefono vengono spostati da soli alla nuova numerazione.
+- Carte del reticolo: ai due capi di ogni ponte c'è sempre terreno libero (mai lago o roccia), così si capisce che il ponte si attraversa.
 - Dopo aver disinstallato l'app, il sito propone di nuovo «📲 Installa»: prima ricordava che era stata installata e non lo mostrava più.
 
 ## 0.3.2 — 15 dicembre 2026
