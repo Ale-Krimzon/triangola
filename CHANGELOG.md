@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.4.0 — in preparazione
+## 0.4.0 — 16 dicembre 2026
 
 - **Nuova sezione 5 «Il reticolo», giocabile.** I quadretti della carta hanno un nome fatto da una lettera e un numero (C3): lettere da ovest a est, numeri dal basso verso l'alto, come sulle carte topografiche («prima entri in casa, poi sali le scale»). Il percorso passa da 13 a 14 sezioni: dalla vecchia sezione 5 in poi le sezioni scalano di uno e l'Approfondimento è ora la sezione 14. «La carta» non parla più di coordinate: sono tutte qui.
   - Teoria: come si legge il reticolo, come ci si muove, la tabella che collega reticolo, direzioni e azimut.
