@@ -140,6 +140,8 @@ const FILE = [
   'assets/teoria/carta-10000.svg',
   'assets/teoria/freccia-320.svg',
   'prototipo/index.html',
+  'speciale/index.html',
+  'speciale/speciale.js',
 ];
 
 self.addEventListener('install', (e) => {
