@@ -4,6 +4,7 @@
 //   const p = creaPanorama(contenitore, {oggetti, seme, nastro: "lettere" | "gradi" | "nessuno", onTocca, onGira})
 //   oggetti: [{id, icona, gradi, distanza?}]   distanza in metri (facoltativa: cambia la grandezza)
 //            con da, a, vicino, colore, bordo: una fascia larga a terra (un ostacolo vicino), da «da» ad «a» gradi
+//            con sentiero: true un sentiero che parte dai tuoi piedi e va verso «gradi» (si può toccare)
 //   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
 //   onGira(gradi): chiamata ogni volta che chi gioca si gira
 //   passi: i pulsanti per girarsi, in gradi (default [-45, -10, 10, 45])
@@ -39,8 +40,16 @@ export function creaPanorama(el, opz){
     let p = `M0 ${H}`;
     for (let px = 0; px <= 400; px += 4){ const b = Math.round(norm(dir + (px - 200) / 400 * FOV)) % 360; p += ` L${px} ${H - 16 - colline[b]}`; }
     s += `<path d="${p} L400 ${H} Z" fill="#a3b9a1"/><rect x="0" y="${H}" width="400" height="${200 - H}" fill="#86a862"/>`;
-    for (const o of oggetti.slice().sort((a, b) => (b.distanza || 0) - (a.distanza || 0))){
+    for (const o of oggetti.slice().sort((a, b) => (b.sentiero ? 1e9 : b.distanza || 0) - (a.sentiero ? 1e9 : a.distanza || 0))){
       const rr = rel(o.gradi), mezza = o.da !== undefined ? (o.a - o.da) / 2 : 0; if (Math.abs(rr) > FOV / 2 + 12 + mezza) continue;
+      if (o.sentiero){
+        // un sentiero a terra: dai piedi di chi guarda fino all'orizzonte, verso o.gradi
+        if (Math.abs(rr) > 88) continue;
+        const xo = x(rr), cls = segni[o.id] ? `ogg sentiero ${segni[o.id]}` : "ogg sentiero";
+        s += `<g class="${cls}" data-id="${o.id}"><polygon points="${200 - 26},200 ${200 + 26},200 ${xo + 3},${H} ${xo - 3},${H}" fill="#cdb084" stroke="#a5875b" stroke-width="1.2"/></g>`;
+        if (segni[o.id]) s += `<text x="${Math.max(12, Math.min(388, xo))}" y="${H - 6}" font-size="22" text-anchor="middle">${segni[o.id] === "giusto" ? "✅" : "❌"}</text>`;
+        continue;
+      }
       if (o.da !== undefined){
         // fascia a terra: più è vicina, più è alta e in basso
         const x1 = x(rel(o.gradi) + (o.da - o.gradi)), x2 = x(rel(o.gradi) + (o.a - o.gradi));
@@ -93,7 +102,19 @@ export function creaPanorama(el, opz){
     const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
     const p = pt.matrixTransform(svg.getScreenCTM().inverse());
     let migliore = null;
-    for (const o of oggetti){ const d = Math.abs(x(rel(o.gradi)) - p.x); if (d < 30 && p.y > 60 && (!migliore || d < migliore.d)) migliore = {o, d}; }
+    for (const o of oggetti){
+      let d;
+      if (o.sentiero){
+        // distanza dal segmento piedi → orizzonte
+        const rr = rel(o.gradi); if (Math.abs(rr) > 88) continue;
+        const ax = 200, ay = 200, bx = x(rr), by = 130, t = Math.max(0, Math.min(1, ((p.x - ax) * (bx - ax) + (p.y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)));
+        d = Math.hypot(p.x - (ax + t * (bx - ax)), p.y - (ay + t * (by - ay)));
+        if (p.y < 125) continue;
+      } else {
+        d = Math.abs(x(rel(o.gradi)) - p.x); if (p.y <= 60) continue;
+      }
+      if (d < 30 && (!migliore || d < migliore.d)) migliore = {o, d};
+    }
     if (migliore) onTocca(migliore.o);
   });
   const tasti = e => { if (!document.body.contains(el)) return document.removeEventListener("keydown", tasti); if (e.key === "ArrowLeft"){ dir = norm(dir - 10); disegna(); } if (e.key === "ArrowRight"){ dir = norm(dir + 10); disegna(); } };

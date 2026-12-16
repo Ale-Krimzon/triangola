@@ -45,8 +45,11 @@ export const nomeCella = p => LETTERE[Math.floor(p.x / CELLA)] + (Math.floor(p.y
 //   densita    quanta parte del campo è occupata da ostacoli (0.12 – 0.3)
 //   minimo     distanza minima tra partenza e bandiera, in quadretti (somma di colonne e righe)
 //   bassi      quanti punti di riferimento bassi, oltre ai 3 alti
-export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi = 1} = {}){
+//   declinazione  true: c'è una declinazione magnetica D (da 5° a 12°, est o ovest; nel gioco più grande
+//                 che in Italia, apposta). La bussola indica il nord magnetico: azimut magnetico = azimut − D
+export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi = 1, declinazione = false} = {}){
   const X = ruotata ? 10 + 5 * r.intero(69) : 0;
+  const D = declinazione ? [-1, 1][r.intero(2)] * (5 + r.intero(8)) : 0;
   for (let tentativo = 0; tentativo < 400; tentativo++){
     const griglia = Array.from({length: N}, () => Array(N).fill(null));
     // tre punti alti in tre angoli diversi (buoni per triangolare), più quelli bassi
@@ -90,7 +93,7 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
     if (!raggiungibile(griglia, p, b)) continue;
     const scosta = v => v + r() * 40 - 20;
     const cp = centro(p.c, p.r), cb = centro(b.c, b.r);
-    return {X, griglia, punti, partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
+    return {X, D, griglia, punti, partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
   }
   throw new Error("Campo non generato");
 }
@@ -201,7 +204,8 @@ let contatore = 0;
 //   rette      [{p, angolo, colore}]   rette che passano per p con un angolo sulla griglia
 //   goniometro {a, b}                  goniometro centrato in a, verso b
 //   tratti     [[p1, p2, …]]           percorsi disegnati
-export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = []} = {}){
+//   scala      es. 10000: al posto della barra in metri si scrive «Scala 1:10 000» (sezione 10)
+export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null} = {}){
   const Y = y => LATO - y, id = `campo${++contatore}`;
   let s = `<svg viewBox="${-M} ${-M} ${LATO + 2 * M} ${LATO + 2 * M + 60}" class="campo-svg" role="img" aria-label="Carta del campo" font-family="system-ui, sans-serif">`;
   s += `<defs><clipPath id="${id}"><rect x="0" y="0" width="${LATO}" height="${LATO}"/></clipPath></defs>`;
@@ -234,8 +238,14 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
   }
   // freccia del nord, ruotata di X rispetto al lato alto della griglia
   s += `<g transform="translate(${LATO + 36} -34) rotate(${campo.X})"><line x1="0" y1="30" x2="0" y2="-18" stroke="#c62828" stroke-width="7"/><polygon points="0,-34 13,-12 -13,-12" fill="#c62828"/></g>`;
+  // declinazione: la freccia del nord magnetico (NM), a D gradi dalla freccia del nord
+  if (campo.D){
+    s += `<g transform="translate(${LATO + 36} -34) rotate(${campo.X + campo.D})"><line x1="0" y1="30" x2="0" y2="-24" stroke="#1f6fb3" stroke-width="6" stroke-dasharray="10 5"/><polygon points="0,-36 12,-14 0,-20" fill="#1f6fb3"/></g>`;
+    s += `<text x="0" y="${LATO + 100}" font-size="32" font-weight="700" fill="#1f6fb3">NM ┄ Declinazione ${Math.abs(campo.D)}° ${campo.D > 0 ? "E" : "O"}</text>`;
+  }
   // scala
-  s += `<g transform="translate(${LATO - 300} ${LATO + 78})"><rect x="0" y="0" width="100" height="10" fill="#26241f"/><rect x="100" y="0" width="100" height="10" fill="#fff" stroke="#26241f" stroke-width="2"/><rect x="200" y="0" width="100" height="10" fill="#26241f"/><text x="0" y="40" font-size="24" text-anchor="middle">0</text><text x="200" y="40" font-size="24" text-anchor="middle">200</text><text x="300" y="40" font-size="24" text-anchor="middle">300 m</text></g>`;
+  if (scala) s += `<text x="${LATO}" y="${LATO + 96}" font-size="30" font-weight="700" text-anchor="end" fill="#26241f">Scala 1:${scala.toLocaleString("it-IT")}</text>`;
+  else s += `<g transform="translate(${LATO - 300} ${LATO + 78})"><rect x="0" y="0" width="100" height="10" fill="#26241f"/><rect x="100" y="0" width="100" height="10" fill="#fff" stroke="#26241f" stroke-width="2"/><rect x="200" y="0" width="100" height="10" fill="#26241f"/><text x="0" y="40" font-size="24" text-anchor="middle">0</text><text x="200" y="40" font-size="24" text-anchor="middle">200</text><text x="300" y="40" font-size="24" text-anchor="middle">300 m</text></g>`;
   return s + `</svg>`;
 }
 
@@ -271,7 +281,7 @@ export const VISTA = 100;
 
 // Che cosa vede l'esploratore da pos: punti di riferimento (alti sempre, bassi entro 350 m),
 // ostacoli entro VISTA metri come fasce larghe (da, a in gradi), la bandiera entro 150 m.
-export function visibili(campo, pos, {conBandiera = true} = {}){
+export function visibili(campo, pos, {conBandiera = true, bandieraSempre = false} = {}){
   const ogg = [];
   for (const p of campo.punti){
     const d = dist(pos, p);
@@ -295,7 +305,7 @@ export function visibili(campo, pos, {conBandiera = true} = {}){
     ogg.push({id: `o${c}-${r}`, icona: OSTACOLI[g.tipo].icona, gradi: mezzo, da: mezzo + da, a: mezzo + a, vicino: d, colore: OSTACOLI[g.tipo].colore, bordo: OSTACOLI[g.tipo].bordo, distanza: 25 + Math.max(d, 10) * .6, ostacolo: true});
   }
   const db = dist(pos, campo.bandiera);
-  if (conBandiera && db < 150) ogg.push({id: "bandiera", icona: "🚩", nome: "la bandiera", gradi: azimutTra(campo, pos, campo.bandiera), distanza: 20 + db * .2});
+  if (conBandiera && (db < 150 || bandieraSempre)) ogg.push({id: "bandiera", icona: "🚩", nome: "la bandiera", gradi: azimutTra(campo, pos, campo.bandiera), distanza: 20 + db * .2});
   return ogg;
 }
 

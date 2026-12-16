@@ -4,7 +4,7 @@ Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per g
 
 Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti di riferimento, un **esploratore** è sul terreno con la sola bussola. Comunicando azimut e distanze, devono trovare dove si trova l'esploratore, dov'è il traguardo e la strada per arrivarci.
 
-Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
+Il percorso è diviso in **17 sezioni a difficoltà crescente**, più una sezione speciale di approfondimento. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
 | Fascia                                 | Sezioni                                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -15,20 +15,24 @@ Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Principi
 
-- Tutto aperto, tranne la sezione 14: se si salta avanti, il sito avvisa cosa conviene fare prima.
+- Tutto aperto, tranne la sezione 18 (Approfondimento): se si salta avanti, il sito avvisa cosa conviene fare prima.
 - Nessun account e nessun server: i progressi restano sul dispositivo di chi gioca.
 - Funziona nel browser, anche offline (PWA installabile).
 - Teoria breve e concreta: quanto basta per giocare e per uscire davvero con carta e bussola.
 
 ## Stato
 
-Versione **0.7.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.8.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
 - **Sezioni 3 e 4 giocabili** («L'azimut» e «La carta»): bussola con la ghiera in gradi e la lente, carte topografiche con simboli, scala e righello.
 - **Sezione 5 giocabile** («Il reticolo»): carte a quadretti con lettere e numeri, battaglia topografica e percorso dettato.
 - **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore.
+- **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
+- **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
+- **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
+- Per ora tutto è disegnato: niente carte vere (arriveranno più avanti).
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - Gli altri livelli sono in preparazione.
 
@@ -47,13 +51,15 @@ versione.js             numero di versione (si cambia solo qui)
 CHANGELOG.md            cosa è cambiato in ogni versione
 css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
-js/dati.js              le 14 sezioni, i livelli e i prerequisiti: si modifica qui
+js/dati.js              le 18 sezioni, i livelli e i prerequisiti: si modifica qui
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»
 js/gioco.js             pagina di gioco: ruolo, codice a 3 cifre, stelline
+js/test.js              test d'ingresso «Da dove parto?»
 js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti,
-                        bussola, serie di domande (quiz.js)
+                        bussola, serie di domande (quiz.js), carte (carta.js, reticolo.js), il campo delle
+                        missioni (campo.js, missione.js), bivi e sentieri (sentieri.js)
 js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione
 prototipo/index.html    il gioco del prototipo (v0.9)

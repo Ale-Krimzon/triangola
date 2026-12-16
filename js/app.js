@@ -3,6 +3,7 @@
 //                   #/sezione/4   pagina di una sezione
 //                   #/teoria/4    teoria di una sezione
 //                   #/info        progressi, contatti, licenze, privacy
+//                   #/test        test d'ingresso: da dove conviene partire?
 
 import { SEZIONI, ETA, TIPO, sezione, PROTOTIPO, REPOSITORY } from './dati.js';
 import * as PR from './progressi.js';
@@ -10,6 +11,7 @@ import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
 import { paginaGioco } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
+import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 
 const $ = (s) => document.querySelector(s);
 const main = () => $('#pagina');
@@ -41,6 +43,14 @@ function paginaHome() {
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo l'approfondimento finale si sblocca giocando.</p>
     </section>`;
+  // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
+  const ut = ultimoTest();
+  if (proponiTest() && !SEZIONI.some((s) => PR.avanzamento(s.n).fatti))
+    h += `<section class="scheda test-proposta"><h3>🧪 Prima volta qui? Da dove parto?</h3>
+        <p>Un piccolo test di circa 10 minuti ti dice da quale sezione conviene partire e cosa ripassare. Puoi rifarlo quando vuoi per vedere i progressi.</p>
+        <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
+  else
+    h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > 17 ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
   for (const g of gruppi) {
     h += `<section class="fascia"><h3 class="fascia-titolo">${ETA[g].nome} <span class="hint">${ETA[g].breve}</span></h3><div class="percorso">`;
     for (const s of SEZIONI.filter((x) => x.eta === g && !x.bloccata)) {
@@ -59,6 +69,8 @@ function paginaHome() {
   const d = PR.distintivi();
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
+  const salta = $('#saltaTest');
+  if (salta) salta.onclick = () => { rimandaTest(); paginaHome(); };
 }
 
 /* ---------- pagina di una sezione ---------- */
@@ -268,6 +280,11 @@ function vai() {
   if (parti[0] === 'sezione') paginaSezione(parti[1]);
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
+  else if (parti[0] === 'test') {
+    dove = 'test di ingresso';
+    main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Da dove parto?</h2><div id="area-test"></div>`;
+    paginaTest($('#area-test'));
+  }
   else if (parti[0] === 'gioca') {
     dove = `livello ${parti[1]}`;
     paginaGioco(main(), parti[1], mio, () => giro);

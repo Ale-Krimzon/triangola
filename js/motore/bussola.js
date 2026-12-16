@@ -101,7 +101,8 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gra
 // Differenza tra due direzioni, da 0 a 180
 export const scarto = (a, b) => { const d = Math.abs(norm(a) - norm(b)) % 360; return d > 180 ? 360 - d : d; };
 
-export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, onCambia = () => {}} = {}){
+// declinazione: gradi tra nord vero e nord magnetico (positiva = est). L'ago indica il nord MAGNETICO.
+export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, declinazione = 0, onCambia = () => {}} = {}){
   let dir = 0, g = ghiera;
   const passi = gradi ? [-10, -1, 1, 10] : [-45, 45];
   const nome = p => gradi ? (p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`) : (p < 0 ? "⟲ ghiera" : "ghiera ⟳");
@@ -115,7 +116,7 @@ export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false,
   const disegno = el.querySelector(".bussola-disegno"), lente = el.querySelector(".lente-box");
   // l'ago indica il nord: se guardo verso dir, il nord è a -dir rispetto alla freccia di direzione
   const ridisegna = () => {
-    disegno.innerHTML = bussolaSvg({ago: norm(-dir), ghiera: g, gradi});
+    disegno.innerHTML = bussolaSvg({ago: norm(declinazione - dir), ghiera: g, gradi});
     if (lente) lente.innerHTML = lenteSvg(g);
   };
   el.querySelectorAll("[data-ghiera]").forEach(b => b.onclick = () => { g = norm(g + Number(b.dataset.ghiera)); ridisegna(); onCambia(g); });
@@ -124,7 +125,7 @@ export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false,
     gira(d){ dir = d; ridisegna(); },
     ghiera: () => g,
     imposta(v){ g = norm(v); ridisegna(); },
-    rossoInCasa: (tolleranza = 20) => scarto(dir, g) <= tolleranza,
+    rossoInCasa: (tolleranza = 20) => scarto(dir - declinazione, g) <= tolleranza,
   };
 }
 
@@ -146,9 +147,9 @@ export function lenteSvg(g){
 const SFONDO = ["🌳", "🌲", "🏠", "⛰️", "🌳", "🪨"];
 
 // Panorama + bussola, collegati: quando ti giri, l'ago si sposta
-export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, gradi = false, inizio, ghiera = 0, seme} = {}){
+export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, gradi = false, inizio, ghiera = 0, seme, declinazione = 0} = {}){
   corpo.innerHTML = `<div class="con-bussola"><div class="cb-pano"></div><div class="cb-bussola"></div></div>`;
-  const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi, ghiera});
+  const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi, ghiera, declinazione});
   const ogg = oggetti || r.mescola(DIREZIONI).slice(0, 5).map((d, k) => ({id: k, icona: SFONDO[k], gradi: (d.gradi + 10 + r.intero(25)) % 360}));
   const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: seme ?? String(r()), nastro: "nessuno", inizio: inizio ?? 10 * r.intero(36), onGira: d => { b.gira(d); onGira(d); }, onTocca, ...(gradi ? {passi: [-45, -10, -1, 1, 10, 45]} : {})});
   return {pano: p, bussola: b};
