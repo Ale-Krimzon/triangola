@@ -1,4 +1,4 @@
-// Dati del percorso: le 14 sezioni, i loro livelli e i prerequisiti.
+// Dati del percorso: le 18 sezioni, i loro livelli e i prerequisiti.
 // Per aggiungere o modificare una sezione basta cambiare questo file.
 //
 // Campi di una sezione:
@@ -7,7 +7,7 @@
 //   eta           "lupetti" | "reparto" | "clan"   (fascia consigliata)
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
-//   bloccata      true solo per la sezione speciale 14
+//   bloccata      true solo per la sezione speciale 18 (Approfondimento)
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   teoria        file della teoria in /teoria, o null se in preparazione
 //   livelli       elenco di allenamenti (tipo "allenamento"), missioni (tipo "missione")
@@ -17,7 +17,7 @@
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
 //   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
 //   link          pagina esterna del gioco (facoltativo)
-//   richiede      solo nella sezione 14: id dei livelli o "sN" (sezione N completata)
+//   richiede      solo nella sezione 18: id dei livelli o "sN" (sezione N completata)
 
 // Il prototipo del gioco resta disponibile come «gioco libero» dalla home
 export const PROTOTIPO = 'prototipo/index.html';
@@ -188,48 +188,108 @@ export const SEZIONI = [
   },
   {
     n: 11,
+    titolo: 'I tre nord: la declinazione magnetica',
+    breve: 'Nord geografico, magnetico e della carta; quando la declinazione conta e come si corregge',
+    eta: 'reparto',
+    prima: [6],
+    teoria: null,
+    livelli: [
+      { id: '11.a1', tipo: 'allenamento', titolo: 'Quale nord?', durata: 5 },
+      { id: '11.a2', tipo: 'allenamento', titolo: 'Aggiungi o togli: dalla carta alla bussola e ritorno', durata: 10 },
+      { id: '11.a3', tipo: 'allenamento', titolo: 'Quando si può trascurare?', durata: 5 },
+      { id: '11.m1', tipo: 'missione', titolo: 'Alla bandiera con la declinazione', durata: 15, coppia: true },
+      { id: '11.p', tipo: 'prova', titolo: 'Carta, bussola e declinazione', durata: 15, coppia: true },
+    ],
+  },
+  {
+    n: 12,
+    titolo: 'Tecniche con bussola e carta',
+    breve: "Al bivio: l'azimut del sentiero oppure la bussola lungo il sentiero; che sentiero sto facendo?",
+    eta: 'reparto',
+    prima: [6, 11],
+    teoria: null,
+    livelli: [
+      { id: '12.a1', tipo: 'allenamento', titolo: "L'azimut del sentiero", durata: 10 },
+      { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10 },
+      { id: '12.m1', tipo: 'missione', titolo: 'Al bivio', durata: 15, coppia: true },
+      { id: '12.m2', tipo: 'missione', titolo: 'Che sentiero sto facendo?', durata: 15, coppia: true },
+      { id: '12.p', tipo: 'prova', titolo: 'Una catena di bivi', durata: 20, coppia: true },
+    ],
+  },
+  {
+    n: 13,
     titolo: 'Altimetria',
     breve: 'Quote, curve di livello, pendenze e profili',
     eta: 'clan',
     prima: [4, 7],
     teoria: null,
     livelli: [
-      { id: '11.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5 },
-      { id: '11.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10 },
-      { id: '11.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true },
-      { id: '11.p', tipo: 'prova', titolo: 'Missione con il rilievo', durata: 20, coppia: true },
-    ],
-  },
-  {
-    n: 12,
-    titolo: 'Tecniche da esperti',
-    breve: "Corrimano, mira di lato, punto d'attacco",
-    eta: 'clan',
-    prima: [10, 11],
-    teoria: null,
-    livelli: [
-      { id: '12.m1', tipo: 'missione', titolo: 'La strada breve non è la più sicura', durata: 20, coppia: true },
-      { id: '12.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true },
-      { id: '12.p', tipo: 'prova', titolo: 'Il traguardo nascosto', durata: 20, coppia: true },
-    ],
-  },
-  {
-    n: 13,
-    titolo: "Preparare un'uscita",
-    breve: 'Tabella di marcia, tempi di percorrenza, alternative',
-    eta: 'clan',
-    prima: [10, 11],
-    teoria: null,
-    livelli: [
-      { id: '13.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10 },
-      { id: '13.m1', tipo: 'missione', titolo: 'Prepara e percorri la tabella di marcia', durata: 30, coppia: true },
-      { id: '13.p', tipo: 'prova', titolo: 'Uscita a più tappe', durata: 30, coppia: true },
+      { id: '13.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5 },
+      { id: '13.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10 },
+      { id: '13.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true },
+      { id: '13.p', tipo: 'prova', titolo: 'Missione con il rilievo', durata: 20, coppia: true },
     ],
   },
   {
     n: 14,
+    titolo: 'Sapere sempre dove sei',
+    breve: 'Velocità media, tempo e strada fatta; una retta e un sentiero; quota e curve di livello',
+    eta: 'clan',
+    prima: [7, 8, 13],
+    teoria: null,
+    livelli: [
+      { id: '14.a1', tipo: 'allenamento', titolo: 'La mia velocità', durata: 10 },
+      { id: '14.a2', tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10 },
+      { id: '14.m1', tipo: 'missione', titolo: 'Una retta e un sentiero', durata: 15, coppia: true },
+      { id: '14.m2', tipo: 'missione', titolo: 'Quota e curve di livello', durata: 15, coppia: true },
+      { id: '14.p', tipo: 'prova', titolo: 'Dove sono sul sentiero?', durata: 20, coppia: true },
+    ],
+  },
+  {
+    n: 15,
+    titolo: 'Tecniche da esperti',
+    breve: "Punto d'attacco, la strada più sicura, la nebbia",
+    eta: 'clan',
+    prima: [10, 13],
+    teoria: null,
+    livelli: [
+      { id: '15.m1', tipo: 'missione', titolo: 'La strada breve non è la più sicura', durata: 20, coppia: true },
+      { id: '15.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true },
+      { id: '15.p', tipo: 'prova', titolo: 'Il traguardo nascosto', durata: 20, coppia: true },
+    ],
+  },
+  {
+    n: 16,
+    titolo: "Preparare un'uscita",
+    breve: 'Tabella di marcia, tempi di percorrenza, velocità media, alternative',
+    eta: 'clan',
+    prima: [10, 13, 14],
+    teoria: null,
+    livelli: [
+      { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10 },
+      { id: '16.m1', tipo: 'missione', titolo: 'Prepara e percorri la tabella di marcia', durata: 30, coppia: true },
+      { id: '16.p', tipo: 'prova', titolo: 'Uscita a più tappe', durata: 30, coppia: true },
+    ],
+  },
+  {
+    n: 17,
+    titolo: 'Ritrovare il sentiero',
+    breve: "Fermarsi, tornare all'ultimo punto sicuro, il corrimano, la mira di lato",
+    eta: 'clan',
+    prima: [12, 14, 15],
+    teoria: null,
+    livelli: [
+      { id: '17.a1', tipo: 'allenamento', titolo: 'Prima di tutto fermati', durata: 5 },
+      { id: '17.a2', tipo: 'allenamento', titolo: "Torna all'ultimo punto sicuro", durata: 10 },
+      { id: '17.m1', tipo: 'missione', titolo: 'Il corrimano', durata: 15, coppia: true },
+      { id: '17.m2', tipo: 'missione', titolo: 'Mira di lato verso il sentiero', durata: 15, coppia: true },
+      { id: '17.p', tipo: 'prova', titolo: 'Ritrova il sentiero e arriva al rifugio', durata: 20, coppia: true },
+    ],
+  },
+  {
+    n: 18,
     titolo: 'Approfondimento',
-    breve: 'Declinazione reale, coordinate, UTM, datum, GPS e carta, aggiramento avanzato degli ostacoli',
+    breve: 'Declinazione nel tempo e nord del reticolo, coordinate, UTM, datum, GPS e carta, ostacoli, mi sono perso',
     eta: 'clan',
     bloccata: true,
     apreCon: [10],
@@ -237,55 +297,63 @@ export const SEZIONI = [
     teoria: null,
     livelli: [
       {
-        id: '14.1',
+        id: '18.1',
         tipo: 'missione',
-        titolo: 'Il nord vero e la declinazione reale',
+        titolo: 'La declinazione nel tempo e il nord del reticolo',
         durata: 15,
         coppia: true,
-        richiede: ['s6', 's10'],
+        richiede: ['s10', 's11'],
       },
       {
-        id: '14.2',
+        id: '18.2',
         tipo: 'missione',
         titolo: 'Coordinate geografiche',
         durata: 15,
         coppia: true,
-        richiede: ['s5', '14.1'],
+        richiede: ['s5', '18.1'],
       },
       {
-        id: '14.3',
+        id: '18.3',
         tipo: 'missione',
         titolo: 'Proiezioni cartografiche',
         durata: 15,
         coppia: true,
-        richiede: ['14.2'],
+        richiede: ['18.2'],
       },
       {
-        id: '14.4',
+        id: '18.4',
         tipo: 'missione',
         titolo: 'Il reticolato chilometrico e le coordinate UTM',
         durata: 20,
         coppia: true,
-        richiede: ['14.3'],
+        richiede: ['18.3'],
       },
       {
-        id: '14.5',
+        id: '18.5',
         tipo: 'missione',
         titolo: 'Datum e sistemi di riferimento',
         durata: 20,
         coppia: true,
-        richiede: ['14.4'],
+        richiede: ['18.4'],
       },
-      { id: '14.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['14.5'] },
+      { id: '18.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['18.5'] },
       {
-        id: '14.7',
+        id: '18.7',
         tipo: 'missione',
         titolo: "Aggirare gli ostacoli: punto di mira oltre l'ostacolo, triangolo dei 60°, ostacoli di sbieco",
         durata: 20,
         coppia: true,
         richiede: ['s7'],
       },
-      { id: '14.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['14.6'] },
+      {
+        id: '18.8',
+        tipo: 'missione',
+        titolo: 'Mi sono perso: un caso completo, con la sicurezza (112, restare insieme, quando fermarsi)',
+        durata: 30,
+        coppia: true,
+        richiede: ['s17'],
+      },
+      { id: '18.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['18.6'] },
     ],
   },
 ];

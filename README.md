@@ -9,9 +9,9 @@ Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre 
 | Fascia                                 | Sezioni                                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola (fermata consigliata per i lupetti)                                                                                  |
-| Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa |
-| Reparto avanzato, noviziato e clan     | 11 · Altimetria — 12 · Tecniche da esperti — 13 · Preparare un'uscita |
-| Sezione speciale (si sblocca giocando) | 14 · Approfondimento: declinazione, coordinate, UTM, datum, GPS, aggiramento avanzato degli ostacoli |
+| Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa — 11 · I tre nord: la declinazione magnetica — 12 · Tecniche con bussola e carta |
+| Reparto avanzato, noviziato e clan     | 13 · Altimetria — 14 · Sapere sempre dove sei — 15 · Tecniche da esperti — 16 · Preparare un'uscita — 17 · Ritrovare il sentiero |
+| Sezione speciale (si sblocca giocando) | 18 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» |
 
 ## Principi
 
@@ -22,7 +22,7 @@ Il percorso è diviso in **14 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.6.4**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.7.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
