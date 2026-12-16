@@ -10,13 +10,14 @@
 //     passi       true: l'esploratore cammina contando i doppi passi (sezione 7)
 //     nascosta    true: il navigatore NON sa da dove parte l'esploratore (sezione 8)
 //     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
+//     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
 //     prova       {tratti, urti}: limiti per superare la prova finale
 
 import {generatore} from "../motore/caso.js";
-import {creaCampo, strada, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
+import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
 
-export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false}){
+export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null}){
   const r = generatore(`${prefisso}-${codice}`);
   for (let t = 0; t < 200; t++){
     const campo = creaCampo(r, {ruotata, densita, minimo: aggira ? 6 : 8});
@@ -37,6 +38,10 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
     }
     const minimo = strada(campo, campo.partenza, campo.bandiera);
     if (!isFinite(minimo)) continue;
+    if (tratti){
+      const k = trattiMinimi(campo, campo.partenza, campo.bandiera);
+      if (k < tratti[0] || k > tratti[1]) continue;
+    }
     return {campo, minimo, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10};
   }
   throw new Error("Missione non generata");

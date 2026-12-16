@@ -167,6 +167,27 @@ export function strada(campo, a, b){
   return D[1];
 }
 
+// Il minimo numero di tratti dritti per andare da a a b senza urti (grafo di visibilità
+// sugli angoli degli ostacoli). Serve a scegliere campi né troppo facili né impossibili.
+export function trattiMinimi(campo, a, b){
+  const nodi = [a, b], off = 6;
+  for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
+    const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
+    for (const [x, y] of [[c * CELLA - off, r * CELLA - off], [(c + 1) * CELLA + off, r * CELLA - off], [c * CELLA - off, (r + 1) * CELLA + off], [(c + 1) * CELLA + off, (r + 1) * CELLA + off]]){
+      const p = {x, y};
+      if (!urtoIn(campo, p, 3)) nodi.push(p);
+    }
+  }
+  const livello = Array(nodi.length).fill(-1), coda = [0];
+  livello[0] = 0;
+  while (coda.length){
+    const u = coda.shift();
+    if (u === 1) return livello[1];
+    for (let v = 0; v < nodi.length; v++) if (livello[v] < 0 && libera(campo, nodi[u], nodi[v])){ livello[v] = livello[u] + 1; coda.push(v); }
+  }
+  return Infinity;
+}
+
 // ---------- la carta del navigatore ----------
 const M = 70;   // margine per lettere, numeri, freccia del nord e scala
 const f = v => Math.round(v * 10) / 10;
