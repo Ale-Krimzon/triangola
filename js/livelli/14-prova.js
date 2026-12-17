@@ -1,6 +1,9 @@
-// Sezione 14 · Prova finale «Dove sono sul sentiero?» (in coppia): un solo azimut e il sentiero,
-// con la freccia del nord ruotata e la declinazione. Si supera con un errore sotto i 35 m.
-import {doveSono} from "./14-dove.js";
-export const avvia = (el, api) => doveSono(el, api, {prefisso: "14.p", tipo: "retta", ruotata: true, declinazione: true, prova: {errore: 35}, titolo: "Prova finale",
-  istruzioniNav: "L'esploratore è sul sentiero. Con <b>un solo azimut</b> trova dove: correggi la declinazione, fai il reciproco, aggiungi X e traccia la retta. Dove incrocia il sentiero, segna 🧒. Per la prova serve un errore sotto i 35 m.",
-  istruzioniEsp: "Sei fermo su un sentiero. Scegli un punto alto ben di lato rispetto al sentiero, leggi l'<b>azimut</b> con precisione e dillo al navigatore."});
+// Sezione 14 · Prova finale «Mai sopra il 30%» (in coppia): freccia ruotata, colline ripide;
+// nessun tratto sopra il 30% (al massimo 1 «urto»), in 7 tratti.
+import {missioneCampo} from "./campo-missione.js";
+import {drittoRipido, percorribile} from "./14-passaggio.js";
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.p", ruotata: true, densita: .06, rilievo: {ripida: true, soglia: 99}, prova: {tratti: 7, urti: 1}, titolo: "Prova finale",
+  prepara: campo => drittoRipido(campo, 30) && percorribile(campo, 30),
+  esploratore: {altimetro: true, pendenzaMax: 30},
+  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>7 tratti al massimo</b>, senza passare su pendii più ripidi del <b>30%</b> (al massimo un errore). Con le curve ogni 10 m, il 30% vuol dire curve più vicine di circa 33 m.",
+  istruzioniEsp: "Segui il navigatore. Dopo ogni tratto vedi la pendenza più ripida che hai incontrato: sopra il 30% conta come un urto."});

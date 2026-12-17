@@ -1,4 +1,4 @@
-// Sezione 14 · Allenamento «La mia velocità» (da soli)
+// Sezione 15 · Allenamento «La mia velocità» (da soli)
 // Doppi passi contati in un tempo → metri al minuto; metri al minuto × minuti di cammino → metri.
 // Le soste non contano (il cronometro si ferma). In salita la velocità cala.
 

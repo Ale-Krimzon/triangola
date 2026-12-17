@@ -25,7 +25,7 @@ const FISSE = r => [
   {testo: "Segui un sentiero ben segnato fino al rifugio. La declinazione conta?", opzioni: [{t: "No: è il sentiero a guidarti", ok: true}, {t: "Sì, va corretta a ogni passo"}],
     spiega: "Se segui un sentiero non marci all'azimut: è il sentiero a portarti. La bussola serve solo per controllare di essere su quello giusto."},
   {testo: "Vai verso un lungo torrente 300 m davanti a te, poi lo segui fino al ponte. Con 2° di declinazione, la correggi?", opzioni: [{t: "Si può trascurare: arriverei al torrente circa 10 m più in là", ok: true}, {t: "Va corretta: finirei 300 m fuori"}],
-    spiega: "2° su 300 m sono circa <b>10 m</b>: il torrente è lungo, lo trovi lo stesso. È la tecnica del <b>corrimano</b> (sezione 17)."},
+    spiega: "2° su 300 m sono circa <b>10 m</b>: il torrente è lungo, lo trovi lo stesso. È la tecnica del <b>corrimano</b> (sezione 18)."},
 ];
 
 export function avvia(el, api){

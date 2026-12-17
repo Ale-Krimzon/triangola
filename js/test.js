@@ -1,5 +1,5 @@
 // Test d'ingresso (pre-valutazione): da dove conviene partire?
-// Domande su tutto il percorso (sezioni 1–17, non l'Approfondimento), in ordine di difficoltà.
+// Domande su tutto il percorso (sezioni 1–18, non l'Approfondimento), in ordine di difficoltà.
 // Non si dice mai quale risposta è giusta: così il test si può rifare per vedere i progressi.
 // Ogni domanda ha sempre «Non lo so». I numeri cambiano a ogni test.
 //
@@ -102,19 +102,25 @@ export function domande(r) {
   { const eq = r.scegli([10, 20, 25]), n = 3 + r.intero(4);
     q(13, `L'equidistanza è di ${eq} m. Salendo da un punto all'altro attraversi ${n} curve di livello. Di quanto sei salito, più o meno?`, `${eq * n} m`, [`${n} m`, `${eq} m`, `${eq * n * 10} m`]); }
 
-  // 14 · Sapere sempre dove sei
+  // 14 · Pendenze e distanza reale
+  { const d = r.scegli([100, 200, 400]), pc = r.scegli([10, 15, 20, 25]), dz = d * pc / 100;
+    const altre = [`${pc / 2}%`, `${pc * 2}%`, `${pc * 4}%`, `${dz + 5}%`].filter((x, i, a) => x !== `${pc}%` && a.indexOf(x) === i).slice(0, 3);
+    q(14, `Sulla carta un tratto è lungo ${d} m e sale di ${dz} m. Qual è la sua pendenza?`, `${pc}%`, altre); }
+  q(14, 'Sulla carta un sentiero misura 400 m, ma sale e scende parecchio. Camminandolo, la strada vera è…', 'Più lunga di 400 m', ['Esattamente 400 m', 'Più corta di 400 m', 'Dipende dalla scala della carta']);
+
+  // 15 · Sapere sempre dove sei
   { const dp = r.scegli([50, 60, 70]), p = 1.5, min = r.scegli([10, 15, 20]), m = dp * p * min;
-    q(14, `In un minuto fai ${dp} doppi passi da 1,5 m. Dopo ${min} minuti di cammino in piano, senza soste, quanta strada hai fatto?`, `circa ${num(m)} m`, [`circa ${num(dp * min)} m`, `circa ${num(m / 10)} m`, `circa ${num(m * 2)} m`]); }
+    q(15, `In un minuto fai ${dp} doppi passi da 1,5 m. Dopo ${min} minuti di cammino in piano, senza soste, quanta strada hai fatto?`, `circa ${num(m)} m`, [`circa ${num(dp * min)} m`, `circa ${num(m / 10)} m`, `circa ${num(m * 2)} m`]); }
 
-  // 15 · Tecniche da esperti
-  q(15, 'Che cos\'è il punto d\'attacco?', 'Un punto grande e facile da trovare vicino alla meta, da cui fai l\'ultimo tratto all\'azimut', ['Il punto da cui parti all\'inizio dell\'uscita', 'Il punto più alto del percorso', 'Il punto dove ci si ferma a mangiare']);
+  // 16 · Tecniche da esperti
+  q(16, 'Che cos\'è il punto d\'attacco?', 'Un punto grande e facile da trovare vicino alla meta, da cui fai l\'ultimo tratto all\'azimut', ['Il punto da cui parti all\'inizio dell\'uscita', 'Il punto più alto del percorso', 'Il punto dove ci si ferma a mangiare']);
 
-  // 16 · Preparare un'uscita
-  q(16, 'In una tabella di marcia, per ogni tappa si scrivono…', 'Azimut, distanza, dislivello e tempo previsto', ['Solo il nome della tappa', 'Solo l\'ora di partenza', 'Il numero di persone']);
+  // 17 · Preparare un'uscita
+  q(17, 'In una tabella di marcia, per ogni tappa si scrivono…', 'Azimut, distanza, dislivello e tempo previsto', ['Solo il nome della tappa', 'Solo l\'ora di partenza', 'Il numero di persone']);
 
-  // 17 · Ritrovare il sentiero
-  q(17, 'Ti accorgi di esserti perso. Qual è la prima cosa da fare?', 'Fermarsi, stare calmi e pensare a dove si è passati', ['Camminare più veloce per ritrovare la strada', 'Scendere lungo il primo torrente', 'Dividersi per cercare in più direzioni']);
-  q(17, 'Devi raggiungere un bivio lungo un sentiero che corre davanti a te. Perché miri apposta un po\' a destra del bivio?', 'Così, arrivato sul sentiero, sai che il bivio è a sinistra', ['Perché a destra la strada è più corta', 'Per non vedere il bivio troppo presto', 'Non serve: si mira sempre dritto']);
+  // 18 · Ritrovare il sentiero
+  q(18, 'Ti accorgi di esserti perso. Qual è la prima cosa da fare?', 'Fermarsi, stare calmi e pensare a dove si è passati', ['Camminare più veloce per ritrovare la strada', 'Scendere lungo il primo torrente', 'Dividersi per cercare in più direzioni']);
+  q(18, 'Devi raggiungere un bivio lungo un sentiero che corre davanti a te. Perché miri apposta un po\' a destra del bivio?', 'Così, arrivato sul sentiero, sai che il bivio è a sinistra', ['Perché a destra la strada è più corta', 'Per non vedere il bivio troppo presto', 'Non serve: si mira sempre dritto']);
 
   return D;
 }
@@ -185,7 +191,7 @@ export function paginaTest(el) {
     const icona = { sai: '✅', ripassa: '🟡', scopri: '⬜', nonvisto: '·' };
     const nome = (n) => `${n} · ${sezione(n).titolo}`;
     let consiglio;
-    if (partenza > ultima) consiglio = `<p>Hai risposto bene a tutto! Prova le <b>prove finali</b> per conquistare i distintivi, e l'<a href="#/sezione/18">Approfondimento</a> quando si sblocca.</p>`;
+    if (partenza > ultima) consiglio = `<p>Hai risposto bene a tutto! Prova le <b>prove finali</b> per conquistare i distintivi, e l'<a href="#/sezione/19">Approfondimento</a> quando si sblocca.</p>`;
     else if (!giocabile(partenza)) consiglio = `<p>Ti consiglio di partire dalla sezione <b>${nome(partenza)}</b>, che è ancora in preparazione. Intanto prova le <b>prove finali</b> delle sezioni che sai già, per conquistare i distintivi.</p>`;
     else consiglio = `<p>Ti consiglio di partire dalla sezione <a class="btn primario" href="#/sezione/${partenza}">${nome(partenza)} →</a></p><p class="hint">Comincia dalla teoria.${partenza > 1 ? ' Le sezioni prima di questa le sai già: puoi fare direttamente le loro prove finali per prendere i distintivi.' : ''}</p>`;
 

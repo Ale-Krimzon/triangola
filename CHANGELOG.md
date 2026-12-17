@@ -3,6 +3,19 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.10.0 — 17 dicembre 2026
+
+**Nuova sezione 14 «Pendenze e distanza reale»** e un'Altimetria più ricca. Le sezioni dalla 14 in poi scalano di uno: ora sono 18 più l'Approfondimento (sezione 19). I progressi salvati vengono spostati da soli.
+
+- **Sezione 14 «Pendenze e distanza reale»**: teoria (pendenza in percentuale, percentuale e gradi, il 100% è 45° e non una parete, quanto è ripido un pendio, distanza planimetrica e distanza reale con Pitagora, e perché in salita conta di più il passo che si accorcia); allenamenti «Calcola la pendenza» (con i numeri e leggendo le curve), «Percentuale o gradi?» e «Quanto è più lunga?»; missione «Scegli il passaggio»: ogni tratto su un pendio più ripido del 40% conta come un urto, quindi bisogna cercare un passaggio più dolce; prova finale «Mai sopra il 30%», in 7 tratti.
+- **Sezione 13 «Altimetria»**: teoria con le forme del terreno (cima, conca, colle, cresta, valle, versante) e il profilo altimetrico spiegato passo per passo; nuovi allenamenti «Le forme del terreno» e «Costruisci il profilo, punto per punto» (si tocca il grafico sopra ogni incrocio con una curva); nuova missione «In cima!», con la bandiera sulla vetta della collina più alta.
+- Test d'ingresso: due domande nuove sulla sezione 14.
+- Nelle missioni con le colline l'esploratore vede, dopo ogni tratto, la pendenza più ripida che ha incontrato.
+
+## 0.9.1 - 16 dicembre 2026
+
+- Piccolo fix per predisposizione a missione speciale.
+
 ## 0.9.0 — 16 dicembre 2026
 
 **Tutto il percorso è giocabile**, dalla sezione 1 alla 17. Manca solo l'Approfondimento (sezione 18). Ancora tutto disegnato, niente carte vere.

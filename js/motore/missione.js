@@ -11,7 +11,7 @@ import {generatore} from "./caso.js";
 import {scenaConBussola} from "./bussola.js";
 import {tastierino} from "./tasti.js";
 import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, LINEE, frecciaSvg, incrocioLinee, quotaIn, vicinoLinea} from "./campo.js";
-import {salita as pendioTra} from "./rilievo.js";
+import {salita as pendioTra, quota as quotaR} from "./rilievo.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
@@ -89,9 +89,10 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //   raggio      quanto vicino bisogna arrivare alla bandiera (default 25 m); bandieraVista: da quanto lontano si vede
 //   tappe       [{x, y, nome, icona}] da raggiungere una dopo l'altra (l'ultima è la bandiera)
 //   bandieraIcona  per esempio 🏠 il rifugio
+//   pendenzaMax  (sezione 14) percentuale: un tratto che passa su un pendio più ripido conta come un urto
 // Sentieri e torrenti (campo.linee) fermano il cammino quando li incontri: li hai trovati!
 export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true,
-    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null} = {}){
+    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null, pendenzaMax = null} = {}){
   const D = campo.D || 0, casoErrore = generatore(`${seme}-errore`);
   if (window.__TRIANGOLA_TEST) Object.assign(window.__TRIANGOLA_TEST, {campo, pos: {...partenza}, passo, tappe});   // solo per i test automatici
   let tappa = 0;
@@ -146,12 +147,24 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     if (inc){ ris.pos = inc.p; ris.fatti = inc.d; ris.urto = null; ris.linea = inc.linea; }
     tratti++; metri += ris.fatti;
     if (ris.urto) urti++;
+    const da = {...pos};
     pos = ris.pos; percorso.push({...pos});
     if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.pos = {...pos};   // solo per i test automatici
     $(".m-tratti").textContent = tratti; $(".m-urti").textContent = urti; $(".m-metri").textContent = Math.round(metri);
     const d = dist(pos, campo.bandiera);
     let msg = `🚶 Hai camminato verso ${tre(dir - D + 360)}° per ${Math.round(ris.fatti)} m${passo ? ` (${n} doppi passi)` : ""}.`;
     msg += nota;
+    // pendenza massima: la più ripida, a pezzi di 20 m, lungo il tratto appena fatto
+    if (pendenzaMax && campo.rilievo && ris.fatti > 5){
+      let max = 0;
+      const pezzi = Math.max(1, Math.round(ris.fatti / 20));
+      for (let i = 0; i < pezzi; i++){
+        const a = {x: da.x + (pos.x - da.x) * i / pezzi, y: da.y + (pos.y - da.y) * i / pezzi}, b = {x: da.x + (pos.x - da.x) * (i + 1) / pezzi, y: da.y + (pos.y - da.y) * (i + 1) / pezzi};
+        max = Math.max(max, Math.abs(quotaR(campo.rilievo, b) - quotaR(campo.rilievo, a)) / Math.max(1, dist(a, b)) * 100);
+      }
+      if (max > pendenzaMax){ urti++; $(".m-urti").textContent = urti; msg += ` ⚠️ In un punto il pendio arrivava al <b>${Math.round(max)}%</b>, sopra il ${pendenzaMax}%: conta come un urto.`; }
+      else msg += ` Pendenza massima del tratto: ${Math.round(max)}%.`;
+    }
     if (ris.linea) msg = `${LINEE[ris.linea.tipo].icona} Dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""} sei arrivato <b>${LINEE[ris.linea.tipo].su}</b>! Ti sei fermato lì. Dillo al navigatore.`;
     if (ris.urto) msg = `🛑 Ti sei fermato dopo ${Math.round(ris.fatti)} m${passo ? ` (circa ${Math.round(ris.fatti / passo)} doppi passi)` : ""}: davanti c'è ${ris.urto === "bordo" ? "il recinto del campo" : OSTACOLI[ris.urto].nome}. Dillo al navigatore.`;
     if (linea){

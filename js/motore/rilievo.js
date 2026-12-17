@@ -2,7 +2,7 @@
 // Coordinate in metri come nel campo (x verso destra, y verso l'alto), quote in metri sul mare.
 //
 //   creaRilievo(r, {colline, ripida})  → {colline, base, gx, gy}
-//   quota(ril, p)                      → la quota del punto p
+//   quota(ril, p)                      → la quota del punto p (ril.f(p), se il rilievo ha una sua funzione)
 //   pendenza(ril, p)                   → la pendenza massima in p (metri di salita per metro)
 //   salita(ril, a, b)                  → la pendenza media andando da a a b (+ sale, − scende)
 //   profilo(ril, a, b, n)              → n + 1 quote lungo il segmento da a a b
@@ -17,6 +17,7 @@ export function creaRilievo(r, {colline = 2 + r.intero(2), ripida = false, lato 
 }
 
 export function quota(ril, p){
+  if (ril.f) return ril.f(p);   // un rilievo disegnato apposta (per esempio le forme del terreno)
   let z = ril.base + ril.gx * p.x + ril.gy * p.y;
   for (const c of ril.colline){ const d2 = (p.x - c.x) ** 2 + (p.y - c.y) ** 2; z += c.h * Math.exp(-d2 / (2 * c.s * c.s)); }
   return z;

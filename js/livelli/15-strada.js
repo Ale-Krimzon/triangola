@@ -1,4 +1,4 @@
-// Sezione 14 · Allenamento «Quanta strada ho fatto?» (da soli)
+// Sezione 15 · Allenamento «Quanta strada ho fatto?» (da soli)
 // Sei partito dal parcheggio 🅿️ lungo il sentiero: con velocità e minuti di cammino calcoli i metri
 // e tocchi la carta dove sei. Si giudica la distanza LUNGO il sentiero.
 

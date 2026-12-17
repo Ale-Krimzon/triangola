@@ -1173,3 +1173,30 @@ button.link {
   border-color: #c62828;
   background: #fdecea;
 }
+
+/* Sezioni 13–14: profilo da costruire, tabelle della teoria */
+.profilo-box {
+  max-width: 420px;
+  margin: 6px auto;
+  cursor: crosshair;
+}
+.costruisci-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tabella-teoria {
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.92em;
+}
+.tabella-teoria th,
+.tabella-teoria td {
+  border: 1px solid #e0d6c2;
+  padding: 4px 8px;
+  text-align: center;
+}
+.tabella-teoria th {
+  text-align: left;
+  background: #f6f1e3;
+}
