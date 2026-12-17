@@ -4,18 +4,18 @@
 // Che quota ha questo punto?
 
 import {casuale} from "../motore/caso.js";
-import {creaRilievo, quota, pendenza, profilo, isoipseSvg} from "../motore/rilievo.js";
+import {creaRilievo, quota, pendenza, profilo, isoipseSvg, trattiniSvg} from "../motore/rilievo.js";
 import {eseguiQuiz, domandaScelta} from "../motore/quiz.js";
 
 const f = v => Math.round(v * 10) / 10;
 const LATO = 400;
 
 // Un pezzo di carta di 400 m × 400 m con le curve di livello; segni: [{x, y, testo}] in metri, nel pezzo
-export function cartina(ril, z0, {segni = [], linea = null} = {}){
+export function cartina(ril, z0, {segni = [], linea = null, conche = []} = {}){
   const Y = y => LATO - (y - z0.y), X = x => x - z0.x;
   let s = `<svg viewBox="-10 -10 ${LATO + 20} ${LATO + 20}" class="cartina-svg" role="img" aria-label="Carta con le curve di livello">`;
   s += `<rect x="0" y="0" width="${LATO}" height="${LATO}" fill="#f6f1e3" stroke="#26241f" stroke-width="2"/>`;
-  s += `<g transform="translate(${-z0.x} 0)">${isoipseSvg(ril, {Y, equi: 10, lato: LATO, passo: 8, x0: z0.x, y0: z0.y, spessore: 1.4})}</g>`;
+  s += `<g transform="translate(${-z0.x} 0)">${isoipseSvg(ril, {Y, equi: 10, lato: LATO, passo: 8, x0: z0.x, y0: z0.y, spessore: 1.4})}${conche.map(c => trattiniSvg(ril, c, {equi: 10, Y, spessore: 1.4})).join("")}</g>`;
   if (linea) s += `<line x1="${f(X(linea[0].x))}" y1="${f(Y(linea[0].y))}" x2="${f(X(linea[1].x))}" y2="${f(Y(linea[1].y))}" stroke="#c62828" stroke-width="3" stroke-dasharray="9 6"/>`;
   for (const g of segni) s += `<circle cx="${f(X(g.x))}" cy="${f(Y(g.y))}" r="13" fill="#fff" stroke="#26241f" stroke-width="2"/><text x="${f(X(g.x))}" y="${f(Y(g.y) + 5)}" font-size="15" font-weight="700" text-anchor="middle">${g.testo}</text>`;
   s += `<g transform="translate(${LATO - 100} ${LATO - 16})"><rect width="50" height="5" fill="#26241f"/><rect x="50" width="50" height="5" fill="#fff" stroke="#26241f"/><text x="100" y="-4" font-size="10" text-anchor="end">100 m</text></g>`;

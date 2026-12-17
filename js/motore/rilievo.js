@@ -119,3 +119,34 @@ export function isoipseSvg(
   }
   return s;
 }
+
+// Trattini di pendenza di una conca (cratere, dolina, buca): dove le curve chiuse potrebbero far pensare a
+// una cima, si mette su ogni curva un trattino che parte dalla curva e punta verso il basso (verso il fondo).
+// Di solito uno per curva; con ripeti > 1 si ripete lungo la curva (per curve lunghe).
+//   conca = { x, y, raggio, ripeti }   (x, y) = il fondo; raggio = fin dove arrivano le curve della conca
+export function trattiniSvg(ril, { x, y, raggio, ripeti = 1 }, { equi = 10, Y = (v) => v, spessore = 2 } = {}) {
+  const fondo = quota(ril, { x, y }),
+    raggi = 72,
+    lungo = 6 + spessore * 5;
+  let s = '';
+  for (let L = Math.floor(fondo / equi) * equi + equi, n = 0; ; L += equi, n++) {
+    const punti = [];
+    for (let k = 0; k < raggi; k++) {
+      const a = (k / raggi) * 2 * Math.PI,
+        ux = Math.cos(a),
+        uy = Math.sin(a);
+      for (let d = 1; d <= raggio; d++)
+        if (quota(ril, { x: x + ux * d, y: y + uy * d }) >= L) {
+          punti.push({ px: x + ux * d, py: y + uy * d, ux, uy });
+          break;
+        }
+    }
+    if (punti.length < raggi) break; // questa curva esce dalla conca: le curve della conca sono finite
+    for (let t = 0; t < ripeti; t++) {
+      // un posto diverso per ogni curva, così i trattini non finiscono tutti in fila
+      const { px, py, ux, uy } = punti[Math.floor(((0.1 + n * 0.29 + t / ripeti) % 1) * raggi)];
+      s += `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px - ux * lungo)}" y2="${f(Y(py - uy * lungo))}" stroke="#cf9963" stroke-opacity="0.9" stroke-width="${spessore}" stroke-linecap="round"/>`;
+    }
+  }
+  return s;
+}

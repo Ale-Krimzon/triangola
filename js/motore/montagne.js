@@ -26,8 +26,9 @@
 //   simboloSvg(m)    solo le curve di livello, senza numeri, una curva ogni 20 m e una marcata ogni 100 m.
 //                    Opzioni: {equi, maestre (0 = nessuna), taglio: true per mostrare la linea del profilo,
 //                    lettere: true per O ed E}.
-//                    Se la montagna ha conche (un cratere, una dolina): m.conche = [{x, y, raggio}] e sulle curve
-//                    dentro la conca compaiono i trattini rivolti verso il basso, come sulle carte.
+//                    Se la montagna ha conche (un cratere, una dolina): m.conche = [{x, y, raggio}] e su ogni curva
+//                    della conca compare un trattino che punta verso il basso, come sulle carte
+//                    ({..., ripeti: 2} per ripeterlo lungo le curve lunghe).
 //
 // LE MONTAGNE PRONTE (MONTAGNE): cono, cupola, altopiano, vulcano, ripidaOvest, dueVette, treVette, cresta,
 // terrazze, valle.
@@ -38,7 +39,7 @@
 //   const scelte = [MONTAGNE.altopiano, MONTAGNE.treVette, MONTAGNE.vulcano];
 //   figura = sagomaSvg(scelte[0], scalaComune(scelte));    opzioni = scelte.map(m => simboloSvg(m))
 
-import {isoipseSvg} from "./rilievo.js";
+import {isoipseSvg, trattiniSvg} from "./rilievo.js";
 
 export const LATO = 400, BASE = 390;
 const C = LATO / 2;
@@ -106,24 +107,8 @@ export function sagomaSvg(m, {taglio = C, larghezza = 300, altezza = 110, min = 
 export function simboloSvg(m, {equi = 20, maestre = 100, taglio = false, lettere = false, spessore = 2.5} = {}){
   let s = `<svg viewBox="-10 -10 ${LATO + 20} ${LATO + 20}" class="simbolo-svg" role="img" aria-label="Curve di livello di una montagna">`;
   s += isoipseSvg(m, {Y: y => LATO - y, equi, lato: LATO, passo: 4, spessore, etichette: false, maestre});
-  for (const c of m.conche || []) s += trattini(m, c, equi);
+  for (const c of m.conche || []) s += trattiniSvg(m, c, {equi, Y: y => LATO - y, spessore});
   if (taglio) s += `<line x1="0" y1="${C}" x2="${LATO}" y2="${C}" stroke="#c62828" stroke-width="3" stroke-dasharray="10 8"/>`;
   if (lettere) s += `<text x="4" y="${C - 10}" font-size="26" font-weight="700" fill="#26241f">O</text><text x="${LATO - 4}" y="${C - 10}" font-size="26" font-weight="700" fill="#26241f" text-anchor="end">E</text>`;
   return s + `</svg>`;
-}
-
-// Trattini di una conca: su ogni curva che gira attorno al fondo, piccoli segni rivolti verso il basso (il centro)
-function trattini(m, {x, y, raggio}, equi){
-  const fondo = m.f({x, y}), Y = v => LATO - v, raggi = 14;
-  let s = "";
-  for (let L = Math.ceil(fondo / equi) * equi; ; L += equi){
-    const punti = [];
-    for (let k = 0; k < raggi; k++){
-      const a = (k + .5) / raggi * 2 * Math.PI, ux = Math.cos(a), uy = Math.sin(a);
-      for (let d = 1; d <= raggio; d++) if (m.f({x: x + ux * d, y: y + uy * d}) >= L){ punti.push({px: x + ux * d, py: y + uy * d, ux, uy}); break; }
-    }
-    if (punti.length < raggi) break;     // questa curva esce dalla conca: le curve della conca sono finite
-    for (const {px, py, ux, uy} of punti) s += `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px - ux * 11)}" y2="${f(Y(py - uy * 11))}" stroke="#a86b2d" stroke-width="2.5" stroke-linecap="round"/>`;
-  }
-  return s;
 }
