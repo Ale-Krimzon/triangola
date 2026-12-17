@@ -120,33 +120,36 @@ export function isoipseSvg(
   return s;
 }
 
-// Trattini di pendenza di una conca (cratere, dolina, buca): dove le curve chiuse potrebbero far pensare a
-// una cima, si mette su ogni curva un trattino che parte dalla curva e punta verso il basso (verso il fondo).
-// Di solito uno per curva; con ripeti > 1 si ripete lungo la curva (per curve lunghe).
-//   conca = { x, y, raggio, ripeti }   (x, y) = il fondo; raggio = fin dove arrivano le curve della conca
-export function trattiniSvg(ril, { x, y, raggio, ripeti = 1 }, { equi = 10, Y = (v) => v, spessore = 2 } = {}) {
-  const fondo = quota(ril, { x, y }),
-    raggi = 72,
+// Trattino di pendenza: dove dalle curve non si capisce se si sale o si scende (una conca, un cratere, una cima
+// o un pendio in un disegno senza quote), su UNA curva si mette un trattino che parte dalla curva e punta verso
+// il basso. Uno basta: le altre curve si capiscono di conseguenza.
+//   dove = { x, y, raggio }   il punto da cui cercare la curva (il fondo della conca, la cima, o un punto del pendio)
+// Il trattino va sulla curva più vicina: verso il centro se (x, y) è il fondo di una conca, verso l'esterno se è
+// una cima, e altrimenti nel verso in cui il pendio scende.
+export function trattinoSvg(ril, { x, y, raggio = 120 }, { equi = 10, Y = (v) => v, spessore = 2, angolo = -Math.PI / 4 } = {}) {
+  const q0 = quota(ril, { x, y }),
+    r = Math.min(12, raggio / 3),
+    giro = [...Array(8)].map((_, k) => quota(ril, { x: x + r * Math.cos((k * Math.PI) / 4), y: y + r * Math.sin((k * Math.PI) / 4) })),
+    tipo = giro.every((q) => q > q0) ? 'conca' : giro.every((q) => q < q0) ? 'cima' : 'pendio',
     lungo = 6 + spessore * 5;
-  let s = '';
-  for (let L = Math.floor(fondo / equi) * equi + equi, n = 0; ; L += equi, n++) {
-    const punti = [];
-    for (let k = 0; k < raggi; k++) {
-      const a = (k / raggi) * 2 * Math.PI,
-        ux = Math.cos(a),
-        uy = Math.sin(a);
-      for (let d = 1; d <= raggio; d++)
-        if (quota(ril, { x: x + ux * d, y: y + uy * d }) >= L) {
-          punti.push({ px: x + ux * d, py: y + uy * d, ux, uy });
-          break;
-        }
-    }
-    if (punti.length < raggi) break; // questa curva esce dalla conca: le curve della conca sono finite
-    for (let t = 0; t < ripeti; t++) {
-      // un posto diverso per ogni curva, così i trattini non finiscono tutti in fila
-      const { px, py, ux, uy } = punti[Math.floor(((0.1 + n * 0.29 + t / ripeti) % 1) * raggi)];
-      s += `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px - ux * lungo)}" y2="${f(Y(py - uy * lungo))}" stroke="#cf9963" stroke-opacity="0.9" stroke-width="${spessore}" stroke-linecap="round"/>`;
-    }
+  let ux = Math.cos(angolo),
+    uy = Math.sin(angolo);
+  if (tipo === 'pendio') {
+    // la direzione in cui il terreno scende più in fretta
+    const gx = quota(ril, { x: x + 2, y }) - quota(ril, { x: x - 2, y }),
+      gy = quota(ril, { x, y: y + 2 }) - quota(ril, { x, y: y - 2 }),
+      g = Math.hypot(gx, gy) || 1;
+    ux = -gx / g;
+    uy = -gy / g;
   }
-  return s;
+  const L = tipo === 'conca' ? Math.floor(q0 / equi) * equi + equi : Math.ceil(q0 / equi) * equi - equi,
+    verso = tipo === 'conca' ? -1 : 1; // il trattino punta verso il centro (conca) o lontano da lì
+  for (let d = 1; d <= raggio; d++) {
+    const px = x + ux * d,
+      py = y + uy * d,
+      q = quota(ril, { x: px, y: py });
+    if (tipo === 'conca' ? q >= L : q <= L)
+      return `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px + verso * ux * lungo)}" y2="${f(Y(py + verso * uy * lungo))}" stroke="#cf9963" stroke-opacity="0.9" stroke-width="${spessore}" stroke-linecap="round"/>`;
+  }
+  return '';
 }

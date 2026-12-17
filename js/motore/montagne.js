@@ -26,9 +26,9 @@
 //   simboloSvg(m)    solo le curve di livello, senza numeri, una curva ogni 20 m e una marcata ogni 100 m.
 //                    Opzioni: {equi, maestre (0 = nessuna), taglio: true per mostrare la linea del profilo,
 //                    lettere: true per O ed E}.
-//                    Se la montagna ha conche (un cratere, una dolina): m.conche = [{x, y, raggio}] e su ogni curva
-//                    della conca compare un trattino che punta verso il basso, come sulle carte
-//                    ({..., ripeti: 2} per ripeterlo lungo le curve lunghe).
+//                    Senza quote non si capirebbe dove si sale: c'è sempre UN trattino di pendenza (verso il basso).
+//                    Se la montagna ha una conca (un cratere): m.conche = [{x, y, raggio}] e il trattino va lì;
+//                    altrimenti va sulla curva più alta della cima più alta.
 //
 // LE MONTAGNE PRONTE (MONTAGNE): cono, cupola, altopiano, vulcano, ripidaOvest, dueVette, treVette, cresta,
 // terrazze, valle.
@@ -39,7 +39,7 @@
 //   const scelte = [MONTAGNE.altopiano, MONTAGNE.treVette, MONTAGNE.vulcano];
 //   figura = sagomaSvg(scelte[0], scalaComune(scelte));    opzioni = scelte.map(m => simboloSvg(m))
 
-import {isoipseSvg, trattiniSvg} from "./rilievo.js";
+import {isoipseSvg, trattinoSvg} from "./rilievo.js";
 
 export const LATO = 400, BASE = 390;
 const C = LATO / 2;
@@ -75,7 +75,7 @@ export const MONTAGNE = {
   cono:        {nome: "Un cono", f: p => BASE + cono(p, {alt: 165, raggio: 150})},
   cupola:      {nome: "Una cupola arrotondata", f: p => BASE + gobba(p, {alt: 165, largo: 60})},
   altopiano:   {nome: "Un altopiano", f: p => BASE + piatta(gobba(p, {alt: 260, largo: 52, allunga: 1.15}), 125)},
-  vulcano:     {nome: "Un vulcano con il cratere", conche: [{x: C, y: C, raggio: 45}], f: p => { const r = Math.hypot(p.x - C, p.y - C); return BASE + cono(p, {alt: 175, raggio: 155}) - 95 * Math.exp(-r * r / (2 * 26 * 26)); }},
+  vulcano:     {nome: "Un vulcano con il cratere", conche: [{x: C, y: C, raggio: 60}], f: p => { const r = Math.hypot(Math.hypot(p.x - C, p.y - C), 12); return BASE + 175 * Math.max(0, 1 - r / 155) - 95 * Math.exp(-r * r / (2 * 26 * 26)); }},
   ripidaOvest: {nome: "Ripida a ovest, dolce a est", f: p => BASE + gobba(p, {alt: 165, largo: 50, ripido: "ovest"})},
   dueVette:    {nome: "Due vette e un colle", f: p => BASE + gobba(p, {x: 130, alt: 150, largo: 45}) + gobba(p, {x: 270, alt: 150, largo: 45})},
   treVette:    {nome: "Una catena di tre vette", f: p => BASE + gobba(p, {x: 95, alt: 125, largo: 32}) + gobba(p, {x: 200, alt: 165, largo: 32}) + gobba(p, {x: 305, alt: 110, largo: 32})
@@ -104,10 +104,21 @@ export function sagomaSvg(m, {taglio = C, larghezza = 300, altezza = 110, min = 
     + `<line x1="0" y1="${altezza - my}" x2="${larghezza}" y2="${altezza - my}" stroke="#6b4a26" stroke-width="2"/></svg>`;
 }
 
+function cimaPiuAlta(m){
+  let best = {x: C, y: C, q: -Infinity};
+  for (let x = 4; x < LATO; x += 4) for (let y = 4; y < LATO; y += 4){ const q = m.f({x, y}); if (q > best.q) best = {x, y, q}; }
+  const bordo = Math.min(best.x, best.y, LATO - best.x, LATO - best.y) < 20;
+  return bordo ? {x: C, y: C} : {x: best.x, y: best.y};   // la quota più alta sta sul bordo: non c'è una cima
+}
+
 export function simboloSvg(m, {equi = 20, maestre = 100, taglio = false, lettere = false, spessore = 2.5} = {}){
   let s = `<svg viewBox="-10 -10 ${LATO + 20} ${LATO + 20}" class="simbolo-svg" role="img" aria-label="Curve di livello di una montagna">`;
   s += isoipseSvg(m, {Y: y => LATO - y, equi, lato: LATO, passo: 4, spessore, etichette: false, maestre});
-  for (const c of m.conche || []) s += trattiniSvg(m, c, {equi, Y: y => LATO - y, spessore});
+  // Nel simbolo non ci sono quote: almeno un trattino di pendenza ci vuole, per capire dove si scende.
+  // Se la montagna ha una conca va lì; se ha una cima, sulla sua curva più alta; altrimenti (una valle,
+  // un versante) al centro, nel verso in cui il pendio scende.
+  const conche = m.conche?.length ? m.conche : [{...cimaPiuAlta(m), raggio: 120}];
+  for (const c of conche) s += trattinoSvg(m, c, {equi, Y: y => LATO - y, spessore});
   if (taglio) s += `<line x1="0" y1="${C}" x2="${LATO}" y2="${C}" stroke="#c62828" stroke-width="3" stroke-dasharray="10 8"/>`;
   if (lettere) s += `<text x="4" y="${C - 10}" font-size="26" font-weight="700" fill="#26241f">O</text><text x="${LATO - 4}" y="${C - 10}" font-size="26" font-weight="700" fill="#26241f" text-anchor="end">E</text>`;
   return s + `</svg>`;
