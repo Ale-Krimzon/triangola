@@ -28,6 +28,7 @@ const FILE = [
   'js/motore/carta.js',
   'js/motore/campo.js',
   'js/motore/righello.js',
+  'js/motore/montagne.js',
   'js/motore/missione.js',
   'js/livelli/1-nord.js',
   'js/livelli/1-gradi.js',
@@ -153,6 +154,8 @@ const FILE = [
   'prototipo/index.html',
   'speciale/index.html',
   'speciale/speciale.js',
+  'js/livelli/13-abbina.js',
+  'js/livelli/13-trascina.js',
 ];
 
 self.addEventListener('install', (e) => {

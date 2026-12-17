@@ -102,21 +102,35 @@ export function domande(r) {
   { const eq = r.scegli([10, 20, 25]), n = 3 + r.intero(4);
     q(13, `L'equidistanza è di ${eq} m. Salendo da un punto all'altro attraversi ${n} curve di livello. Di quanto sei salito, più o meno?`, `${eq * n} m`, [`${n} m`, `${eq} m`, `${eq * n * 10} m`]); }
 
+  q(13, 'Sulla carta le curve di livello formano tante V con la punta rivolta verso monte (verso le quote più alte). Che forma del terreno è?', 'Una valle', ['Una cresta', 'Una cima', 'Un colle']);
+  q(13, 'Che cos\'è il profilo altimetrico di un percorso?', 'Il percorso visto di lato: in orizzontale la strada, in verticale la quota', ['La linea del percorso disegnata sulla carta', 'La montagna vista dall\'alto', 'L\'elenco dei rifugi lungo il percorso']);
+
   // 14 · Pendenze e distanza reale
   { const d = r.scegli([100, 200, 400]), pc = r.scegli([10, 15, 20, 25]), dz = d * pc / 100;
     const altre = [`${pc / 2}%`, `${pc * 2}%`, `${pc * 4}%`, `${dz + 5}%`].filter((x, i, a) => x !== `${pc}%` && a.indexOf(x) === i).slice(0, 3);
     q(14, `Sulla carta un tratto è lungo ${d} m e sale di ${dz} m. Qual è la sua pendenza?`, `${pc}%`, altre); }
   q(14, 'Sulla carta un sentiero misura 400 m, ma sale e scende parecchio. Camminandolo, la strada vera è…', 'Più lunga di 400 m', ['Esattamente 400 m', 'Più corta di 400 m', 'Dipende dalla scala della carta']);
 
+  q(14, 'Un pendio ha una pendenza del 100%. Di quanti gradi è inclinato?', '45°', ['90°', '100°', '10°']);
+
   // 15 · Sapere sempre dove sei
   { const dp = r.scegli([50, 60, 70]), p = 1.5, min = r.scegli([10, 15, 20]), m = dp * p * min;
     q(15, `In un minuto fai ${dp} doppi passi da 1,5 m. Dopo ${min} minuti di cammino in piano, senza soste, quanta strada hai fatto?`, `circa ${num(m)} m`, [`circa ${num(dp * min)} m`, `circa ${num(m / 10)} m`, `circa ${num(m * 2)} m`]); }
+
+  { const m = r.scegli([600, 800, 1200, 1500]), sc = r.scegli([10000, 20000, 25000]), cm = m * 100 / sc;
+    const f = (v) => `${v.toLocaleString('it-IT', { maximumFractionDigits: 1 })} cm`;
+    const altre = [f(cm * 10), f(cm / 10), f(cm * 2), f(cm / 2)].filter((x, i, a) => x !== f(cm) && a.indexOf(x) === i).slice(0, 3);
+    q(15, `Lungo il sentiero hai fatto ${num(m)} m. La carta è in scala 1:${num(sc)}. Quanto misura quel tratto sulla carta, con il righello lungo il sentiero?`, f(cm), altre); }
 
   // 16 · Tecniche da esperti
   q(16, 'Che cos\'è il punto d\'attacco?', 'Un punto grande e facile da trovare vicino alla meta, da cui fai l\'ultimo tratto all\'azimut', ['Il punto da cui parti all\'inizio dell\'uscita', 'Il punto più alto del percorso', 'Il punto dove ci si ferma a mangiare']);
 
   // 17 · Preparare un'uscita
   q(17, 'In una tabella di marcia, per ogni tappa si scrivono…', 'Azimut, distanza, dislivello e tempo previsto', ['Solo il nome della tappa', 'Solo l\'ora di partenza', 'Il numero di persone']);
+
+  { const km = r.scegli([1, 2, 3]), su = r.scegli([100, 200, 300]), t = 15 * km + 15 * su / 100;
+    const altre = [15 * km, t + 15, 15 * km + 5 * su / 100, t * 2].filter((x, i, a) => x !== t && a.indexOf(x) === i).slice(0, 3);
+    q(17, `Una tappa è lunga ${km} km e sale di ${su} m. Con la regola del gioco (15 minuti ogni km, più 15 minuti ogni 100 m di salita), quanto tempo prevedi?`, `${t} minuti`, altre.map((x) => `${x} minuti`)); }
 
   // 18 · Ritrovare il sentiero
   q(18, 'Ti accorgi di esserti perso. Qual è la prima cosa da fare?', 'Fermarsi, stare calmi e pensare a dove si è passati', ['Camminare più veloce per ritrovare la strada', 'Scendere lungo il primo torrente', 'Dividersi per cercare in più direzioni']);

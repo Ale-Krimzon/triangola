@@ -14,7 +14,7 @@ const FORME = {
     f: (u, v, h) => 400 + h * g(u * u + v * v, 75)},
   colle: {nome: "Un colle (una sella)", spiega: "Due cime vicine e, tra loro, un punto più basso: il <b>colle</b> (o sella), dove spesso passano i sentieri.",
     f: (u, v, h) => 400 + h * (g((u - 95) ** 2 + v * v, 60) + g((u + 95) ** 2 + v * v, 60))},
-  conca: {nome: "Una conca", spiega: "Curve chiuse una dentro l'altra, ma con la quota che <b>scende</b> verso il centro: è una conca.",
+  conca: {nome: "Una conca", spiega: "Curve chiuse una dentro l'altra, ma con la quota che <b>scende</b> verso il centro: è una conca. Se le quote scritte non bastano a capirlo, un trattino sulla curva punta verso il basso, cioè verso il fondo.",
     f: (u, v, h) => 500 - h * g(u * u + v * v, 80)},
   cresta: {nome: "Una cresta (dorsale)", spiega: "Curve lunghe e strette a forma di <b>U</b>, con la punta che va verso il <b>basso</b>: è una cresta (o dorsale).",
     f: (u, v, h) => 380 + h * g(v * v, 45) * (1 - .45 * (u + 200) / 400) + .05 * (200 - u)},

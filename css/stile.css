@@ -814,15 +814,23 @@ button.link {
 .frecce {
   display: grid;
   grid-template-columns: repeat(3, 64px);
-  grid-template-areas: ". n ." "o . e" ". s .";
+  grid-template-areas: '. n .' 'o . e' '. s .';
   gap: 4px;
   justify-content: center;
   margin: 10px 0;
 }
-.frecce [data-d="N"] { grid-area: n; }
-.frecce [data-d="O"] { grid-area: o; }
-.frecce [data-d="E"] { grid-area: e; }
-.frecce [data-d="S"] { grid-area: s; }
+.frecce [data-d='N'] {
+  grid-area: n;
+}
+.frecce [data-d='O'] {
+  grid-area: o;
+}
+.frecce [data-d='E'] {
+  grid-area: e;
+}
+.frecce [data-d='S'] {
+  grid-area: s;
+}
 .btn.freccia {
   display: flex;
   flex-direction: column;
@@ -1382,4 +1390,85 @@ button.link {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 4px;
+}
+
+/* Sagome e simboli delle montagne (motore/montagne.js) */
+.sagoma-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+}
+.simbolo-svg {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Sezione 13 · Trascina e abbina */
+.abbina-riga {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.abbina-posto {
+  height: 96px;
+  border: 2px dashed var(--linea);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.abbina-posto.sopra,
+.abbina-vassoio.sopra {
+  border-color: var(--accento);
+  background: #fff4ec;
+}
+.abbina-posto.giusto {
+  border: 3px solid #2e7d32;
+}
+.abbina-posto.sbagliato {
+  border: 3px solid var(--rosso);
+}
+.abbina-vassoio {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  min-height: 96px;
+  padding: 8px;
+  margin: 12px 0;
+  border: 2px solid var(--linea);
+  border-radius: 10px;
+  background: var(--carta);
+}
+.abbina-carta {
+  width: 88px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: auto;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.abbina-carta.scelta {
+  outline: 3px solid var(--accento);
+}
+.abbina-carta.in-volo {
+  position: relative;
+  z-index: 10;
+  cursor: grabbing;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.abbina-carta .simbolo-svg {
+  max-width: none;
+  pointer-events: none;
 }

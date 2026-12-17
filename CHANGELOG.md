@@ -3,6 +3,18 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.10.1 — 17 dicembre 2026
+
+Altimetria: abbinare il profilo di una montagna al suo simbolo, e i trattini di pendenza.
+
+- **Sezione 13, due allenamenti nuovi** per abbinare il profilo di una montagna (vista di lato) al suo simbolo con le curve di livello (vista dall'alto):
+  - «Abbina profilo e montagna»: si vede un profilo e si sceglie tra tre simboli;
+  - «Trascina e abbina»: quattro profili e quattro simboli, da trascinare al posto giusto (o da toccare: prima il simbolo, poi il posto); tre manche.
+- **Trattini di pendenza**: nuova parte nella teoria della sezione 13 (si mettono solo dove non è chiaro se si sale o si scende, partono dalla curva e puntano verso il basso, ne basta uno). Nel gioco compaiono da soli in tutti i disegni con le curve di livello, solo dove servono: curve chiuse una dentro l'altra con meno di due quote diverse intorno; nei disegni senza nessuna quota ce n'è sempre uno.
+- **Carte più leggibili**: la quota delle curve maestre è scritta su ogni tratto lungo di curva, non più una volta sola per tutta la carta. Curve di livello più leggere e trasparenti.
+- **Test d'ingresso**: domande nuove su forme del terreno, profilo altimetrico, gradi di un pendio, scala lungo il sentiero e tempi di una tappa.
+- Per chi programma: `js/motore/montagne.js` disegna montagne pronte (cono, cupola, altopiano, vulcano, ripida da un lato, due e tre vette, cresta, terrazze, valle) come profilo e come simbolo, dalla stessa formula; con i mattoncini `gobba`, `cono`, `piatta`, `terrazze`, `pendio` e `solcoV` se ne creano di nuove.
+
 ## 0.10.0 — 17 dicembre 2026
 
 **Nuova sezione 14 «Pendenze e distanza reale»** e un'Altimetria più ricca. Le sezioni dalla 14 in poi scalano di uno: ora sono 18 più l'Approfondimento (sezione 19). I progressi salvati vengono spostati da soli.
