@@ -64,6 +64,7 @@ export function isoipseSvg(
     spessore = 2,
     etichette = true,
     maestre = 50,
+    trattini = true,
   } = {},
 ) {
   const n = Math.round(lato / passo),
@@ -80,6 +81,7 @@ export function isoipseSvg(
       max = Math.max(max, v);
     }
   let s = '';
+  const scritte = []; // le quote scritte sulla carta: {L, x, y}
   for (let L = Math.ceil(min / equi) * equi; L <= max; L += equi) {
     const segmenti = [];
     for (let i = 0; i < n; i++)
@@ -112,44 +114,167 @@ export function isoipseSvg(
     if (!segmenti.length) continue;
     const maestra = maestre > 0 && L % maestre === 0; // maestre: ogni quanti metri una curva marcata (0 = nessuna)
     s += `<path d="${segmenti.map(([p, q]) => `M${f(p.x)} ${f(Y(p.y))}L${f(q.x)} ${f(Y(q.y))}`).join('')}" fill="none" stroke="#cf9963" stroke-opacity="${maestra ? 0.7 : 0.4}" stroke-width="${maestra ? spessore * 2 : spessore}" stroke-linecap="round"/>`;
-    if (maestra && etichette) {
-      const [p, q] = segmenti[Math.floor(segmenti.length / 2)];
-      s += `<text x="${f((p.x + q.x) / 2)}" y="${f(Y((p.y + q.y) / 2))}" font-size="${spessore * 13}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#8a5420" stroke="#f6f1e3" stroke-width="${spessore * 3}" paint-order="stroke">${L}</text>`;
-    }
+    if (maestra && etichette)
+      // una quota su ogni pezzo di curva abbastanza lungo (come sulle carte vere), non una sola per tutta la carta
+      for (const pezzo of pezzi(segmenti)) {
+        if (pezzo.lunghezza < lato * 0.12) continue;
+        const [p, q] = pezzo.segmenti[Math.floor(pezzo.segmenti.length / 2)];
+        scritte.push({ L, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+        s += `<text x="${f((p.x + q.x) / 2)}" y="${f(Y((p.y + q.y) / 2))}" font-size="${spessore * 13}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#8a5420" stroke="#f6f1e3" stroke-width="${spessore * 3}" paint-order="stroke">${L}</text>`;
+      }
   }
+  if (trattini) s += trattiniDiPendenza(ril, z, { n, passo, x0, y0, equi, Y, spessore, scritte });
   return s;
 }
 
-// Trattino di pendenza: dove dalle curve non si capisce se si sale o si scende (una conca, un cratere, una cima
-// o un pendio in un disegno senza quote), su UNA curva si mette un trattino che parte dalla curva e punta verso
-// il basso. Uno basta: le altre curve si capiscono di conseguenza.
-//   dove = { x, y, raggio }   il punto da cui cercare la curva (il fondo della conca, la cima, o un punto del pendio)
-// Il trattino va sulla curva più vicina: verso il centro se (x, y) è il fondo di una conca, verso l'esterno se è
-// una cima, e altrimenti nel verso in cui il pendio scende.
-export function trattinoSvg(ril, { x, y, raggio = 120 }, { equi = 10, Y = (v) => v, spessore = 2, angolo = -Math.PI / 4 } = {}) {
-  const q0 = quota(ril, { x, y }),
-    r = Math.min(12, raggio / 3),
-    giro = [...Array(8)].map((_, k) => quota(ril, { x: x + r * Math.cos((k * Math.PI) / 4), y: y + r * Math.sin((k * Math.PI) / 4) })),
-    tipo = giro.every((q) => q > q0) ? 'conca' : giro.every((q) => q < q0) ? 'cima' : 'pendio',
-    lungo = 6 + spessore * 5;
-  let ux = Math.cos(angolo),
-    uy = Math.sin(angolo);
-  if (tipo === 'pendio') {
-    // la direzione in cui il terreno scende più in fretta
-    const gx = quota(ril, { x: x + 2, y }) - quota(ril, { x: x - 2, y }),
-      gy = quota(ril, { x, y: y + 2 }) - quota(ril, { x, y: y - 2 }),
-      g = Math.hypot(gx, gy) || 1;
-    ux = -gx / g;
-    uy = -gy / g;
+// I segmenti di una curva divisi in pezzi collegati (ogni anello o tratto di curva per conto suo)
+function pezzi(segmenti) {
+  const chiave = (p) => `${Math.round(p.x * 100)},${Math.round(p.y * 100)}`,
+    padre = segmenti.map((_, i) => i),
+    radice = (i) => (padre[i] === i ? i : (padre[i] = radice(padre[i]))),
+    dove = new Map();
+  segmenti.forEach(([p, q], i) => {
+    for (const k of [chiave(p), chiave(q)]) {
+      if (dove.has(k)) padre[radice(i)] = radice(dove.get(k));
+      else dove.set(k, i);
+    }
+  });
+  const gruppi = new Map();
+  segmenti.forEach((sg, i) => {
+    const r = radice(i);
+    if (!gruppi.has(r)) gruppi.set(r, { segmenti: [], lunghezza: 0 });
+    const g = gruppi.get(r);
+    g.segmenti.push(sg);
+    g.lunghezza += Math.hypot(sg[1].x - sg[0].x, sg[1].y - sg[0].y);
+  });
+  return [...gruppi.values()];
+}
+
+// TRATTINI DI PENDENZA: la regola (vale ovunque ci sono curve di livello)
+// Il dubbio «si sale o si scende?» nasce con le curve chiuse una dentro l'altra attorno a un punto (un «nido»):
+// può essere una cima o una buca.
+//   1. Un nido con almeno due quote diverse scritte (sulle sue curve, o la prima quota che si incontra uscendo
+//      dal nido) si capisce: niente trattino.
+//   2. Un nido con una quota sola o nessuna è dubbio: un trattino sulla sua curva più interna, verso il basso
+//      (verso l'esterno se è una cima, verso il centro se è una buca).
+//   3. Se in tutto il disegno ci sono meno di due quote diverse, basta UN trattino in tutto: in una buca se c'è,
+//      altrimenti sulla cima più alta, altrimenti a metà del pendio, verso valle.
+//   4. Al massimo un trattino per nido. Più vette dentro la stessa curva grande sono nidi separati.
+// Il trattino parte dalla curva e punta verso il basso. La maggior parte dei disegni non ne ha bisogno.
+function trattiniDiPendenza(ril, z, { n, passo, x0, y0, equi, Y, spessore, scritte }) {
+  const id = (i, j) => i * (n + 1) + j,
+    dentro = (i, j) => i >= 0 && j >= 0 && i <= n && j <= n,
+    V8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+  // i punti più alti (cime) e più bassi (buche) della griglia; un pianoro piatto conta come un punto solo
+  const estremi = [];
+  for (const tipo of ['cima', 'buca']) {
+    const meglio = (a, b) => (tipo === 'cima' ? a > b + 1e-6 : a < b - 1e-6);
+    const candidato = (i, j) => V8.every(([a, b]) => !dentro(i + a, j + b) || !meglio(z[i + a][j + b], z[i][j]));
+    const visto = new Set();
+    for (let i = 1; i < n; i++)
+      for (let j = 1; j < n; j++) {
+        if (visto.has(id(i, j)) || !candidato(i, j)) continue;
+        const celle = [], coda = [[i, j]];
+        visto.add(id(i, j));
+        while (coda.length) {
+          const [a, b] = coda.pop();
+          celle.push([a, b]);
+          for (const [da, db] of V8) {
+            const c = a + da, d = b + db;
+            if (dentro(c, d) && !visto.has(id(c, d)) && Math.abs(z[c][d] - z[i][j]) < 1e-6 && candidato(c, d)) {
+              visto.add(id(c, d));
+              coda.push([c, d]);
+            }
+          }
+        }
+        const [ci, cj] = celle[Math.floor(celle.length / 2)];
+        estremi.push({ tipo, i: ci, j: cj, v: z[ci][cj], celle });
+      }
   }
-  const L = tipo === 'conca' ? Math.floor(q0 / equi) * equi + equi : Math.ceil(q0 / equi) * equi - equi,
-    verso = tipo === 'conca' ? -1 : 1; // il trattino punta verso il centro (conca) o lontano da lì
-  for (let d = 1; d <= raggio; d++) {
-    const px = x + ux * d,
-      py = y + uy * d,
-      q = quota(ril, { x: px, y: py });
-    if (tipo === 'conca' ? q >= L : q <= L)
-      return `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px + verso * ux * lungo)}" y2="${f(Y(py + verso * uy * lungo))}" stroke="#cf9963" stroke-opacity="0.9" stroke-width="${spessore}" stroke-linecap="round"/>`;
+
+  // la zona sopra (cima) o sotto (buca) la quota L che contiene il punto
+  const zona = (e, L) => {
+    const sopra = e.tipo === 'cima';
+    const ok = (i, j) => (sopra ? z[i][j] >= L : z[i][j] <= L);
+    const dentroZona = new Set([id(e.i, e.j)]), coda = [[e.i, e.j]];
+    let bordo = false;
+    while (coda.length) {
+      const [a, b] = coda.pop();
+      if (a === 0 || b === 0 || a === n || b === n) bordo = true;
+      for (const [da, db] of V8.slice(0, 4)) {
+        const c = a + da, d = b + db;
+        if (dentro(c, d) && !dentroZona.has(id(c, d)) && ok(c, d)) {
+          dentroZona.add(id(c, d));
+          coda.push([c, d]);
+        }
+      }
+    }
+    return { celle: dentroZona, bordo };
+  };
+  // una quota scritta sta su questa curva se la sua casella tocca la zona e anche il fuori
+  const scrittaSu = (w, Z) => {
+    const i = Math.floor((w.x - x0) / passo), j = Math.floor((w.y - y0) / passo);
+    const angoli = [[i, j], [i + 1, j], [i, j + 1], [i + 1, j + 1]].filter(([a, b]) => dentro(a, b));
+    const n1 = angoli.filter(([a, b]) => Z.celle.has(id(a, b))).length;
+    return n1 > 0 && n1 < angoli.length;
+  };
+
+  // i nidi: per ogni punto, le curve chiuse che girano attorno a lui solo
+  const nidi = [];
+  for (const e of estremi) {
+    const su = e.tipo === 'cima';
+    const altri = estremi.filter((o) => o !== e && o.tipo === e.tipo);
+    const curve = [];
+    let L = su ? Math.ceil(e.v / equi) * equi - equi : Math.floor(e.v / equi) * equi + equi, fuori = null;
+    for (;; L += su ? -equi : equi) {
+      const Z = zona(e, L);
+      if (Z.bordo || altri.some((o) => Z.celle.has(id(o.i, o.j)))) {
+        fuori = Z;
+        break;
+      }
+      curve.push({ L, Z });
+    }
+    if (!curve.length) continue;
+    const quote = new Set();
+    for (const c of curve) for (const w of scritte) if (w.L === c.L && scrittaSu(w, c.Z)) quote.add(w.L);
+    // fuori dal nido: la prima quota scritta che si incontra scendendo (cima) o salendo (buca) dal nido
+    for (let k = 0, Lf = L, Zf = fuori; k < 12 && quote.size < 2; k++, Lf += su ? -equi : equi, Zf = zona(e, Lf))
+      for (const w of scritte) if (w.L === Lf && scrittaSu(w, Zf)) quote.add(w.L);
+    nidi.push({ e, interna: curve[0].L, chiaro: quote.size >= 2 });
   }
-  return '';
+
+  const lungo = 6 + spessore * 5;
+  const segno = (px, py, ux, uy) =>
+    `<line x1="${f(px)}" y1="${f(Y(py))}" x2="${f(px + ux * lungo)}" y2="${f(Y(py + uy * lungo))}" stroke="#cf9963" stroke-opacity="0.9" stroke-width="${spessore}" stroke-linecap="round"/>`;
+  // il trattino sulla curva più interna del nido, lungo la diagonale verso sud-est
+  const trattinoNido = ({ e, interna }) => {
+    const cx = x0 + e.i * passo, cy = y0 + e.j * passo, ux = Math.SQRT1_2, uy = -Math.SQRT1_2;
+    for (let d = 0.5; d <= n * passo; d += 0.5) {
+      const px = cx + ux * d, py = cy + uy * d, q = quota(ril, { x: px, y: py });
+      if (e.tipo === 'cima' ? q <= interna : q >= interna)
+        return e.tipo === 'cima' ? segno(px, py, ux, uy) : segno(px, py, -ux, -uy);
+    }
+    return '';
+  };
+  // senza nidi: un trattino a metà del disegno, nel verso in cui il terreno scende
+  const trattinoPendio = () => {
+    const cx = x0 + (n * passo) / 2, cy = y0 + (n * passo) / 2, q0 = quota(ril, { x: cx, y: cy });
+    const gx = quota(ril, { x: cx + 2, y: cy }) - quota(ril, { x: cx - 2, y: cy }),
+      gy = quota(ril, { x: cx, y: cy + 2 }) - quota(ril, { x: cx, y: cy - 2 }),
+      g = Math.hypot(gx, gy);
+    if (g < 1e-3) return '';
+    const ux = -gx / g, uy = -gy / g, L = Math.ceil(q0 / equi) * equi - equi;
+    for (let d = 0.5; d <= n * passo; d += 0.5) {
+      const px = cx + ux * d, py = cy + uy * d;
+      if (quota(ril, { x: px, y: py }) <= L) return segno(px, py, ux, uy);
+    }
+    return '';
+  };
+
+  if (new Set(scritte.map((w) => w.L)).size >= 2) return nidi.filter((x) => !x.chiaro).map(trattinoNido).join('');
+  // meno di due quote in tutto il disegno: un trattino solo
+  const buca = nidi.filter((x) => x.e.tipo === 'buca').sort((a, b) => a.e.v - b.e.v)[0];
+  const cima = nidi.filter((x) => x.e.tipo === 'cima').sort((a, b) => b.e.v - a.e.v)[0];
+  return buca ? trattinoNido(buca) : cima ? trattinoNido(cima) : trattinoPendio();
 }
