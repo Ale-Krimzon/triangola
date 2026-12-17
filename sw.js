@@ -28,6 +28,7 @@ const FILE = [
   'js/motore/carta.js',
   'js/motore/campo.js',
   'js/motore/righello.js',
+  'js/motore/montagne.js',
   'js/motore/missione.js',
   'js/livelli/1-nord.js',
   'js/livelli/1-gradi.js',

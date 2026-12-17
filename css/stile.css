@@ -1383,3 +1383,19 @@ button.link {
   flex-wrap: wrap;
   margin-top: 4px;
 }
+
+/* Sagome e simboli delle montagne (motore/montagne.js) */
+.sagoma-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+}
+.simbolo-svg {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  margin: 0 auto;
+}

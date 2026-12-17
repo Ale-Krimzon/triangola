@@ -41,7 +41,7 @@ export function profilo(ril, a, b, n = 40){
 const f = v => Math.round(v * 10) / 10;
 
 // Curve di livello con i «quadratini in marcia» (marching squares) su una griglia di passo metri.
-export function isoipseSvg(ril, {Y = y => y, equi = 10, lato = 1000, passo = 20, x0 = 0, y0 = 0, spessore = 2, etichette = true} = {}){
+export function isoipseSvg(ril, {Y = y => y, equi = 10, lato = 1000, passo = 20, x0 = 0, y0 = 0, spessore = 2, etichette = true, maestre = 50} = {}){
   const n = Math.round(lato / passo), z = [];
   for (let i = 0; i <= n; i++){ z.push([]); for (let j = 0; j <= n; j++) z[i].push(quota(ril, {x: x0 + i * passo, y: y0 + j * passo})); }
   let min = Infinity, max = -Infinity;
@@ -59,7 +59,7 @@ export function isoipseSvg(ril, {Y = y => y, equi = 10, lato = 1000, passo = 20,
       else if (pts.length === 4){ segmenti.push([pts[0], pts[1]]); segmenti.push([pts[2], pts[3]]); }
     }
     if (!segmenti.length) continue;
-    const maestra = L % 50 === 0;
+    const maestra = maestre > 0 && L % maestre === 0;   // maestre: ogni quanti metri una curva marcata (0 = nessuna)
     s += `<path d="${segmenti.map(([p, q]) => `M${f(p.x)} ${f(Y(p.y))}L${f(q.x)} ${f(Y(q.y))}`).join("")}" fill="none" stroke="#a86b2d" stroke-opacity="${maestra ? .9 : .6}" stroke-width="${maestra ? spessore * 2 : spessore}" stroke-linecap="round"/>`;
     if (maestra && etichette){
       const [p, q] = segmenti[Math.floor(segmenti.length / 2)];
