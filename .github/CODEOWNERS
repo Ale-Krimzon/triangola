@@ -1,0 +1,8 @@
+# Chi deve approvare le pull request (CODEOWNERS).
+# Vale solo se nel ruleset del branch è attiva «Require review from Code Owners».
+# GitHub legge questo file dal branch di destinazione della PR (main o develop).
+#
+# Ogni riga: un percorso, poi chi lo «possiede». L'ultima riga che corrisponde vince.
+
+# Tutto il progetto: serve l'approvazione di albix002
+*    @albix002

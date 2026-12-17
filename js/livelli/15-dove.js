@@ -1,8 +1,8 @@
-// Sezione 14 · «Dove sono sul sentiero?» — missioni in coppia in cui l'esploratore è fermo su un
+// Sezione 15 · «Dove sono sul sentiero?» — missioni in coppia in cui l'esploratore è fermo su un
 // sentiero e il navigatore deve trovare il punto esatto:
-//   14.m1 «Una retta e un sentiero»: basta un azimut verso un punto noto, il sentiero fa da seconda retta.
-//   14.m2 «Quota e curve di livello»: l'altimetro dice la quota, il sentiero sale: c'è un solo punto.
-//   14.p  «Dove sono sul sentiero?»: carta ruotata e declinazione; si supera sotto i 35 m.
+//   15.m1 «Una retta e un sentiero»: basta un azimut verso un punto noto, il sentiero fa da seconda retta.
+//   15.m2 «Quota e curve di livello»: l'altimetro dice la quota, il sentiero sale: c'è un solo punto.
+//   15.p  «Dove sono sul sentiero?»: carta ruotata e declinazione; si supera sotto i 35 m.
 // Il telefono del navigatore sa com'è andata e mostra il codice risultato.
 
 import {generatore} from "../motore/caso.js";
@@ -76,6 +76,6 @@ export function doveSono(el, api, {prefisso, tipo, ruotata = false, declinazione
   api.chiediRisultato(el.querySelector("#risultato"), "Quando il navigatore ha trovato dove sei, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.");
 }
 
-export const avvia = (el, api) => doveSono(el, api, {prefisso: "14.m1", tipo: "retta", titolo: "Una retta e un sentiero",
+export const avvia = (el, api) => doveSono(el, api, {prefisso: "15.m1", tipo: "retta", titolo: "Una retta e un sentiero",
   istruzioniNav: "L'esploratore è <b>sul sentiero</b>, ma non sai dove. Fatti dire l'azimut di <b>un</b> punto alto, traccia la retta con il reciproco (✏️): dove incrocia il sentiero, lì c'è l'esploratore. Segnalo con 🧒.",
   istruzioniEsp: "Sei fermo su un sentiero. Scegli un punto alto che vedi bene (meglio se di lato rispetto al sentiero), mettilo nella casa con la ghiera e leggi l'<b>azimut</b>: dillo al navigatore."});

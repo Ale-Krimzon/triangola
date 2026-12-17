@@ -4,18 +4,18 @@ Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per g
 
 Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti di riferimento, un **esploratore** è sul terreno con la sola bussola. Comunicando azimut e distanze, devono trovare dove si trova l'esploratore, dov'è il traguardo e la strada per arrivarci.
 
-Il percorso è diviso in **17 sezioni a difficoltà crescente**, più una sezione speciale di approfondimento. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
+Il percorso è diviso in **18 sezioni a difficoltà crescente**, più una sezione speciale di approfondimento. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
 | Fascia                                 | Sezioni                                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola (fermata consigliata per i lupetti)                                                                                  |
 | Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa — 11 · I tre nord: la declinazione magnetica — 12 · Tecniche con bussola e carta |
-| Reparto avanzato, noviziato e clan     | 13 · Altimetria — 14 · Sapere sempre dove sei — 15 · Tecniche da esperti — 16 · Preparare un'uscita — 17 · Ritrovare il sentiero |
-| Sezione speciale (si sblocca giocando) | 18 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» |
+| Reparto avanzato, noviziato e clan     | 13 · Altimetria — 14 · Pendenze e distanza reale — 15 · Sapere sempre dove sei — 16 · Tecniche da esperti — 17 · Preparare un'uscita — 18 · Ritrovare il sentiero |
+| Sezione speciale (si sblocca giocando) | 19 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» |
 
 ## Principi
 
-- Tutto aperto, tranne la sezione 18 (Approfondimento): se si salta avanti, il sito avvisa cosa conviene fare prima.
+- Tutto aperto, tranne la sezione 19 (Approfondimento): se si salta avanti, il sito avvisa cosa conviene fare prima.
 - Nessun account e nessun server: i progressi restano sul dispositivo di chi gioca.
 - Funziona nel browser, anche offline (PWA installabile).
 - Teoria breve e concreta: quanto basta per giocare e per uscire davvero con carta e bussola.
@@ -32,10 +32,10 @@ Versione **0.9.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
 - **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
-- **Sezioni 13–17 giocabili** («Altimetria», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello e altimetro, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 18).
+- **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 19).
 - Per ora tutto è disegnato: niente carte vere (arriveranno più avanti).
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
-- I livelli dell'Approfondimento (sezione 18) sono in preparazione.
+- I livelli dell'Approfondimento (sezione 19) sono in preparazione.
 
 ## Provarlo sul computer
 
@@ -52,7 +52,7 @@ versione.js             numero di versione (si cambia solo qui)
 CHANGELOG.md            cosa è cambiato in ogni versione
 css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
-js/dati.js              le 18 sezioni, i livelli e i prerequisiti: si modifica qui
+js/dati.js              le 19 sezioni, i livelli e i prerequisiti: si modifica qui
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»

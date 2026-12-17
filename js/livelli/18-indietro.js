@@ -1,4 +1,4 @@
-// Sezione 17 · Allenamento «Torna all'ultimo punto sicuro» (da soli)
+// Sezione 18 · Allenamento «Torna all'ultimo punto sicuro» (da soli)
 // Dal diario dei tratti si torna indietro: i tratti al contrario, dall'ultimo al primo, ognuno con il
 // reciproco (± 180°) e gli stessi doppi passi.
 import {casuale} from "../motore/caso.js";

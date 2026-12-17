@@ -1,4 +1,4 @@
-// Sezione 17 · Allenamento «Prima di tutto fermati» (da soli): come comportarsi quando ci si accorge
+// Sezione 18 · Allenamento «Prima di tutto fermati» (da soli): come comportarsi quando ci si accorge
 // di essersi persi. Riferimenti: le raccomandazioni di CAI e Soccorso Alpino (CNSAS).
 import {casuale} from "../motore/caso.js";
 import {eseguiQuiz, domandaScelta} from "../motore/quiz.js";

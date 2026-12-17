@@ -1,5 +1,5 @@
-// Sezione 16 · Allenamento «Calcola i tempi» (da soli)
-// Regola del gioco (una stima, ogni gruppo la adatta alla propria velocità, sezione 14):
+// Sezione 17 · Allenamento «Calcola i tempi» (da soli)
+// Regola del gioco (una stima, ogni gruppo la adatta alla propria velocità, sezione 15):
 //   15 minuti per ogni km di strada + 15 minuti per ogni 100 m di salita + 5 minuti per ogni 100 m di discesa.
 
 import {casuale} from "../motore/caso.js";

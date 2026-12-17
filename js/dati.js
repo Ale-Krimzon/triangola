@@ -1,4 +1,4 @@
-// Dati del percorso: le 18 sezioni, i loro livelli e i prerequisiti.
+// Dati del percorso: le 19 sezioni, i loro livelli e i prerequisiti.
 // Per aggiungere o modificare una sezione basta cambiare questo file.
 //
 // Campi di una sezione:
@@ -7,7 +7,7 @@
 //   eta           "lupetti" | "reparto" | "clan"   (fascia consigliata)
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
-//   bloccata      true solo per la sezione speciale 18 (Approfondimento)
+//   bloccata      true solo per la sezione speciale 19 (Approfondimento)
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   teoria        file della teoria in /teoria, o null se in preparazione
 //   livelli       elenco di allenamenti (tipo "allenamento"), missioni (tipo "missione")
@@ -17,7 +17,7 @@
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
 //   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
 //   link          pagina esterna del gioco (facoltativo)
-//   richiede      solo nella sezione 18: id dei livelli o "sN" (sezione N completata)
+//   richiede      solo nella sezione 19: id dei livelli o "sN" (sezione N completata)
 
 // Il prototipo del gioco resta disponibile come «gioco libero» dalla home
 export const PROTOTIPO = 'prototipo/index.html';
@@ -336,14 +336,17 @@ export const SEZIONI = [
   {
     n: 13,
     titolo: 'Altimetria',
-    breve: 'Quote, curve di livello, pendenze e profili',
+    breve: 'Quote, curve di livello, forme del terreno, profilo altimetrico',
     eta: 'clan',
     prima: [4, 7],
     teoria: '13.html',
     livelli: [
       { id: '13.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5, gioco: '13-sali' },
-      { id: '13.a2', tipo: 'allenamento', titolo: 'Disegna il profilo', durata: 10, gioco: '13-profilo' },
+      { id: '13.a3', tipo: 'allenamento', titolo: 'Le forme del terreno', durata: 5, gioco: '13-forme' },
+      { id: '13.a4', tipo: 'allenamento', titolo: 'Costruisci il profilo, punto per punto', durata: 10, gioco: '13-costruisci' },
+      { id: '13.a2', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '13-profilo' },
       { id: '13.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true, gioco: '13-salita' },
+      { id: '13.m2', tipo: 'missione', titolo: 'In cima!', durata: 15, coppia: true, gioco: '13-cima' },
       {
         id: '13.p',
         tipo: 'prova',
@@ -356,54 +359,42 @@ export const SEZIONI = [
   },
   {
     n: 14,
-    titolo: 'Sapere sempre dove sei',
-    breve: 'Velocità media, tempo e strada fatta; una retta e un sentiero; quota e curve di livello',
+    titolo: 'Pendenze e distanza reale',
+    breve: 'La pendenza in percentuale e in gradi; la distanza sulla carta e quella vera lungo il pendio',
     eta: 'clan',
-    prima: [7, 8, 13],
+    prima: [13],
     teoria: '14.html',
     livelli: [
-      { id: '14.a1', tipo: 'allenamento', titolo: 'La mia velocità', durata: 10, gioco: '14-velocita' },
-      { id: '14.a2', tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10, gioco: '14-strada' },
-      { id: '14.m1', tipo: 'missione', titolo: 'Una retta e un sentiero', durata: 15, coppia: true, gioco: '14-dove' },
-      {
-        id: '14.m2',
-        tipo: 'missione',
-        titolo: 'Quota e curve di livello',
-        durata: 15,
-        coppia: true,
-        gioco: '14-quota',
-      },
-      {
-        id: '14.p',
-        tipo: 'prova',
-        titolo: 'Dove sono sul sentiero? Errore sotto i 35 m',
-        durata: 20,
-        coppia: true,
-        gioco: '14-prova',
-      },
+      { id: '14.a1', tipo: 'allenamento', titolo: 'Calcola la pendenza', durata: 10, gioco: '14-pendenza' },
+      { id: '14.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '14-gradi' },
+      { id: '14.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '14-reale' },
+      { id: '14.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '14-passaggio' },
+      { id: '14.p', tipo: 'prova', titolo: 'Mai sopra il 30%: in 7 tratti', durata: 20, coppia: true, gioco: '14-prova' },
     ],
   },
   {
     n: 15,
-    titolo: 'Tecniche da esperti',
-    breve: "Punto d'attacco, la strada più sicura, la nebbia",
+    titolo: 'Sapere sempre dove sei',
+    breve: 'Velocità media, tempo e strada fatta; una retta e un sentiero; quota e curve di livello',
     eta: 'clan',
-    prima: [10, 13],
+    prima: [7, 8, 13],
     teoria: '15.html',
     livelli: [
+      { id: '15.a1', tipo: 'allenamento', titolo: 'La mia velocità', durata: 10, gioco: '15-velocita' },
+      { id: '15.a2', tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10, gioco: '15-strada' },
+      { id: '15.m1', tipo: 'missione', titolo: 'Una retta e un sentiero', durata: 15, coppia: true, gioco: '15-dove' },
       {
-        id: '15.m1',
+        id: '15.m2',
         tipo: 'missione',
-        titolo: 'La strada breve non è la più sicura',
-        durata: 20,
+        titolo: 'Quota e curve di livello',
+        durata: 15,
         coppia: true,
-        gioco: '15-breve',
+        gioco: '15-quota',
       },
-      { id: '15.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true, gioco: '15-nebbia' },
       {
         id: '15.p',
         tipo: 'prova',
-        titolo: 'Il traguardo nascosto: in 6 tratti',
+        titolo: 'Dove sono sul sentiero? Errore sotto i 35 m',
         durata: 20,
         coppia: true,
         gioco: '15-prova',
@@ -412,26 +403,26 @@ export const SEZIONI = [
   },
   {
     n: 16,
-    titolo: "Preparare un'uscita",
-    breve: 'Tabella di marcia, tempi di percorrenza, velocità media, alternative',
+    titolo: 'Tecniche da esperti',
+    breve: "Punto d'attacco, la strada più sicura, la nebbia",
     eta: 'clan',
-    prima: [10, 13, 14],
+    prima: [10, 14],
     teoria: '16.html',
     livelli: [
-      { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '16-tempi' },
       {
         id: '16.m1',
         tipo: 'missione',
-        titolo: 'Prepara e percorri la tabella di marcia',
-        durata: 30,
+        titolo: 'La strada breve non è la più sicura',
+        durata: 20,
         coppia: true,
-        gioco: '16-tabella',
+        gioco: '16-breve',
       },
+      { id: '16.m2', tipo: 'missione', titolo: 'Nebbia', durata: 20, coppia: true, gioco: '16-nebbia' },
       {
         id: '16.p',
         tipo: 'prova',
-        titolo: 'Uscita a più tappe: al massimo 2 urti',
-        durata: 30,
+        titolo: 'Il traguardo nascosto: in 6 tratti',
+        durata: 20,
         coppia: true,
         gioco: '16-prova',
       },
@@ -439,28 +430,26 @@ export const SEZIONI = [
   },
   {
     n: 17,
-    titolo: 'Ritrovare il sentiero',
-    breve: "Fermarsi, tornare all'ultimo punto sicuro, il corrimano, la mira di lato",
+    titolo: "Preparare un'uscita",
+    breve: 'Tabella di marcia, tempi di percorrenza, velocità media, alternative',
     eta: 'clan',
-    prima: [12, 14, 15],
+    prima: [10, 13, 15],
     teoria: '17.html',
     livelli: [
-      { id: '17.a1', tipo: 'allenamento', titolo: 'Prima di tutto fermati', durata: 5, gioco: '17-fermati' },
-      { id: '17.a2', tipo: 'allenamento', titolo: "Torna all'ultimo punto sicuro", durata: 10, gioco: '17-indietro' },
-      { id: '17.m1', tipo: 'missione', titolo: 'Il corrimano', durata: 15, coppia: true, gioco: '17-corrimano' },
+      { id: '17.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '17-tempi' },
       {
-        id: '17.m2',
+        id: '17.m1',
         tipo: 'missione',
-        titolo: 'Mira di lato verso il sentiero',
-        durata: 15,
+        titolo: 'Prepara e percorri la tabella di marcia',
+        durata: 30,
         coppia: true,
-        gioco: '17-mira',
+        gioco: '17-tabella',
       },
       {
         id: '17.p',
         tipo: 'prova',
-        titolo: 'Ritrova il sentiero e arriva al rifugio: 8 tratti, 2 urti',
-        durata: 20,
+        titolo: 'Uscita a più tappe: al massimo 2 urti',
+        durata: 30,
         coppia: true,
         gioco: '17-prova',
       },
@@ -468,6 +457,35 @@ export const SEZIONI = [
   },
   {
     n: 18,
+    titolo: 'Ritrovare il sentiero',
+    breve: "Fermarsi, tornare all'ultimo punto sicuro, il corrimano, la mira di lato",
+    eta: 'clan',
+    prima: [12, 15, 16],
+    teoria: '18.html',
+    livelli: [
+      { id: '18.a1', tipo: 'allenamento', titolo: 'Prima di tutto fermati', durata: 5, gioco: '18-fermati' },
+      { id: '18.a2', tipo: 'allenamento', titolo: "Torna all'ultimo punto sicuro", durata: 10, gioco: '18-indietro' },
+      { id: '18.m1', tipo: 'missione', titolo: 'Il corrimano', durata: 15, coppia: true, gioco: '18-corrimano' },
+      {
+        id: '18.m2',
+        tipo: 'missione',
+        titolo: 'Mira di lato verso il sentiero',
+        durata: 15,
+        coppia: true,
+        gioco: '18-mira',
+      },
+      {
+        id: '18.p',
+        tipo: 'prova',
+        titolo: 'Ritrova il sentiero e arriva al rifugio: 8 tratti, 2 urti',
+        durata: 20,
+        coppia: true,
+        gioco: '18-prova',
+      },
+    ],
+  },
+  {
+    n: 19,
     titolo: 'Approfondimento',
     breve: 'Declinazione nel tempo e nord del reticolo, coordinate, UTM, datum, GPS e carta, ostacoli, mi sono perso',
     eta: 'clan',
@@ -477,7 +495,7 @@ export const SEZIONI = [
     teoria: null,
     livelli: [
       {
-        id: '18.1',
+        id: '19.1',
         tipo: 'missione',
         titolo: 'La declinazione nel tempo e il nord del reticolo',
         durata: 15,
@@ -485,40 +503,40 @@ export const SEZIONI = [
         richiede: ['s10', 's11'],
       },
       {
-        id: '18.2',
+        id: '19.2',
         tipo: 'missione',
         titolo: 'Coordinate geografiche',
         durata: 15,
         coppia: true,
-        richiede: ['s5', '18.1'],
+        richiede: ['s5', '19.1'],
       },
       {
-        id: '18.3',
+        id: '19.3',
         tipo: 'missione',
         titolo: 'Proiezioni cartografiche',
         durata: 15,
         coppia: true,
-        richiede: ['18.2'],
+        richiede: ['19.2'],
       },
       {
-        id: '18.4',
+        id: '19.4',
         tipo: 'missione',
         titolo: 'Il reticolato chilometrico e le coordinate UTM',
         durata: 20,
         coppia: true,
-        richiede: ['18.3'],
+        richiede: ['19.3'],
       },
       {
-        id: '18.5',
+        id: '19.5',
         tipo: 'missione',
         titolo: 'Datum e sistemi di riferimento',
         durata: 20,
         coppia: true,
-        richiede: ['18.4'],
+        richiede: ['19.4'],
       },
-      { id: '18.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['18.5'] },
+      { id: '19.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['19.5'] },
       {
-        id: '18.7',
+        id: '19.7',
         tipo: 'missione',
         titolo: "Aggirare gli ostacoli: punto di mira oltre l'ostacolo, triangolo dei 60°, ostacoli di sbieco",
         durata: 20,
@@ -526,14 +544,14 @@ export const SEZIONI = [
         richiede: ['s7'],
       },
       {
-        id: '18.8',
+        id: '19.8',
         tipo: 'missione',
         titolo: 'Mi sono perso: un caso completo, con la sicurezza (112, restare insieme, quando fermarsi)',
         durata: 30,
         coppia: true,
-        richiede: ['s17'],
+        richiede: ['s18'],
       },
-      { id: '18.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['18.6'] },
+      { id: '19.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['19.6'] },
     ],
   },
 ];

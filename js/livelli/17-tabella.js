@@ -1,4 +1,4 @@
-// Sezione 16 · Missione «Prepara e percorri la tabella di marcia» e prova «Uscita a più tappe» (in coppia)
+// Sezione 17 · Missione «Prepara e percorri la tabella di marcia» e prova «Uscita a più tappe» (in coppia)
 // Il navigatore prima compila la tabella di marcia (azimut, distanza, dislivello, tempo di ogni tappa)
 // e la controlla; poi guida l'esploratore di tappa in tappa. L'esploratore ha l'altimetro e le tappe
 // si raggiungono una dopo l'altra. Il telefono dell'esploratore sa com'è andata.
@@ -8,7 +8,7 @@ import {dist, cammina, azimutTra, urtoIn} from "../motore/campo.js";
 import {quota} from "../motore/rilievo.js";
 import {cartaNavigatore} from "../motore/missione.js";
 import {missioneCampo, scenaCampo} from "./campo-missione.js";
-import {tempo} from "./16-tempi.js";
+import {tempo} from "./17-tempi.js";
 
 const tre = g => String(((Math.round(g) % 360) + 360) % 360).padStart(3, "0");
 const MARCHE = ["⛺", "🪵", "🏕️", "🍃"];
@@ -82,4 +82,4 @@ export function tabella(el, api, {prefisso, n, ruotata, prova = null, titolo}){
   };
 }
 
-export const avvia = (el, api) => tabella(el, api, {prefisso: "16.m1", n: 3, ruotata: false, titolo: "Tabella di marcia"});
+export const avvia = (el, api) => tabella(el, api, {prefisso: "17.m1", n: 3, ruotata: false, titolo: "Tabella di marcia"});

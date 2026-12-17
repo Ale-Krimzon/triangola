@@ -3,6 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.10.0 — 17 dicembre 2026
+
+**Nuova sezione 14 «Pendenze e distanza reale»** e un'Altimetria più ricca. Le sezioni dalla 14 in poi scalano di uno: ora sono 18 più l'Approfondimento (sezione 19). I progressi salvati vengono spostati da soli.
+
+- **Sezione 14 «Pendenze e distanza reale»**: teoria (pendenza in percentuale, percentuale e gradi, il 100% è 45° e non una parete, quanto è ripido un pendio, distanza planimetrica e distanza reale con Pitagora, e perché in salita conta di più il passo che si accorcia); allenamenti «Calcola la pendenza» (con i numeri e leggendo le curve), «Percentuale o gradi?» e «Quanto è più lunga?»; missione «Scegli il passaggio»: ogni tratto su un pendio più ripido del 40% conta come un urto, quindi bisogna cercare un passaggio più dolce; prova finale «Mai sopra il 30%», in 7 tratti.
+- **Sezione 13 «Altimetria»**: teoria con le forme del terreno (cima, conca, colle, cresta, valle, versante) e il profilo altimetrico spiegato passo per passo; nuovi allenamenti «Le forme del terreno» e «Costruisci il profilo, punto per punto» (si tocca il grafico sopra ogni incrocio con una curva); nuova missione «In cima!», con la bandiera sulla vetta della collina più alta.
+- Test d'ingresso: due domande nuove sulla sezione 14.
+- Nelle missioni con le colline l'esploratore vede, dopo ogni tratto, la pendenza più ripida che ha incontrato.
+- **Strumenti 🧰** nell'intestazione: per ora c'è la **calcolatrice**, in una finestra flottante che si sposta trascinandola, si riduce a icona (con l'ultimo risultato) e si chiude. Ha parentesi, √ e quadrato (per la distanza reale) e la virgola decimale; resta aperta anche cambiando pagina. Su telefono Info e «Dicci la tua» diventano icone, per fare spazio.
+- Sezione 15, allenamento «Quanta strada ho fatto?»: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e c'è un righello che misura a pezzi, curva per curva, con i pezzi e il totale in centimetri. I punti già messi si trascinano per correggerli, trascinando un pezzo a metà si aggiunge un punto in mezzo, e c'è «Togli l'ultimo punto». Si passa al segno con «📍 Segna dove sei».
+
 ## 0.9.1 - 16 dicembre 2026
 
 - Piccolo fix per predisposizione a missione speciale.
@@ -64,7 +75,7 @@ Il percorso del **reparto è completo**: si gioca fino alla sezione 12. Per ora 
 
 ## 0.6.1 — 16 dicembre 2026
 
-- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo _proprio davanti_, _vicino_, _più avanti_, oppure _libero, fin dove vedi bene_.
+- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo _proprio davanti_, _vicino_, _più avanti_, oppure *libero, fin dove vedi bene*.
 - Nel paesaggio gli ostacoli si vedono solo **entro 100 m**, disegnati come **fasce larghe**: si capisce dove cominciano e dove finiscono. I punti di riferimento alti si vedono sempre.
 - **Aggirare l'ostacolo** (sezione 7): il metodo dei 90° si fa **dalla parte dove c'è spazio**, a destra o a sinistra, e poi dalla parte opposta (istruzioni e teoria aggiornate). Il gioco tiene solo campi in cui almeno da una parte il giro si può fare senza altri ostacoli. Dopo il secondo tratto di lato l'esploratore sa se è tornato sulla linea dritta (_quasi esatto_, _un po' fuori_, _lontano_).
 - **Prova finale della sezione 6**: campo con circa il 30% di ostacoli, senza linea dritta libera (servono 2 o 3 tratti), al massimo **5 tratti** e 1 urto.
