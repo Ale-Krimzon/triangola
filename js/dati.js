@@ -1,4 +1,4 @@
-// Dati del percorso: le 19 sezioni, i loro livelli e i prerequisiti.
+// Dati del percorso: le sezioni, i loro livelli e i prerequisiti.
 // Per aggiungere o modificare una sezione basta cambiare questo file.
 //
 // Campi di una sezione:
@@ -7,8 +7,11 @@
 //   eta           "lupetti" | "reparto" | "clan"   (fascia consigliata)
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
-//   bloccata      true solo per la sezione speciale 19 (Approfondimento)
+//   bloccata      true per le sezioni speciali (19 Approfondimento, 20 Dal disegno alla carta reale)
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
+//   chiusa        testo che si vede finché la sezione speciale è bloccata
+//   lezioni       (solo 19) lezioni: {id, titolo, teoria, richiede, livelli}; i loro livelli vengono aggiunti
+//                 da soli all'elenco «livelli» della sezione
 //   teoria        file della teoria in /teoria, o null se in preparazione
 //   livelli       elenco di allenamenti (tipo "allenamento"), missioni (tipo "missione")
 //                 e prova finale (tipo "prova")
@@ -17,7 +20,7 @@
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
 //   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
 //   link          pagina esterna del gioco (facoltativo)
-//   richiede      solo nella sezione 19: id dei livelli o "sN" (sezione N completata)
+//   richiede      id di livelli o di lezioni, o "sN" (sezione N completata)
 
 // Il prototipo del gioco resta disponibile come «gioco libero» dalla home
 export const PROTOTIPO = 'prototipo/index.html';
@@ -508,65 +511,105 @@ export const SEZIONI = [
     apreCon: [10],
     prima: [10],
     teoria: null,
-    livelli: [
+    chiusa: "Qui si va oltre il gioco: declinazione reale, coordinate geografiche, UTM, datum e GPS. È divisa in lezioni: ognuna, con la sua teoria, si sblocca a sua volta giocando.",
+    // Le lezioni: ognuna è una piccola sezione, con la sua teoria e i suoi livelli.
+    // richiede: "sN" (prova finale della sezione N) o l'id di un'altra lezione (completata).
+    lezioni: [
       {
         id: '19.1',
-        tipo: 'missione',
         titolo: 'La declinazione nel tempo e il nord del reticolo',
-        durata: 15,
-        coppia: true,
+        teoria: '19-1.html',
         richiede: ['s10', 's11'],
+        livelli: [
+          { id: '19.1.a1', tipo: 'allenamento', titolo: 'La declinazione di oggi', durata: 10, gioco: '19-declinazione' },
+          { id: '19.1.a2', tipo: 'allenamento', titolo: 'Tre nord sulla carta', durata: 10, gioco: '19-tre-nord' },
+        ],
       },
       {
         id: '19.2',
-        tipo: 'missione',
         titolo: 'Coordinate geografiche',
-        durata: 15,
-        coppia: true,
+        teoria: '19-2.html',
         richiede: ['s5', '19.1'],
+        livelli: [
+          { id: '19.2.a1', tipo: 'allenamento', titolo: 'Gradi, primi e secondi', durata: 10, gioco: '19-gradi-primi' },
+          { id: '19.2.a2', tipo: 'allenamento', titolo: 'Latitudine e longitudine', durata: 10, gioco: '19-latlon' },
+        ],
       },
       {
         id: '19.3',
-        tipo: 'missione',
         titolo: 'Proiezioni cartografiche',
-        durata: 15,
-        coppia: true,
+        teoria: '19-3.html',
         richiede: ['19.2'],
+        livelli: [{ id: '19.3.a1', tipo: 'allenamento', titolo: 'Dalla Terra al foglio', durata: 10, gioco: '19-proiezioni' }],
       },
       {
         id: '19.4',
-        tipo: 'missione',
         titolo: 'Il reticolato chilometrico e le coordinate UTM',
-        durata: 20,
-        coppia: true,
+        teoria: '19-4.html',
         richiede: ['19.3'],
+        livelli: [
+          { id: '19.4.a1', tipo: 'allenamento', titolo: 'Leggi le coordinate UTM', durata: 10, gioco: '19-utm-leggi' },
+          { id: '19.4.m1', tipo: 'missione', titolo: 'Ti mando le coordinate', durata: 15, coppia: true },
+        ],
       },
       {
         id: '19.5',
-        tipo: 'missione',
         titolo: 'Datum e sistemi di riferimento',
-        durata: 20,
-        coppia: true,
+        teoria: '19-5.html',
         richiede: ['19.4'],
+        livelli: [{ id: '19.5.a1', tipo: 'allenamento', titolo: 'Che datum ha la mia carta?', durata: 10, gioco: '19-datum' }],
       },
-      { id: '19.6', tipo: 'missione', titolo: 'GPS e carta', durata: 20, coppia: true, richiede: ['19.5'] },
+      {
+        id: '19.6',
+        titolo: 'GPS e carta',
+        teoria: '19-6.html',
+        richiede: ['19.5'],
+        livelli: [
+          { id: '19.6.a1', tipo: 'allenamento', titolo: 'Il GPS dice, la carta mostra', durata: 10, gioco: '19-gps' },
+          { id: '19.6.m1', tipo: 'missione', titolo: 'Dal GPS alla bandiera', durata: 20, coppia: true },
+        ],
+      },
       {
         id: '19.7',
-        tipo: 'missione',
         titolo: "Aggirare gli ostacoli: punto di mira oltre l'ostacolo, triangolo dei 60°, ostacoli di sbieco",
-        durata: 20,
-        coppia: true,
+        teoria: '19-7.html',
         richiede: ['s7'],
+        livelli: [
+          { id: '19.7.a1', tipo: 'allenamento', titolo: 'I conti per aggirare', durata: 10, gioco: '19-aggira-conti' },
+          { id: '19.7.m1', tipo: 'missione', titolo: 'Il lago in mezzo', durata: 15, coppia: true, gioco: '19-aggira-missione' },
+        ],
       },
       {
         id: '19.8',
-        tipo: 'missione',
-        titolo: 'Mi sono perso: un caso completo, con la sicurezza (112, restare insieme, quando fermarsi)',
-        durata: 30,
-        coppia: true,
+        titolo: 'Mi sono perso: un caso completo, con la sicurezza',
+        teoria: '19-8.html',
         richiede: ['s18'],
+        livelli: [{ id: '19.8.a1', tipo: 'allenamento', titolo: 'Cosa fai adesso?', durata: 10, gioco: '19-perso' }],
       },
+    ],
+    livelli: [
       { id: '19.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['19.6'] },
+    ],
+  },
+  {
+    n: 20,
+    titolo: 'Dal disegno alla carta reale',
+    breve: 'Le carte topografiche vere: legenda, scala, quote e forme, e le missioni già fatte, ma in un posto vero (la Marsica)',
+    eta: 'clan',
+    bloccata: true,
+    apreCon: [10, 13],
+    prima: [10, 13],
+    teoria: '20.html',
+    chiusa: "Qui si passa dai disegni del gioco a una carta topografica vera di un posto vero, la Marsica. Le carte si scaricano solo quando apri un livello che le usa.",
+    livelli: [
+      { id: '20.a1', tipo: 'allenamento', titolo: 'La legenda della carta reale', durata: 10, gioco: '20-legenda' },
+      { id: '20.a2', tipo: 'allenamento', titolo: 'Dal disegno alla carta', durata: 10, gioco: '20-disegno' },
+      { id: '20.a3', tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '20-scala' },
+      { id: '20.a4', tipo: 'allenamento', titolo: 'Le quote vere', durata: 10, gioco: '20-quote' },
+      { id: '20.m1', tipo: 'missione', titolo: 'Orienta la carta reale', durata: 15, coppia: true },
+      { id: '20.m2', tipo: 'missione', titolo: 'Triangolazione dal belvedere', durata: 20, coppia: true, gioco: '20-triangola' },
+      { id: '20.m3', tipo: 'missione', titolo: 'Dove sono sul sentiero?', durata: 15, coppia: true },
+      { id: '20.p', tipo: 'prova', titolo: "Un'uscita vera: dal parcheggio al traguardo", durata: 30, coppia: true },
     ],
   },
 ];
@@ -577,4 +620,14 @@ export const TIPO = {
   prova: { nome: 'Prova finale', icona: '🏅' },
 };
 
+// Le sezioni a lezioni (Approfondimento): i livelli delle lezioni entrano nell'elenco dei livelli della sezione,
+// con i requisiti della loro lezione e il campo «lezione».
+for (const s of SEZIONI)
+  if (s.lezioni)
+    s.livelli = [
+      ...s.lezioni.flatMap((lz) => lz.livelli.map((l) => ({ ...l, lezione: lz.id, richiede: [...(lz.richiede || []), ...(l.richiede || [])] }))),
+      ...s.livelli,
+    ];
+
 export const sezione = (n) => SEZIONI.find((s) => s.n === Number(n));
+export const lezione = (id) => SEZIONI.flatMap((s) => s.lezioni || []).find((lz) => lz.id === id);

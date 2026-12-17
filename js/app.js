@@ -5,7 +5,7 @@
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
 
-import { SEZIONI, ETA, TIPO, sezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
+import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
@@ -13,6 +13,9 @@ import { paginaGioco } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
+import { montaRicerca } from './ricerca.js';
+import { carta } from './carte.js';
+import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
 const $ = (s) => document.querySelector(s);
 const main = () => $('#pagina');
@@ -40,10 +43,11 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Diciannove sezioni, dalle basi fino al GPS: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Venti sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
-      <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo l'approfondimento finale si sblocca giocando.</p>
-    </section>`;
+      <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
+    </section>
+    <div id="ricerca"></div>`;
   // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
   const ut = ultimoTest();
   if (proponiTest() && !SEZIONI.some((s) => PR.avanzamento(s.n).fatti))
@@ -61,10 +65,13 @@ function paginaHome() {
     }
     h += `</div></section>`;
   }
-  const sx = SEZIONI.find((x) => x.bloccata), // la sezione speciale (Approfondimento)
-    st = statoSezione(sx);
-  h += `<section class="fascia speciale"><h3 class="fascia-titolo">Sezione speciale <span class="hint">si sblocca giocando</span></h3><div class="percorso">
-      <a class="sez ${st.cls}" href="#/sezione/${sx.n}"><span class="num">${sx.n}</span><span class="txt"><b>${sx.titolo}</b><span>${sx.breve}</span></span><span class="stato">${st.txt}</span></a></div></section>`;
+  // le sezioni speciali (Approfondimento, Dal disegno alla carta reale)
+  h += `<section class="fascia speciale"><h3 class="fascia-titolo">Sezioni speciali <span class="hint">si sbloccano giocando</span></h3><div class="percorso">`;
+  for (const sx of SEZIONI.filter((x) => x.bloccata)) {
+    const st = statoSezione(sx);
+    h += `<a class="sez ${st.cls}" href="#/sezione/${sx.n}"><span class="num">${sx.n}</span><span class="txt"><b>${sx.titolo}</b><span>${sx.breve}</span></span><span class="stato">${st.txt}</span></a>`;
+  }
+  h += `</div></section>`;
   h += `<section class="fascia gioco-libero"><h3 class="fascia-titolo">Gioco libero <span class="hint">il primo prototipo di Triangola!</span></h3>
       <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, con carta e bussola: per allenarsi quando si vuole, fuori dal percorso.</span></span><span class="stato">↗</span></a>
       <a class="sez" href="${SPECIALE}"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! Animali che si muovono e un traguardo che cambia: usa tutte le tecniche che conosci. (In costruzione)</span></span><span class="stato">↗</span></a></section>`;
@@ -72,6 +79,7 @@ function paginaHome() {
   const d = PR.distintivi();
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
+  montaRicerca($('#ricerca'));
   const salta = $('#saltaTest');
   if (salta)
     salta.onclick = () => {
@@ -92,7 +100,7 @@ function paginaSezione(n) {
   if (s.bloccata && !PR.sezioneAperta(s.n)) {
     const manca = s.apreCon.filter((k) => !PR.sezioneCompletata(k));
     h += `<div class="msg chiuso">🔒 Questa sezione speciale si sblocca completando la prova finale di ${elencoNaturale(manca.map(linkSez))}.</div>`;
-    h += `<p class="hint">Qui si va oltre il gioco: declinazione reale, coordinate geografiche, UTM, datum e GPS. Ogni livello, con la sua teoria, si sblocca a sua volta giocando.</p>`;
+    if (s.chiusa) h += `<p class="hint">${s.chiusa}</p>`;
     main().innerHTML = h;
     return;
   }
@@ -101,14 +109,14 @@ function paginaSezione(n) {
   if (mancanti.length && !s.bloccata)
     h += `<div class="msg avviso">💡 Ti consigliamo di completare prima ${elencoNaturale(mancanti.map(linkSez))}. Puoi comunque giocare questa sezione.</div>`;
 
-  // teoria
-  if (!s.bloccata) {
+  // teoria (le sezioni a lezioni hanno una teoria per ogni lezione)
+  if (!s.lezioni) {
     const letta = PR.teoriaLetta(s.n);
     h += `<a class="riga teoria" href="#/teoria/${s.n}"><span class="ic">📖</span><span class="txt"><b>Teoria</b><span>${s.teoria ? (letta ? 'Già letta: riaprila quando vuoi' : 'Da leggere prima di giocare') : 'In preparazione'}</span></span><span class="stato">${letta ? '✓' : ''}</span></a>`;
   }
 
-  // livelli
-  for (const l of s.livelli) {
+  // livelli (nelle sezioni a lezioni, raggruppati per lezione, ognuna con la sua teoria)
+  const riga = (l) => {
     const fatto = PR.livelloFatto(l.id),
       manca = PR.requisitiMancanti(l),
       chiuso = manca.length > 0;
@@ -117,7 +125,11 @@ function paginaSezione(n) {
     let azioni = '';
     if (chiuso) {
       const voci = manca.map((r) =>
-        r.startsWith('s') ? `la prova finale della sezione ${linkSez(r.slice(1))}` : `il livello ${r}`,
+        r.startsWith('s')
+          ? `la prova finale della sezione ${linkSez(r.slice(1))}`
+          : lezione(r)
+            ? `la lezione ${r} · ${lezione(r).titolo}`
+            : `il livello ${r}`,
       );
       azioni = `<div class="lucchetto">🔒 Ti manca: ${elencoNaturale(voci)}</div>`;
     } else {
@@ -136,10 +148,25 @@ function paginaSezione(n) {
           `<label class="segna"><input type="checkbox" data-id="${l.id}" ${fatto ? 'checked' : ''}> fatto</label>`;
       }
     }
-    h += `<div class="riga livello ${fatto ? 'fatto' : ''} ${chiuso ? 'chiuso' : ''}"><span class="ic">${chiuso ? '🔒' : t.icona}</span>
-      <span class="txt"><b>${s.bloccata ? l.id + ' · ' : ''}${l.titolo}</b><span>${info}</span>${s.bloccata && !chiuso ? `<a href="#/teoria/${s.n}/${l.id}" class="piccolo">📖 Teoria del livello</a>` : ''}</span>
+    return `<div class="riga livello ${fatto ? 'fatto' : ''} ${chiuso ? 'chiuso' : ''}"><span class="ic">${chiuso ? '🔒' : t.icona}</span>
+      <span class="txt"><b>${l.titolo}</b><span>${info}</span></span>
       <span class="azioni">${azioni}</span></div>`;
-  }
+  };
+  if (s.lezioni) {
+    for (const lz of s.lezioni) {
+      const manca = PR.requisitiMancanti(lz),
+        chiusa = manca.length > 0,
+        fatta = PR.lezioneCompletata(lz.id),
+        letta = PR.teoriaLetta(lz.id);
+      h += `<section class="lezione ${chiusa ? 'chiusa' : ''} ${fatta ? 'fatta' : ''}"><h3 class="lezione-titolo"><span class="num">${lz.id}</span> ${lz.titolo} ${fatta ? '<span class="badge">✓ completata</span>' : ''}</h3>`;
+      if (!chiusa)
+        h += `<a class="riga teoria" href="#/teoria/${s.n}/${lz.id}"><span class="ic">📖</span><span class="txt"><b>Teoria della lezione</b><span>${letta ? 'Già letta: riaprila quando vuoi' : 'Da leggere prima di giocare'}</span></span><span class="stato">${letta ? '✓' : ''}</span></a>`;
+      for (const l of s.livelli.filter((x) => x.lezione === lz.id)) h += riga(l);
+      h += `</section>`;
+    }
+    const altri = s.livelli.filter((x) => !x.lezione);
+    if (altri.length) h += `<section class="lezione"><h3 class="lezione-titolo">Prova finale</h3>${altri.map(riga).join('')}</section>`;
+  } else for (const l of s.livelli) h += riga(l);
   if (s.livelli.some((l) => !l.gioco))
     h += `<p class="hint">Dove c'è la casella «fatto», segnala tu quando completi il livello: quei giochi non registrano ancora i risultati da soli. I progressi restano solo su questo dispositivo.</p>`;
   main().innerHTML = h;
@@ -160,19 +187,17 @@ async function paginaTeoria(n, livello, mio) {
   if (!s) return paginaHome();
   dove = `teoria sezione ${s.n}${livello ? ' livello ' + livello : ''}`;
   let h = `<p><a href="#/sezione/${s.n}" class="indietro">← ${nomeSez(s.n)}</a></p>`;
-  // sezione speciale: teoria bloccata insieme al livello
-  if (s.bloccata) {
-    const l = s.livelli.find((x) => x.id === livello);
-    if (!PR.sezioneAperta(s.n) || !l || PR.requisitiMancanti(l).length) {
-      main().innerHTML = h + `<div class="msg chiuso">🔒 Questa teoria si sblocca insieme al suo livello.</div>`;
-      return;
-    }
+  // sezione speciale: la teoria si apre con la sezione; nelle sezioni a lezioni, con la sua lezione
+  const lz = s.lezioni ? lezione(livello) : null;
+  if (s.bloccata && (!PR.sezioneAperta(s.n) || (s.lezioni && (!lz || PR.requisitiMancanti(lz).length)))) {
+    main().innerHTML = h + `<div class="msg chiuso">🔒 Questa teoria si sblocca insieme alla sua ${s.lezioni ? 'lezione' : 'sezione'}.</div>`;
+    return;
   }
-  const file = s.bloccata ? null : s.teoria;
+  const file = s.lezioni ? lz && lz.teoria : s.teoria;
   if (!file) {
     main().innerHTML =
       h +
-      `<article class="teoria-testo"><h2>${s.titolo}</h2><p class="hint">La teoria di questa sezione è in preparazione. Conterrà: ${s.breve.toLowerCase()}.</p></article>`;
+      `<article class="teoria-testo"><h2>${lz ? lz.titolo : s.titolo}</h2><p class="hint">La teoria di questa ${lz ? 'lezione' : 'sezione'} è in preparazione.${lz ? '' : ` Conterrà: ${s.breve.toLowerCase()}.`}</p></article>`;
     return;
   }
   main().innerHTML = h + `<p class="hint">Caricamento…</p>`;
@@ -185,7 +210,7 @@ async function paginaTeoria(n, livello, mio) {
       h +
       `<div class="row fine"><button id="fsBtn" class="btn">⛶ Schermo intero</button></div><article class="teoria-testo" id="teoria">${testo}</article>
       <p class="centro"><a class="btn primario" href="#/sezione/${s.n}">Ho letto: andiamo a giocare →</a></p>`;
-    PR.segnaTeoria(s.n);
+    PR.segnaTeoria(lz ? lz.id : s.n);
     $('#fsBtn').onclick = () => {
       const t = $('#teoria');
       if (document.fullscreenElement) document.exitFullscreen();
@@ -225,6 +250,9 @@ function paginaInfo() {
       <div class="row"><input id="impIn" placeholder="Incolla qui un codice progressi"><button class="btn" id="impBtn">Importa</button></div>
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
+    <section class="scheda"><h3>Carte vere sul telefono</h3>
+      <p>Le carte della sezione 20 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>
       <p>Triangola! è un progetto aperto: il codice e i testi sono su GitHub, dove si può anche contribuire. <a class="btn" href="${REPOSITORY}" target="_blank" rel="noopener">🐙 Il progetto su GitHub</a></p>
@@ -235,6 +263,7 @@ function paginaInfo() {
       <p>Codice: licenza MIT. Teoria e testi: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Puoi riusarli e adattarli citando Triangola! e condividendo con la stessa licenza.</p>
       <p class="hint" id="versione">Versione del sito: ${VERSIONE}</p></section>
     <div id="sviluppo"></div>`;
+  gestioneCarte($('#carteSalvate'));
   // 7 tocchi sulla versione aprono la modalità sviluppatore
   let tocchi = 0;
   const apriSv = () => pannelloSviluppo($('#sviluppo'));
@@ -280,6 +309,43 @@ function paginaInfo() {
   $('#fbInfo').onclick = () => apriFeedback(dove);
 }
 
+/* ---------- prendere i punti di una carta vera (per chi aggiunge le carte: #/calibra/<id>) ---------- */
+function paginaCalibra(id) {
+  dove = 'calibra carta';
+  const c = carta(id);
+  if (!c) {
+    main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><div class="msg avviso">Nessuna carta con id «${id}» in js/carte.js.</div>`;
+    return;
+  }
+  main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Punti della carta «${c.nome}»</h2>
+    <p class="hint">Tocca la carta: sotto compare la riga da copiare in <code>punti</code> (js/carte.js). Per <b>metriPerPixel</b>: «Misura», tocca due punti di cui sai la distanza e scrivi i metri.</p>
+    <div class="row"><button class="btn" id="misura">📏 Misura</button><input id="metri" type="number" placeholder="metri veri" style="width:9em"></div>
+    <div class="carta-box"></div><pre id="righe" class="codice"></pre>`;
+  const righe = [], tocchi = [];
+  let misura = false;
+  const v = vistaCarta(main().querySelector('.carta-box'), c, {
+    segni: (c.punti || []).map((p) => ({ ...p, testo: '•' })),
+    onTocco: (p) => {
+      const x = Math.round(p.x), y = Math.round(p.y);
+      if (misura) {
+        tocchi.push({ x, y });
+        if (tocchi.length === 2) {
+          const px = Math.hypot(tocchi[1].x - tocchi[0].x, tocchi[1].y - tocchi[0].y), m = Number($('#metri').value);
+          righe.push(m ? `metriPerPixel: ${(m / px).toFixed(3)},   // ${m} m = ${px.toFixed(1)} px` : `// ${px.toFixed(1)} pixel: scrivi i metri veri e misura di nuovo`);
+          tocchi.length = 0;
+          misura = false;
+        }
+      } else righe.push(`{ nome: '', x: ${x}, y: ${y}, quota: null, tipo: 'altro' },`);
+      $('#righe').textContent = righe.join('\n');
+      v.disegna([...(c.punti || []).map((q) => ({ ...q, testo: '•' })), ...tocchi.map((q) => ({ ...q, testo: '📏' }))]);
+    },
+  });
+  $('#misura').onclick = () => {
+    misura = true;
+    tocchi.length = 0;
+  };
+}
+
 /* ---------- navigazione ---------- */
 function vai() {
   const mio = ++giro;
@@ -287,6 +353,7 @@ function vai() {
   if (parti[0] === 'sezione') paginaSezione(parti[1]);
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
+  else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
   else if (parti[0] === 'test') {
     dove = 'test di ingresso';
     main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Da dove parto?</h2><div id="area-test"></div>`;

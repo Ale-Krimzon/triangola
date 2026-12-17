@@ -18,7 +18,7 @@
 //
 // Una sezione è "completata" quando la sua prova finale è fatta: è questo che dà il distintivo.
 
-import {SEZIONI, sezione} from "./dati.js";
+import {SEZIONI, sezione, lezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
 const VERSIONE_DATI = 5;
@@ -115,11 +115,20 @@ export function avanzamento(n){
 // Sezioni consigliate prima, non ancora completate (solo un avviso: non blocca)
 export const prerequisitiMancanti = n => sezione(n).prima.filter(k => !sezioneCompletata(k));
 
-// Sezione speciale (Approfondimento): blocchi veri
+// Sezioni speciali (19 Approfondimento, 20 Dal disegno alla carta reale): blocchi veri
 export const sezioneAperta = n => { const s = sezione(n); return !s.bloccata || s.apreCon.every(sezioneCompletata); };
-export function requisitiMancanti(livello){
-  return (livello.richiede || []).filter(r => r.startsWith("s") ? !sezioneCompletata(r.slice(1)) : !livelloFatto(r));
+// Una lezione è completata quando sono fatti tutti i suoi livelli giocabili (quelli ancora in preparazione non
+// contano; se non ce n'è nessuno, basta aver letto la teoria). Vale anche il vecchio livello con lo stesso id,
+// per i progressi di prima delle lezioni.
+export function lezioneCompletata(id){
+  const lz = lezione(id);
+  if (livelloFatto(id)) return true;
+  if (!lz) return false;
+  const giocabili = lz.livelli.filter(l => l.gioco);
+  return giocabili.length ? giocabili.every(l => livelloFatto(l.id)) : teoriaLetta(id);
 }
+const requisitoFatto = r => r.startsWith("s") ? sezioneCompletata(r.slice(1)) : lezione(r) ? lezioneCompletata(r) : livelloFatto(r);
+export const requisitiMancanti = livello => (livello.richiede || []).filter(r => !requisitoFatto(r));
 
 // Esporta / importa: un codice da copiare su un altro dispositivo
 export const esporta = () => btoa(unescape(encodeURIComponent(JSON.stringify(P))));
