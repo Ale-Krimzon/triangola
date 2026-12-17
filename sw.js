@@ -10,6 +10,7 @@ const FILE = [
   'css/stile.css',
   'js/app.js',
   'js/test.js',
+  'js/strumenti.js',
   'js/dati.js',
   'js/progressi.js',
   'js/feedback.js',

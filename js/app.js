@@ -12,6 +12,7 @@ import { avviaInstallazione } from './installa.js';
 import { paginaGioco } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
+import { avviaStrumenti } from './strumenti.js';
 
 const $ = (s) => document.querySelector(s);
 const main = () => $('#pagina');
@@ -298,6 +299,7 @@ function vai() {
 }
 window.addEventListener('hashchange', vai);
 $('#fbBtn').onclick = () => apriFeedback(dove);
+avviaStrumenti($('#strumentiBtn'));
 vai();
 
 avviaInstallazione();
