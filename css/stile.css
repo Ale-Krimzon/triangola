@@ -1376,3 +1376,10 @@ button.link {
 .calc.ridotta .calc-icona span:empty {
   display: none;
 }
+.righello-tasti {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}

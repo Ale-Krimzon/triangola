@@ -12,7 +12,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - Test d'ingresso: due domande nuove sulla sezione 14.
 - Nelle missioni con le colline l'esploratore vede, dopo ogni tratto, la pendenza più ripida che ha incontrato.
 - **Strumenti 🧰** nell'intestazione: per ora c'è la **calcolatrice**, in una finestra flottante che si sposta trascinandola, si riduce a icona (con l'ultimo risultato) e si chiude. Ha parentesi, √ e quadrato (per la distanza reale) e la virgola decimale; resta aperta anche cambiando pagina. Su telefono Info e «Dicci la tua» diventano icone, per fare spazio.
-- Sezione 15, allenamento «Quanta strada ho fatto?»: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e c'è un righello che misura a pezzi, curva per curva, con il totale in centimetri. Si passa al segno con «📍 Segna dove sei».
+- Sezione 15, allenamento «Quanta strada ho fatto?»: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e c'è un righello che misura a pezzi, curva per curva, con i pezzi e il totale in centimetri. I punti già messi si trascinano per correggerli, trascinando un pezzo a metà si aggiunge un punto in mezzo, e c'è «Togli l'ultimo punto». Si passa al segno con «📍 Segna dove sei».
 
 ## 0.9.1 - 16 dicembre 2026
 
