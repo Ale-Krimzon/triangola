@@ -3,12 +3,24 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.10.1 — 17 dicembre 2026
+
+Altimetria: abbinare il profilo di una montagna al suo simbolo, e i trattini di pendenza.
+
+- **Sezione 13, due allenamenti nuovi** per abbinare il profilo di una montagna (vista di lato) al suo simbolo con le curve di livello (vista dall'alto):
+  - «Abbina profilo e montagna»: si vede un profilo e si sceglie tra tre simboli;
+  - «Trascina e abbina»: quattro profili e quattro simboli, da trascinare al posto giusto (o da toccare: prima il simbolo, poi il posto); tre manche.
+- **Trattini di pendenza**: nuova parte nella teoria della sezione 13 (si mettono solo dove non è chiaro se si sale o si scende, partono dalla curva e puntano verso il basso, ne basta uno). Nel gioco compaiono da soli in tutti i disegni con le curve di livello, solo dove servono: curve chiuse una dentro l'altra con meno di due quote diverse intorno; nei disegni senza nessuna quota ce n'è sempre uno.
+- **Carte più leggibili**: la quota delle curve maestre è scritta su ogni tratto lungo di curva, non più una volta sola per tutta la carta. Curve di livello più leggere e trasparenti.
+- **Test d'ingresso**: domande nuove su forme del terreno, profilo altimetrico, gradi di un pendio, scala lungo il sentiero e tempi di una tappa.
+- Per chi programma: `js/motore/montagne.js` disegna montagne pronte (cono, cupola, altopiano, vulcano, ripida da un lato, due e tre vette, cresta, terrazze, valle) come profilo e come simbolo, dalla stessa formula; con i mattoncini `gobba`, `cono`, `piatta`, `terrazze`, `pendio` e `solcoV` se ne creano di nuove.
+
 ## 0.10.0 — 17 dicembre 2026
 
 **Nuova sezione 14 «Pendenze e distanza reale»** e un'Altimetria più ricca. Le sezioni dalla 14 in poi scalano di uno: ora sono 18 più l'Approfondimento (sezione 19). I progressi salvati vengono spostati da soli.
 
 - **Sezione 14 «Pendenze e distanza reale»**: teoria (pendenza in percentuale, percentuale e gradi, il 100% è 45° e non una parete, quanto è ripido un pendio, distanza planimetrica e distanza reale con Pitagora, e perché in salita conta di più il passo che si accorcia); allenamenti «Calcola la pendenza» (con i numeri e leggendo le curve), «Percentuale o gradi?» e «Quanto è più lunga?»; missione «Scegli il passaggio»: ogni tratto su un pendio più ripido del 40% conta come un urto, quindi bisogna cercare un passaggio più dolce; prova finale «Mai sopra il 30%», in 7 tratti.
-- **Sezione 13 «Altimetria»**: teoria con le forme del terreno (cima, conca, colle, cresta, valle, versante) e il profilo altimetrico spiegato passo per passo; nuovi allenamenti «Le forme del terreno» e «Costruisci il profilo, punto per punto» (si tocca il grafico sopra ogni incrocio con una curva); nuova missione «In cima!», con la bandiera sulla vetta della collina più alta. Altri due allenamenti per abbinare il profilo di una montagna (vista di lato) al suo simbolo con le curve di livello (vista dall'alto): «Abbina profilo e montagna» (si sceglie tra tre simboli) e «Trascina e abbina» (quattro coppie da trascinare al posto giusto). Nella teoria, i trattini di pendenza delle conche; in tutti i disegni con le curve di livello il trattino compare da solo, solo dove non è chiaro se si sale o si scende (curve chiuse con meno di due quote diverse intorno), e sempre almeno uno nei disegni senza quote. Sulle carte le quote ora sono scritte su ogni tratto lungo delle curve maestre, non una volta sola per tutta la carta.
+- **Sezione 13 «Altimetria»**: teoria con le forme del terreno (cima, conca, colle, cresta, valle, versante) e il profilo altimetrico spiegato passo per passo; nuovi allenamenti «Le forme del terreno» e «Costruisci il profilo, punto per punto» (si tocca il grafico sopra ogni incrocio con una curva); nuova missione «In cima!», con la bandiera sulla vetta della collina più alta.
 - Test d'ingresso: due domande nuove sulla sezione 14.
 - Nelle missioni con le colline l'esploratore vede, dopo ogni tratto, la pendenza più ripida che ha incontrato.
 - **Strumenti 🧰** nell'intestazione: per ora c'è la **calcolatrice**, in una finestra flottante che si sposta trascinandola, si riduce a icona (con l'ultimo risultato) e si chiude. Ha parentesi, √ e quadrato (per la distanza reale) e la virgola decimale; resta aperta anche cambiando pagina. Su telefono Info e «Dicci la tua» diventano icone, per fare spazio.
