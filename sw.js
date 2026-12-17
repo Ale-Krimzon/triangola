@@ -11,6 +11,36 @@ const FILE = [
   'js/app.js',
   'js/test.js',
   'js/strumenti.js',
+  'js/ricerca.js',
+  'js/carte.js',
+  'js/motore/cartareale.js',
+  'js/livelli/19-comune.js',
+  'js/livelli/19-declinazione.js',
+  'js/livelli/19-tre-nord.js',
+  'js/livelli/19-gradi-primi.js',
+  'js/livelli/19-latlon.js',
+  'js/livelli/19-proiezioni.js',
+  'js/livelli/19-utm-leggi.js',
+  'js/livelli/19-datum.js',
+  'js/livelli/19-gps.js',
+  'js/livelli/19-aggira-conti.js',
+  'js/livelli/19-aggira-missione.js',
+  'js/livelli/19-perso.js',
+  'js/livelli/20-comune.js',
+  'js/livelli/20-legenda.js',
+  'js/livelli/20-disegno.js',
+  'js/livelli/20-scala.js',
+  'js/livelli/20-quote.js',
+  'js/livelli/20-triangola.js',
+  'teoria/19-1.html',
+  'teoria/19-2.html',
+  'teoria/19-3.html',
+  'teoria/19-4.html',
+  'teoria/19-5.html',
+  'teoria/19-6.html',
+  'teoria/19-7.html',
+  'teoria/19-8.html',
+  'teoria/20.html',
   'js/dati.js',
   'js/progressi.js',
   'js/feedback.js',
@@ -168,11 +198,14 @@ self.addEventListener('install', (e) => {
       .then(() => self.skipWaiting()),
   );
 });
+// Le carte vere (cartella carte/) non fanno parte del sito: stanno in una cache a parte, solo se chi gioca
+// sceglie «Tienila sul telefono», e non si cancellano quando arriva una versione nuova.
+const CARTE = 'triangola-carte';
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== VERSIONE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== VERSIONE && k !== CARTE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -180,6 +213,11 @@ self.addEventListener('activate', (e) => {
 // la versione nuova, che si vedrà alla visita successiva.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  // carte vere: dal telefono se sono state tenute offline, altrimenti dalla rete (senza salvarle)
+  if (new URL(e.request.url).pathname.includes('/carte/')) {
+    e.respondWith(caches.open(CARTE).then(async (c) => (await c.match(e.request, { ignoreSearch: true })) || fetch(e.request)));
+    return;
+  }
   e.respondWith(
     caches.open(VERSIONE).then(async (cache) => {
       const salvata = await cache.match(e.request, { ignoreSearch: true });

@@ -5,9 +5,24 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.11.0 — in preparazione
 
-Il passaggio alle carte vere e un Approfondimento a lezioni.
+Ricerca, un Approfondimento a lezioni e la nuova sezione speciale 20 «Dal disegno alla carta reale».
 
-- In programma: la **ricerca** nella home; l'**Approfondimento a lezioni** (ogni lezione con la sua teoria, allenamenti e, dove serve, una missione); la nuova sezione speciale **20 «Carte vere»**, che si sblocca con le prove finali delle sezioni 10 e 13 e parte dalla Marsica (Avezzano, Massa d'Albe, Forme) con dati OpenStreetMap e TINITALY. Le carte si scaricano solo quando si apre il livello, e si può scegliere se tenerle offline.
+- **Ricerca** nella pagina iniziale: si scrive una parola («declinazione», «reciproco», «triang») e compaiono sezioni, livelli e pagine di teoria giusti, con la loro sezione. Senza accenti né maiuscole, anche con parole a metà. Le sezioni speciali bloccate non compaiono; le lezioni ancora chiuse compaiono con il lucchetto.
+- **Approfondimento (sezione 19) a lezioni**: otto lezioni, ognuna con la sua pagina di teoria e i suoi livelli, che si sbloccano giocando.
+  - 19.1 La declinazione nel tempo e il nord del reticolo: allenamenti «La declinazione di oggi» e «Tre nord sulla carta».
+  - 19.2 Coordinate geografiche: «Gradi, primi e secondi», «Latitudine e longitudine».
+  - 19.3 Proiezioni cartografiche: «Dalla Terra al foglio».
+  - 19.4 Il reticolato chilometrico e le coordinate UTM: «Leggi le coordinate UTM» (la missione è in preparazione).
+  - 19.5 Datum e sistemi di riferimento: «Che datum ha la mia carta?».
+  - 19.6 GPS e carta: «Il GPS dice, la carta mostra» (la missione è in preparazione).
+  - 19.7 Aggirare gli ostacoli: «I conti per aggirare» e la missione in coppia «Il lago in mezzo».
+  - 19.8 Mi sono perso: «Cosa fai adesso?», con il 112 e il Soccorso Alpino.
+  - La prova finale «Dal GPS alla carta» è in preparazione.
+- **Sezione speciale 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Teoria (legenda, scala, equidistanza, punti quotati, i tre nord sulla carta vera); allenamenti «La legenda della carta reale», «Dal disegno alla carta», «La scala vera» (con il righello in centimetri sulla carta stampata), «Le quote vere»; missione in coppia «Triangolazione dal belvedere» (azimut alla bussola, correzione con la declinazione, rette sulla carta vera). Le altre missioni e la prova finale sono in preparazione.
+  - Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js` con scala, nord, declinazione e i punti riconoscibili. **Non si scaricano con il sito**: si scaricano solo quando si apre un livello che le usa, e si sceglie se tenerle sul telefono (offline) o usarle solo online. Le carte salvate si tolgono dalla pagina Info.
+  - Finché non c'è una carta adatta, i livelli che la usano mostrano «In attesa della carta».
+  - Per chi aggiunge le carte: la guida `carte/LEGGIMI.md` e la pagina `#/calibra/<id>` per prendere i punti e i metri per pixel.
+- Il sito ora gestisce più sezioni speciali bloccate (prima ce n'era una sola).
 
 ## 0.10.1 — 17 dicembre 2026
 

@@ -1472,3 +1472,108 @@ button.link {
   max-width: none;
   pointer-events: none;
 }
+
+/* Sezioni a lezioni (Approfondimento) */
+.lezione {
+  margin: 18px 0 8px;
+  padding-top: 6px;
+  border-top: 2px solid var(--linea);
+}
+.lezione-titolo {
+  font-size: 1.02em;
+  margin: 6px 0 8px;
+}
+.lezione-titolo .num {
+  display: inline-block;
+  min-width: 2.6em;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: 6px;
+  background: var(--inchiostro);
+  color: var(--scheda);
+  font-size: 0.85em;
+  text-align: center;
+}
+.lezione.chiusa .lezione-titolo {
+  color: var(--tenue);
+}
+
+/* Ricerca nella home */
+.ricerca {
+  margin: 10px 0 14px;
+}
+.ricerca input[type='search'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.05em;
+  border: 2px solid var(--inchiostro);
+  border-radius: 10px;
+  background: #fff;
+}
+.ricerca-risultati {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ricerca-risultati .risultato {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: var(--scheda);
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+.ricerca-risultati .risultato span {
+  font-size: 0.85em;
+  color: var(--tenue);
+}
+.ricerca-risultati .risultato:hover {
+  border-color: var(--accento);
+}
+
+/* Carte vere (sezione 20) */
+.carta-reale {
+  position: relative;
+  margin: 8px 0;
+}
+.carta-scorri {
+  overflow: auto;
+  max-height: 70vh;
+  border: 2px solid var(--inchiostro);
+  border-radius: 8px;
+  background: #fff;
+}
+.carta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.carta-zoom {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+}
+.carta-fonte {
+  margin: 4px 0 0;
+  font-size: 0.8em;
+}
+.letture li {
+  margin: 6px 0;
+  font-size: 1.1em;
+}
+pre.codice {
+  white-space: pre-wrap;
+  font-size: 0.85em;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  padding: 8px;
+}

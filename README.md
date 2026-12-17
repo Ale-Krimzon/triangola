@@ -11,11 +11,11 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 | Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola (fermata consigliata per i lupetti)                                                                                  |
 | Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa — 11 · I tre nord: la declinazione magnetica — 12 · Tecniche con bussola e carta |
 | Reparto avanzato, noviziato e clan     | 13 · Altimetria — 14 · Pendenze e distanza reale — 15 · Sapere sempre dove sei — 16 · Tecniche da esperti — 17 · Preparare un'uscita — 18 · Ritrovare il sentiero |
-| Sezioni speciali (si sbloccano giocando) | 19 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» — 20 · Carte vere: dai disegni del gioco alle carte topografiche vere (in preparazione) |
+| Sezioni speciali (si sbloccano giocando) | 19 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» — 20 · Dal disegno alla carta reale: le carte topografiche vere, a partire dalla Marsica |
 
 ## Principi
 
-- Tutto aperto, tranne le sezioni speciali 19 (Approfondimento) e 20 (Carte vere): se si salta avanti, il sito avvisa cosa conviene fare prima.
+- Tutto aperto, tranne le sezioni speciali 19 (Approfondimento) e 20 (Dal disegno alla carta reale): se si salta avanti, il sito avvisa cosa conviene fare prima.
 - Nessun account e nessun server: i progressi restano sul dispositivo di chi gioca.
 - Funziona nel browser, anche offline (PWA installabile).
 - Teoria breve e concreta: quanto basta per giocare e per uscire davvero con carta e bussola.
@@ -35,17 +35,13 @@ Versione **0.11.0** (in preparazione; l'ultima pubblicata è la 0.10.1). Le novi
 - **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 19).
 - **Strumenti 🧰** nell'intestazione: per ora la calcolatrice, in una finestra flottante che si sposta, si riduce a icona e si chiude. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
-- Per ora tutto è disegnato: le carte vere arriveranno con la sezione 20.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
-- I livelli dell'Approfondimento (sezione 19) sono in preparazione.
 
-### In preparazione (0.11.0)
+### Nella 0.11.0 (in preparazione)
 
-- **Ricerca** nella home: si scrive una parola («declinazione», «reciproco», «triang») e compaiono i livelli giusti, con la loro sezione e i titoli della teoria. Senza accenti e maiuscole. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
-- **Approfondimento a lezioni**: ogni livello diventa una **lezione**, cioè una piccola sezione con la sua teoria, uno o due allenamenti da soli e, dove ha senso, una missione in coppia. Ogni lezione si sblocca giocando.
-- **Sezione 20 «Carte vere»** (nome provvisorio): il passaggio dai disegni alle carte topografiche vere, senza togliere niente alle missioni con i disegni. Si sblocca con le prove finali delle sezioni **10** (Missione completa) e **13** (Altimetria). Allenamenti da soli (legenda, dal disegno alla carta, scala vera, quote vere, forme del terreno, profilo di un sentiero) e missioni in coppia che ripercorrono quelle già fatte, ma su carta vera.
-  - Si parte dalla **Marsica** (Avezzano, Massa d'Albe, Forme): sentieri, torrenti e luoghi da **OpenStreetMap**, il rilievo dal modello del terreno **TINITALY** dell'INGV. Il motore del gioco usa questi dati come usa il campo disegnato. Poi si potranno aggiungere altre zone d'Italia.
-  - **Le carte non si scaricano con il sito**: si scaricano solo quando si apre il livello che le usa, e per ognuna si può scegliere se **tenerla offline** sul dispositivo o usarla **solo online**.
+- **Ricerca** nella pagina iniziale: sezioni, livelli e teoria, senza accenti e anche con parole a metà. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
+- **Approfondimento a lezioni** (sezione 19): otto lezioni, ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando. Mancano ancora due missioni (coordinate UTM, GPS) e la prova finale.
+- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Mancano ancora le carte, alcune missioni e la prova finale.
 
 ## Provarlo sul computer
 
@@ -75,8 +71,11 @@ js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, pano
                         (scene.js), righello a pezzi (righello.js), montagne viste di lato e dall'alto
                         (montagne.js)
 js/strumenti.js         il menu 🧰 Strumenti e la calcolatrice flottante
+js/ricerca.js           la ricerca nella pagina iniziale
+js/carte.js             le carte vere della sezione 20: immagine, scala, nord, punti
+carte/                  le immagini delle carte vere (con la guida LEGGIMI.md)
 js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
-teoria/NN.html          testo della teoria di ogni sezione
+teoria/NN.html          testo della teoria di ogni sezione (19-N.html: le lezioni dell'Approfondimento)
 prototipo/index.html    il gioco del prototipo (v0.9)
 manifest.webmanifest    e sw.js: funzionamento come app e offline
 assets/                 icone
@@ -114,7 +113,4 @@ Vuoi correggere un testo o aggiungere qualcosa? Leggi [CONTRIBUTING.md](CONTRIBU
 
 Puoi riusare e adattare tutto citando Triangola! e, per i testi, condividendo con la stessa licenza.
 
-Con la sezione 20 arriveranno dati di altri, con le loro licenze, da citare sempre nel sito e qui:
-
-- **OpenStreetMap**: © i contributori di OpenStreetMap, dati con licenza [ODbL](https://opendatacommons.org/licenses/odbl/).
-- **TINITALY** (modello del terreno): © INGV, con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Le **carte vere** della sezione 20 hanno ognuna la sua fonte e la sua licenza: sono scritte in `js/carte.js` (campo `fonte`) e si vedono sotto ogni carta nel sito. Si aggiungono solo carte con licenza aperta o con il permesso scritto di chi le ha fatte.
