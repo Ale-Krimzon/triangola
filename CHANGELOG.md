@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.11.0 — in preparazione
+
+Il passaggio alle carte vere e un Approfondimento a lezioni.
+
+- In programma: la **ricerca** nella home; l'**Approfondimento a lezioni** (ogni lezione con la sua teoria, allenamenti e, dove serve, una missione); la nuova sezione speciale **20 «Carte vere»**, che si sblocca con le prove finali delle sezioni 10 e 13 e parte dalla Marsica (Avezzano, Massa d'Albe, Forme) con dati OpenStreetMap e TINITALY. Le carte si scaricano solo quando si apre il livello, e si può scegliere se tenerle offline.
+
 ## 0.10.1 — 17 dicembre 2026
 
 Altimetria: abbinare il profilo di una montagna al suo simbolo, e i trattini di pendenza.
