@@ -154,6 +154,8 @@ const FILE = [
   'prototipo/index.html',
   'speciale/index.html',
   'speciale/speciale.js',
+  'js/livelli/13-abbina.js',
+  'js/livelli/13-trascina.js',
 ];
 
 self.addEventListener('install', (e) => {

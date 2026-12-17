@@ -343,8 +343,16 @@ export const SEZIONI = [
     livelli: [
       { id: '13.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5, gioco: '13-sali' },
       { id: '13.a3', tipo: 'allenamento', titolo: 'Le forme del terreno', durata: 5, gioco: '13-forme' },
-      { id: '13.a4', tipo: 'allenamento', titolo: 'Costruisci il profilo, punto per punto', durata: 10, gioco: '13-costruisci' },
+      {
+        id: '13.a4',
+        tipo: 'allenamento',
+        titolo: 'Costruisci il profilo, punto per punto',
+        durata: 10,
+        gioco: '13-costruisci',
+      },
       { id: '13.a2', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '13-profilo' },
+      { id: '13.a5', tipo: 'allenamento', titolo: 'Abbina profilo e montagna', durata: 5, gioco: '13-abbina' },
+      { id: '13.a6', tipo: 'allenamento', titolo: 'Trascina e abbina', durata: 5, gioco: '13-trascina' },
       { id: '13.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true, gioco: '13-salita' },
       { id: '13.m2', tipo: 'missione', titolo: 'In cima!', durata: 15, coppia: true, gioco: '13-cima' },
       {
@@ -369,7 +377,14 @@ export const SEZIONI = [
       { id: '14.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '14-gradi' },
       { id: '14.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '14-reale' },
       { id: '14.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '14-passaggio' },
-      { id: '14.p', tipo: 'prova', titolo: 'Mai sopra il 30%: in 7 tratti', durata: 20, coppia: true, gioco: '14-prova' },
+      {
+        id: '14.p',
+        tipo: 'prova',
+        titolo: 'Mai sopra il 30%: in 7 tratti',
+        durata: 20,
+        coppia: true,
+        gioco: '14-prova',
+      },
     ],
   },
   {
