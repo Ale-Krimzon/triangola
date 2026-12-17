@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.11.0** (in preparazione; l'ultima pubblicata è la 0.10.1). Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.11.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -37,7 +37,7 @@ Versione **0.11.0** (in preparazione; l'ultima pubblicata è la 0.10.1). Le novi
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 
-### Nella 0.11.0 (in preparazione)
+### Novità della 0.11.0
 
 - **Ricerca** nella pagina iniziale: sezioni, livelli e teoria, senza accenti e anche con parole a metà. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
 - **Approfondimento a lezioni** (sezione 19): otto lezioni, ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando. Mancano ancora due missioni (coordinate UTM, GPS) e la prova finale.
