@@ -12,6 +12,8 @@ const FILE = [
   'js/test.js',
   'js/strumenti.js',
   'js/ricerca.js',
+  'js/strumento-bussola.js',
+  'guide/bussola-da-carta.html',
   'js/carte.js',
   'js/motore/cartareale.js',
   'js/livelli/19-comune.js',

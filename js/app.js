@@ -14,6 +14,7 @@ import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
+import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
 import { carta } from './carte.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
@@ -354,6 +355,11 @@ function vai() {
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
+  else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
+    dove = 'bussola da carta';
+    if (parti[2] === 'guida') paginaGuidaBussola(main());
+    else paginaBussola(main());
+  }
   else if (parti[0] === 'test') {
     dove = 'test di ingresso';
     main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Da dove parto?</h2><div id="area-test"></div>`;

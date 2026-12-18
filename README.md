@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.11.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Versione **0.11.1**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -33,7 +33,7 @@ Versione **0.11.0**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELO
 - **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 19).
-- **Strumenti 🧰** nell'intestazione: per ora la calcolatrice, in una finestra flottante che si sposta, si riduce a icona e si chiude. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
+- **Strumenti 🧰** nell'intestazione: la calcolatrice, in una finestra flottante che si sposta, si riduce a icona e si chiude; la **Bussola da carta**, per misurare e riportare azimut e distanze su una carta di carta vera, con la fotocamera o appoggiando il telefono ([guida](guide/bussola-da-carta.html)). Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 
@@ -71,6 +71,8 @@ js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, pano
                         (scene.js), righello a pezzi (righello.js), montagne viste di lato e dall'alto
                         (montagne.js)
 js/strumenti.js         il menu 🧰 Strumenti e la calcolatrice flottante
+js/strumento-bussola.js la Bussola da carta (fotocamera, appoggiato, conti)
+guide/                  le guide scritte degli strumenti
 js/ricerca.js           la ricerca nella pagina iniziale
 js/carte.js             le carte vere della sezione 20: immagine, scala, nord, punti
 carte/                  le immagini delle carte vere (con la guida LEGGIMI.md)
