@@ -75,7 +75,7 @@ export function paginaBussola(main) {
 function modoFoto(el, { decl, scala }) {
   el.innerHTML = `<div class="row bc-sorgente">
       <button class="btn primario" id="cam">📷 Accendi la fotocamera</button>
-      <label class="btn">🖼️ Usa una foto<input id="file" type="file" accept="image/*" hidden></label>
+      <label class="btn">🖼️ Usa una foto o un TIFF<input id="file" type="file" accept="image/*,.tif,.tiff" hidden></label>
       <button class="btn" id="fissa" hidden>📸 Fissa l'immagine</button>
     </div>
     <p class="hint">Tieni il telefono <b>parallelo alla carta</b>, non inclinato: se no angoli e distanze si deformano. Controllo: un quadrato del reticolo deve sembrare quadrato.</p>
@@ -106,7 +106,14 @@ function modoFoto(el, { decl, scala }) {
   const ultimo = (t) => [...segni].reverse().find((g) => g.tipo === t);
   const azSchermo = (a, b) => norm((Math.atan2(b.x - a.x, -(b.y - a.y)) * 180) / Math.PI);
   const nord = () => { const g = ultimo('nord'); return g ? azSchermo(g.a, g.b) : 0; };
-  const pxCm = () => { const g = ultimo('taratura'); return g ? Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) / g.cm : null; };
+  let geo = null; // GeoTIFF: {metriPerPixel, larghezza} dell'immagine originale
+  const pxCm = () => {
+    const g = ultimo('taratura');
+    if (g) return Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) / g.cm;
+    // pixel dello schermo per cm di carta = (schermo / immagine) ÷ (cm di carta per pixel dell'immagine)
+    if (geo && W) return W / geo.larghezza / ((geo.metriPerPixel * 100) / scala());
+    return null;
+  };
   const lontano = (g) => { const r = ((g.az + nord()) * Math.PI) / 180, L = Math.hypot(W, H) * 2; return { x: g.a.x + Math.sin(r) * L, y: g.a.y - Math.cos(r) * L }; };
 
   const misure = () => {
@@ -210,10 +217,25 @@ function modoFoto(el, { decl, scala }) {
     }
   };
   $('#fissa').onclick = () => { mostraTela(video, video.videoWidth, video.videoHeight); fermaCamera(); };
-  $('#file').onchange = (e) => {
+  $('#file').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     fermaCamera();
+    geo = null;
+    if (/\.tiff?$/i.test(file.name) || file.type === 'image/tiff') {
+      lettura.innerHTML = '🗺️ Apro il TIFF…';
+      try {
+        const t = await leggiTiff(file);
+        geo = t.metriPerPixel ? { metriPerPixel: t.metriPerPixel, larghezza: t.larghezza } : null;
+        mostraTela(t.tela, t.tela.width, t.tela.height);
+        chiedi.innerHTML = geo
+          ? `🗺️ È un <b>GeoTIFF</b>: 1 pixel = ${n1(geo.metriPerPixel)} m. Le distanze sono già tarate (non serve «Taratura»); i centimetri sulla carta usano la scala scritta nei «Conti».`
+          : `🗺️ TIFF aperto${t.ridotto ? ' (rimpicciolito per il telefono)' : ''}. Per le distanze usa «Taratura».`;
+      } catch (err) {
+        lettura.innerHTML = '🗺️ Non riesco ad aprire questo TIFF (forse è troppo grande o di un tipo che non conosco). Prova a convertirlo in JPG.';
+      }
+      return;
+    }
     const img = new Image();
     img.onload = () => { mostraTela(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(img.src); };
     img.src = URL.createObjectURL(file);
@@ -395,4 +417,54 @@ export async function paginaGuidaBussola(main) {
   } catch (e) {
     main.querySelector('article').innerHTML = '<p>Non riesco a caricare la guida. Controlla la connessione.</p>';
   }
+}
+
+// ---------------------------------------------------------------- TIFF (e GeoTIFF)
+// I browser (tranne Safari) non mostrano i TIFF: li legge una piccola libreria (js/vendor/UTIF.js, licenza MIT),
+// caricata solo la prima volta che si apre un TIFF. Se è un GeoTIFF in metri, si leggono anche i metri per pixel.
+const script = (src) =>
+  new Promise((ok, no) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = ok;
+    s.onerror = no;
+    document.head.append(s);
+  });
+
+async function leggiTiff(file) {
+  if (!window.UTIF) {
+    await script('js/vendor/pako_inflate.min.js');
+    await script('js/vendor/UTIF.js');
+  }
+  const buf = await file.arrayBuffer();
+  const ifds = UTIF.decode(buf);
+  // l'immagine più grande del file (i TIFF possono avere anche le miniature)
+  const ifd = ifds.reduce((a, b) => ((b.width || 0) * (b.height || 0) > (a.width || 0) * (a.height || 0) ? b : a));
+  UTIF.decodeImage(buf, ifd, ifds);
+  const w = ifd.width, h = ifd.height, rgba = UTIF.toRGBA8(ifd);
+  const piena = document.createElement('canvas');
+  piena.width = w;
+  piena.height = h;
+  piena.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, w * h * 4), w, h), 0, 0);
+  // i telefoni non reggono immagini enormi: al massimo 4096 pixel per lato
+  const k = Math.min(1, 4096 / Math.max(w, h));
+  let tela = piena;
+  if (k < 1) {
+    tela = document.createElement('canvas');
+    tela.width = Math.round(w * k);
+    tela.height = Math.round(h * k);
+    tela.getContext('2d').drawImage(piena, 0, 0, tela.width, tela.height);
+  }
+  // GeoTIFF: ModelPixelScale (33550) = grandezza del pixel; GeoKeyDirectory (34735): 1024 = 1 → coordinate proiettate,
+  // 3076 = unità lineare (9001 = metri)
+  let metriPerPixel = null;
+  const scala = ifd.t33550, chiavi = ifd.t34735;
+  if (scala && chiavi) {
+    const k2v = {};
+    for (let i = 4; i + 3 < chiavi.length; i += 4) k2v[chiavi[i]] = chiavi[i + 3];
+    const proiettate = k2v[1024] === 1, metri = k2v[3076] === undefined || k2v[3076] === 9001;
+    if (proiettate && metri && scala[0] > 0) metriPerPixel = scala[0];
+  }
+  return { tela, larghezza: w, metriPerPixel, ridotto: k < 1 };
 }

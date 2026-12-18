@@ -115,4 +115,6 @@ Vuoi correggere un testo o aggiungere qualcosa? Leggi [CONTRIBUTING.md](CONTRIBU
 
 Puoi riusare e adattare tutto citando Triangola! e, per i testi, condividendo con la stessa licenza.
 
+Nella cartella `js/vendor/` ci sono librerie di altri, ognuna con la sua licenza (vedi `js/vendor/LEGGIMI.md`): UTIF.js e pako, tutte e due MIT, per leggere i file TIFF nella Bussola da carta.
+
 Le **carte vere** della sezione 20 hanno ognuna la sua fonte e la sua licenza: sono scritte in `js/carte.js` (campo `fonte`) e si vedono sotto ogni carta nel sito. Si aggiungono solo carte con licenza aperta o con il permesso scritto di chi le ha fatte.

@@ -12,6 +12,7 @@ Una bussola da carta per le carte di carta vere, con la sua guida.
   - **i segni** sono uno per uno: si scelgono toccandoli (o dall'elenco), si **spostano** trascinandoli, si **cambiano** trascinando i loro estremi (le misure si aggiornano) si **cancellano** singolarmente o tutti insieme, e si **nascondono** e riaccendono uno per uno o tutti insieme;
   - **appoggiato**: il lato del telefono su una linea nord–sud, poi sulla linea da A a B; misura la rotazione con il sensore di rotazione, non con la bussola del telefono;
   - **i conti**: declinazione (carta ↔ bussola), reciproco, scala (cm ↔ m).
+- La Bussola da carta apre anche i file **TIFF** (in tutti i browser, non solo Safari). Con un **GeoTIFF** in metri legge da sola i metri per pixel: le distanze sono già tarate. La libreria che legge i TIFF (UTIF.js, licenza MIT) si scarica solo la prima volta che si apre un TIFF.
 - **Guida scritta** della Bussola da carta, dal link «📖 Guida» nello strumento (si trova anche con la ricerca).
 
 ## 0.11.0 — 17 dicembre 2026
