@@ -5,10 +5,19 @@
 // Gli strumenti futuri più grandi (per esempio il profilo altimetrico) avranno una pagina tutta loro:
 // basterà aggiungerli a STRUMENTI con {icona, nome, apri} oppure {icona, nome, href: '#/strumenti/...'}.
 
+import { PICCOLI, chiudiFinestre, riapriFinestre } from './strumenti-piccoli.js';
+
+// nelLivello: true = si può usare anche dentro i livelli (#/gioca/...). Gli altri strumenti farebbero da soli
+// i conti che gli allenamenti chiedono di saper fare, quindi nei livelli non compaiono.
 const STRUMENTI = [
-  { icona: '🧮', nome: 'Calcolatrice', apri: () => calcolatrice() },
+  { icona: '🧮', nome: 'Calcolatrice', apri: () => calcolatrice(), nelLivello: true },
+  ...PICCOLI,
   { icona: '🧭', nome: 'Bussola da carta', href: '#/strumenti/bussola' },
+  { icona: '📋', nome: 'Tabella di marcia', href: '#/strumenti/tabella' },
+  { icona: '⛰️', nome: 'Profilo altimetrico', href: '#/strumenti/profilo' },
+  { icona: '📍', nome: 'Dove sono (GPS → UTM)', href: '#/strumenti/gps' },
 ];
+const inLivello = () => location.hash.startsWith('#/gioca/');
 
 const CHIAVE = 'triangola.calcolatrice';   // posizione e stato della finestra, per comodità
 const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { return {}; } };
@@ -20,10 +29,13 @@ export function avviaStrumenti(btn) {
   menu.className = 'menu-strumenti';
   menu.hidden = true;
   menu.setAttribute('role', 'menu');
-  menu.innerHTML = STRUMENTI.map((s, i) =>
-    s.href ? `<a role="menuitem" href="${s.href}">${s.icona} ${s.nome}</a>`
-           : `<button role="menuitem" data-i="${i}">${s.icona} ${s.nome}</button>`).join('')
-    + `<p class="menu-nota">Altri strumenti in arrivo</p>`;
+  const riempi = () => {
+    const liv = inLivello();
+    menu.innerHTML = STRUMENTI.map((s, i) => (liv && !s.nelLivello) ? '' :
+      s.href ? `<a role="menuitem" href="${s.href}">${s.icona} ${s.nome}</a>`
+             : `<button role="menuitem" data-i="${i}">${s.icona} ${s.nome}</button>`).join('')
+      + (liv ? `<p class="menu-nota">Nei livelli c'è solo la calcolatrice: gli altri strumenti farebbero i conti al posto tuo.</p>` : '');
+  };
   document.body.append(menu);
 
   const chiudi = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
@@ -32,6 +44,7 @@ export function avviaStrumenti(btn) {
   btn.onclick = e => {
     e.stopPropagation();
     if (!menu.hidden) return chiudi();
+    riempi();
     const r = btn.getBoundingClientRect();
     menu.style.top = `${r.bottom + 6}px`;
     menu.style.right = `${Math.max(8, innerWidth - r.right)}px`;
@@ -46,6 +59,9 @@ export function avviaStrumenti(btn) {
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) chiudi(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
   addEventListener('hashchange', chiudi);
+  // entrando in un livello si chiudono gli strumenti piccoli (resta solo la calcolatrice)
+  addEventListener('hashchange', () => { if (inLivello()) chiudiFinestre(); });
+  if (!inLivello()) riapriFinestre();
 
   // se era aperta l'ultima volta, la calcolatrice si riapre (eventualmente ridotta a icona)
   if (leggi().aperta) calcolatrice({ ridotta: leggi().ridotta });

@@ -13,6 +13,8 @@ const FILE = [
   'js/strumenti.js',
   'js/ricerca.js',
   'js/strumento-bussola.js',
+  'js/strumenti-piccoli.js',
+  'js/strumenti-pagine.js',
   'guide/bussola-da-carta.html',
   'js/carte.js',
   'js/motore/cartareale.js',

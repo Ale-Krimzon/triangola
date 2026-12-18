@@ -3,8 +3,22 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## Prossima versione — in preparazione
+## 0.12.0 — 18 dicembre 2026
 
+Gli strumenti: tutto quello che serve per preparare un'uscita e per lavorare sulla carta.
+
+- **Strumenti piccoli**, in finestre che si spostano, si riducono a icona e si chiudono (come la calcolatrice):
+  - **📐 Scala**: cm sulla carta ↔ metri sul terreno, per qualsiasi scala;
+  - **⏱️ Tempi**: tempo di percorrenza con la regola del gioco (15 min/km, + 15 min ogni 100 m di salita, + 5 min ogni 100 m di discesa), e velocità × minuti = metri;
+  - **👣 Il mio passo**: quanti doppi passi fai in 100 m, in piano e in salita; il telefono se li ricorda e trasforma metri ↔ doppi passi;
+  - **🧭 Azimut**: reciproco, e da carta a bussola (e ritorno) con la declinazione;
+  - **⛰️ Pendenza**: dislivello e distanza → percentuale, gradi e distanza reale.
+- **Strumenti a pagina intera**:
+  - **📋 Tabella di marcia**: le tappe (da, a, azimut, distanza, salita, discesa, sosta, note), con tempi, doppi passi (dal tuo passo) e orari calcolati da soli; resta salvata sul telefono e si **stampa** o si salva in PDF;
+  - **⛰️ Profilo altimetrico**: i punti del percorso (distanza e quota), anche presi dalla tabella di marcia; disegna il profilo e dice salita e discesa totali e il tratto più ripido; si stampa;
+  - **📍 Dove sono (GPS → UTM)**: la posizione del telefono in gradi e in coordinate UTM (fuso, Est, Nord), con la precisione; converte anche latitudine e longitudine scritte a mano. La posizione resta sul telefono.
+- **Nei livelli** il menu 🧰 mostra solo la calcolatrice: gli altri strumenti farebbero da soli i conti che gli allenamenti chiedono di saper fare. Entrando in un livello le loro finestre si chiudono.
+- Gli strumenti si trovano anche con la ricerca.
 - La Bussola da carta apre anche i file **TIFF** (in tutti i browser, non solo Safari). Con un **GeoTIFF** in metri legge da sola i metri per pixel: le distanze sono già tarate. La libreria che legge i TIFF (UTIF.js, licenza MIT) si scarica solo la prima volta che si apre un TIFF.
 
 ## 0.11.1 — 18 dicembre 2026
