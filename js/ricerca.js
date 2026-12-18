@@ -99,7 +99,8 @@ function indice() {
     }
   }
   for (const [icona, nome, href, parole] of [
-    ['📋', 'Tabella di marcia', '#/strumenti/tabella', 'tappe tempi orari doppi passi stampa uscita percorrenza'],
+    ['📋', 'Tabella di marcia', '#/strumenti/tabella', 'tappe tempi orari doppi passi stampa uscita percorrenza csv excel'],
+    ['🧭', 'Diario dei tratti', '#/strumenti/diario', 'diario tratti cronometro tornare indietro ritorno navigazione stimata uscita orari ritardo'],
     ['⛰️', 'Profilo altimetrico', '#/strumenti/profilo', 'quote salita discesa pendenza disegno'],
     ['📍', 'Dove sono (GPS → UTM)', '#/strumenti/gps', 'gps posizione coordinate utm latitudine longitudine'],
     ['🧭', 'Bussola da carta', '#/strumenti/bussola', 'azimut carta fotocamera riportare tiff'],

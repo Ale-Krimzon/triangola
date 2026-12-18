@@ -5,10 +5,12 @@
 //   #/strumenti/declinazione  Declinazione magnetica nel posto e nel giorno scelti (WMM2025)
 
 import { leggiPasso } from './strumenti-piccoli.js';
+import { tabellaInCsv, csvInTabella, scarica, nomeFile, scegliFile } from './csv.js';
 import { declinazione, annoDecimale, EPOCA, VALIDO_FINO } from './motore/wmm.js';
 
 
-const TAB = 'triangola.tabella', PRO = 'triangola.profilo';
+export const TAB = 'triangola.tabella';
+const PRO = 'triangola.profilo';
 const leggiJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 const salvaJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* niente */ } };
 const num = (v) => { const n = Number(String(v ?? '').replace(',', '.')); return String(v ?? '').trim() !== '' && Number.isFinite(n) ? n : null; };
@@ -80,7 +82,9 @@ export function paginaTabella(main) {
     <div class="tm-tappe"></div>
     <p class="centro"><button class="btn" id="aggiungi">➕ Aggiungi una tappa</button></p>
     <p class="tm-totale"></p>
-    <p class="centro"><button class="btn primario" id="stampa">🖨️ Stampa o salva in PDF</button> <a class="btn" href="#/strumenti/profilo">⛰️ Profilo da questa tabella</a> <button class="btn" id="nuova">🧹 Nuova tabella</button></p>
+    <p class="centro"><button class="btn primario" id="stampa">🖨️ Stampa o salva in PDF</button> <a class="btn" href="#/strumenti/diario">🧭 Usala nel Diario dei tratti</a> <a class="btn" href="#/strumenti/profilo">⛰️ Profilo da questa tabella</a></p>
+    <p class="centro"><button class="btn" id="csvGiu">⬇️ Scarica in CSV</button> <button class="btn" id="csvSu">📄 Apri un CSV</button> <button class="btn" id="nuova">🧹 Nuova tabella</button></p>
+    <p class="hint centro">Il CSV si apre con Excel, LibreOffice o Google Fogli: così il capo può preparare la tabella al computer e mandarla, e chi la riceve la apre qui con «📄 Apri un CSV». La prima volta scarica questa tabella in CSV e usala come modello.</p>
     <div class="tm-stampa stampa-solo"></div>`;
   main.querySelector('.tm-tappe').addEventListener('input', (e) => {
     const k = e.target.dataset.k, i = e.target.closest('[data-i]')?.dataset.i;
@@ -109,6 +113,17 @@ export function paginaTabella(main) {
     disegna();
   };
   main.querySelector('#stampa').onclick = () => window.print();
+  main.querySelector('#csvGiu').onclick = () => scarica(`${nomeFile(T.nome, 'tabella di marcia')}.csv`, tabellaInCsv(T));
+  main.querySelector('#csvSu').onclick = async () => {
+    const testo = await scegliFile();
+    if (testo == null) return;
+    let nuova;
+    try { nuova = csvInTabella(testo); } catch (e) { return alert(e.message); }
+    if (!confirm(`Nel file c'è «${nuova.nome || 'una tabella senza nome'}» con ${nuova.tappe.length} tappe. La apro al posto di quella che hai adesso?`)) return;
+    Object.assign(T, nuova);
+    salva();
+    paginaTabella(main);
+  };
   main.querySelector('#nuova').onclick = () => {
     if (!confirm('Cancello questa tabella e ne comincio una nuova?')) return;
     Object.assign(T, { nome: '', partenza: '08:30', quota0: '', tappe: [TAPPA()] });
