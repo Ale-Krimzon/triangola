@@ -34,7 +34,9 @@ export function paginaTabella(main) {
   const salva = () => salvaJ(TAB, T);
   const passo = leggiPasso();
   const dp = (t) => {
-    const r = (num(t.su) || 0) > (num(t.giu) || 0) && passo.salita ? passo.salita : passo.piano;
+    // la tappa sale o scende? (conta quella che prevale); se quel passo non c'è, si usa quello in piano
+    const su = num(t.su) || 0, giu = num(t.giu) || 0;
+    const r = (su > giu && passo.salita) || (giu > su && passo.discesa) || passo.piano;
     return r && num(t.m) ? Math.round(((num(t.m) * r) / 100)) : null;
   };
   const disegna = () => {

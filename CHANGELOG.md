@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.1 — 18 dicembre 2026
+
+- Nuovo strumento a pagina intera **🧲 Declinazione magnetica**: la declinazione di oggi (o di un altro giorno) e la sua variazione annua, nel posto scelto: posizione del telefono, nome di un luogo (cercato online con OpenStreetMap) o coordinate in gradi o UTM. Si calcola sul telefono con il **World Magnetic Model 2025** (NOAA e BGS, valido fino al 2029). «Usala negli strumenti» la mette nella Bussola da carta e nell'Azimut. Avverte delle anomalie locali e rimanda alla Carta magnetica d'Italia per il valore ufficiale.
+- **👣 Il mio passo** ha anche il passo **in discesa**; la Tabella di marcia lo usa per le tappe che scendono (prima usava quello in piano). Il testo spiega meglio che i passi restano salvati sul telefono.
+
 ## 0.12.0 — 18 dicembre 2026
 
 Gli strumenti: tutto quello che serve per preparare un'uscita e per lavorare sulla carta.
@@ -16,7 +21,6 @@ Gli strumenti: tutto quello che serve per preparare un'uscita e per lavorare sul
 - **Strumenti a pagina intera**:
   - **📋 Tabella di marcia**: le tappe (da, a, azimut, distanza, salita, discesa, sosta, note), con tempi, doppi passi (dal tuo passo) e orari calcolati da soli; resta salvata sul telefono e si **stampa** o si salva in PDF;
   - **⛰️ Profilo altimetrico**: i punti del percorso (distanza e quota), anche presi dalla tabella di marcia; disegna il profilo e dice salita e discesa totali e il tratto più ripido; si stampa;
-  - **🧲 Declinazione magnetica**: la declinazione di oggi (o di un altro giorno) e la sua variazione annua, nel posto scelto: posizione del telefono, nome di un luogo (cercato online con OpenStreetMap) o coordinate in gradi o UTM. Si calcola sul telefono con il **World Magnetic Model 2025** (NOAA e BGS, valido fino al 2029). «Usala negli strumenti» la mette nella Bussola da carta e nell'Azimut. Avverte delle anomalie locali e rimanda alla Carta magnetica d'Italia per il valore ufficiale;
   - **📍 Dove sono (GPS → UTM)**: la posizione del telefono in gradi e in coordinate UTM (fuso, Est, Nord), con la precisione; converte anche latitudine e longitudine scritte a mano. La posizione resta sul telefono.
 - **Nei livelli** il menu 🧰 mostra solo la calcolatrice: gli altri strumenti farebbero da soli i conti che gli allenamenti chiedono di saper fare. Entrando in un livello le loro finestre si chiudono.
 - Gli strumenti si trovano anche con la ricerca.
