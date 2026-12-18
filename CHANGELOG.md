@@ -19,6 +19,7 @@ Gli strumenti: tutto quello che serve per preparare un'uscita e per lavorare sul
   - **📍 Dove sono (GPS → UTM)**: la posizione del telefono in gradi e in coordinate UTM (fuso, Est, Nord), con la precisione; converte anche latitudine e longitudine scritte a mano. La posizione resta sul telefono.
 - **Nei livelli** il menu 🧰 mostra solo la calcolatrice: gli altri strumenti farebbero da soli i conti che gli allenamenti chiedono di saper fare. Entrando in un livello le loro finestre si chiudono.
 - Gli strumenti si trovano anche con la ricerca.
+- **Zoom con le dita** sulle carte della sezione 20 e nella Bussola da carta: due dita per ingrandire e spostare, doppio tocco per ingrandire lì, pulsanti + − ⤢. Sulle carte della sezione 20 un dito sposta la carta e un tocco senza muoversi è la risposta. Nella Bussola da carta ci sono due modi: **👁️ Guarda** (un dito sposta la carta) e **✏️ Lavora** (un dito sposta bussola e segni e tocca i punti; il bordo diventa arancione); gli attrezzi passano a «Lavora» da soli. Segni e bussola stanno «appoggiati» sulla carta: lo zoom non cambia le misure. Nuovo pulsante **📍 Porta qui** per la bussola.
 - La Bussola da carta apre anche i file **TIFF** (in tutti i browser, non solo Safari). Con un **GeoTIFF** in metri legge da sola i metri per pixel: le distanze sono già tarate. La libreria che legge i TIFF (UTIF.js, licenza MIT) si scarica solo la prima volta che si apre un TIFF.
 
 ## 0.11.1 — 18 dicembre 2026

@@ -16,6 +16,7 @@
 
 import { bussolaSvg, lenteSvg } from './motore/bussola.js';
 import { norm } from './motore/direzioni.js';
+import { zoomPan } from './motore/zoompan.js';
 
 const CY = 25; // centro della ghiera nel disegno della bussola
 const tre = (g) => String(Math.round(norm(g)) % 360).padStart(3, '0');
@@ -79,7 +80,9 @@ function modoFoto(el, { decl, scala }) {
       <button class="btn" id="fissa" hidden>📸 Fissa l'immagine</button>
     </div>
     <p class="hint">Tieni il telefono <b>parallelo alla carta</b>, non inclinato: se no angoli e distanze si deformano. Controllo: un quadrato del reticolo deve sembrare quadrato.</p>
-    <div class="bc-palco"><video playsinline muted hidden></video><canvas hidden></canvas><svg class="bc-sopra"></svg></div>
+    <div class="schede strumenti centro bc-modi"><button class="btn primario" data-m="guarda">👁️ Guarda</button><button class="btn" data-m="lavora">✏️ Lavora</button></div>
+    <p class="hint bc-modo-aiuto"></p>
+    <div class="bc-palco"><div class="bc-dentro"><video playsinline muted hidden></video><canvas hidden></canvas><svg class="bc-sopra"></svg></div></div>
     <div class="schede strumenti bc-attrezzi">
       <button class="btn" data-t="nord">🧭 Nord</button><button class="btn" data-t="taratura">📏 Taratura</button>
       <button class="btn" data-t="ab">📐 Da A a B</button><button class="btn" data-t="riporta">➡️ Riporta</button>
@@ -87,7 +90,7 @@ function modoFoto(el, { decl, scala }) {
     <div class="bc-chiedi"></div>
     <section class="bc-segni-box"><h4>Segni <button class="btn piccolo" id="vediSegni">🙈 Nascondi tutti</button> <button class="btn piccolo" id="pulisci">🧽 Cancella tutti</button></h4><div class="bc-segni"></div></section>
     <section class="bc-ghiera">
-      <h4>Bussola <button class="btn piccolo" id="mostra">🙈 Nascondi</button> <button class="btn piccolo" id="reset">↺ Rimetti a posto</button></h4>
+      <h4>Bussola <button class="btn piccolo" id="mostra">🙈 Nascondi</button> <button class="btn piccolo" id="qui">📍 Porta qui</button> <button class="btn piccolo" id="reset">↺ Rimetti a posto</button></h4>
       <div class="bc-ghiera-comandi"><div class="lente-box"></div>
         <div class="bussola-giro"><button class="btn" data-g="-10">⟲ 10°</button><button class="btn" data-g="-1">⟲ 1°</button><button class="btn" data-g="1">1° ⟳</button><button class="btn" data-g="10">10° ⟳</button></div>
         <div class="row centro"><button class="btn piccolo" data-s="-1">più piccola</button><button class="btn piccolo" data-s="1">più grande</button></div>
@@ -96,7 +99,10 @@ function modoFoto(el, { decl, scala }) {
     <p class="bc-lettura" aria-live="polite"></p>`;
   const $ = (s) => el.querySelector(s);
   const palco = $('.bc-palco'), video = $('video'), tela = $('canvas'), sopra = $('.bc-sopra'), lettura = $('.bc-lettura'), chiedi = $('.bc-chiedi'), elenco = $('.bc-segni');
-  let flusso = null, W = 0, H = 0;
+  // W, H: grandezza dell'immagine (in pixel dell'immagine): segni e bussola sono «appoggiati» sull'immagine,
+  // quindi restano al loro posto a qualsiasi zoom
+  let flusso = null, W = 1200, H = 900, zp = null, modo = 'guarda';
+  const u = () => W / Math.max(1, palco.clientWidth * (zp ? zp.scala : 1)); // pixel d'immagine per pixel di schermo
   const BUS0 = () => ({ x: W / 2, y: H / 2, giro: 0, ghiera: 0, k: Math.min(W, H) / 260 });
   let bus = null, visibile = true;
   let segni = [], scelto = null, prossimo = 1, attrezzo = null, tocchi = [];
@@ -117,18 +123,8 @@ function modoFoto(el, { decl, scala }) {
   const lontano = (g) => { const r = ((g.az + nord()) * Math.PI) / 180, L = Math.hypot(W, H) * 2; return { x: g.a.x + Math.sin(r) * L, y: g.a.y - Math.cos(r) * L }; };
 
   const misure = () => {
-    const r = palco.getBoundingClientRect(), W0 = W, H0 = H;
-    W = r.width;
-    H = r.height;
     sopra.setAttribute('viewBox', `0 0 ${W} ${H}`);
     if (!bus) bus = BUS0();
-    else if (W0 && (W0 !== W || H0 !== H)) {
-      // il palco ha cambiato grandezza: bussola e segni restano nello stesso posto della carta
-      const sx = W / W0, sy = H / H0, sp = (p) => p && { x: p.x * sx, y: p.y * sy };
-      bus.x *= sx;
-      bus.y *= sy;
-      segni = segni.map((g) => ({ ...g, a: sp(g.a), b: sp(g.b) }));
-    }
   };
 
   const descrivi = (g) => {
@@ -142,25 +138,30 @@ function modoFoto(el, { decl, scala }) {
 
   const disegna = () => {
     if (!W) return;
+    if (!bus) bus = BUS0();
+    const U = u();
     let s = '';
     for (const g of segni) {
       if (!segniVisibili || g.nascosto) continue; // un segno nascosto non si vede e non si tocca, ma vale lo stesso
       const sel = g === scelto, b = g.tipo === 'riporta' ? lontano(g) : g.b;
       const colore = { nord: '#26241f', taratura: '#1f6fb3', ab: '#c62828', riporta: '#7b1fa2' }[g.tipo];
       s += `<g class="bc-segno" data-id="${g.id}">
-        <line x1="${g.a.x}" y1="${g.a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="22"/>
-        <line x1="${g.a.x}" y1="${g.a.y}" x2="${b.x}" y2="${b.y}" stroke="${colore}" stroke-width="${sel ? 5 : 3}" ${g.tipo === 'nord' ? 'stroke-dasharray="9 6"' : ''}/>`;
-      const et = (p, t) => `<text x="${p.x}" y="${p.y - 10}" font-size="14" font-weight="700" fill="#fff" stroke="${colore}" stroke-width="3" paint-order="stroke" text-anchor="middle">${t}</text>`;
+        <line x1="${g.a.x}" y1="${g.a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="${22 * U}"/>
+        <line x1="${g.a.x}" y1="${g.a.y}" x2="${b.x}" y2="${b.y}" stroke="${colore}" stroke-width="${(sel ? 5 : 3) * U}" ${g.tipo === 'nord' ? `stroke-dasharray="${9 * U} ${6 * U}"` : ''}/>`;
+      const et = (p, t) => `<text x="${p.x}" y="${p.y - 10 * U}" font-size="${14 * U}" font-weight="700" fill="#fff" stroke="${colore}" stroke-width="${3 * U}" paint-order="stroke" text-anchor="middle">${t}</text>`;
       if (g.tipo === 'ab') s += et(g.a, `${g.n}A`) + et(b, `${g.n}B`);
       if (g.tipo === 'riporta') s += et(g.a, `${g.n}`);
       if (g.tipo === 'nord') s += et(g.b, 'N');
       if (sel) for (const [k, p] of g.tipo === 'riporta' ? [['a', g.a]] : [['a', g.a], ['b', g.b]])
-        s += `<circle class="bc-estremo" data-k="${k}" cx="${p.x}" cy="${p.y}" r="11" fill="#fff" fill-opacity=".6" stroke="${colore}" stroke-width="3"/>`;
+        s += `<circle class="bc-estremo" data-k="${k}" cx="${p.x}" cy="${p.y}" r="${11 * U}" fill="#fff" fill-opacity=".6" stroke="${colore}" stroke-width="${3 * U}"/>`;
       s += `</g>`;
     }
-    for (const t of tocchi) s += `<circle cx="${t.x}" cy="${t.y}" r="6" fill="#c62828" stroke="#fff" stroke-width="2"/>`;
+    for (const t of tocchi) s += `<circle cx="${t.x}" cy="${t.y}" r="${6 * U}" fill="#c62828" stroke="#fff" stroke-width="${2 * U}"/>`;
     const N = nord(), conNord = !!ultimo('nord');
-    s += `<g transform="translate(${W - 26} 34) rotate(${N})" pointer-events="none"><polygon points="0,-20 8,6 0,0 -8,6" fill="${conNord ? '#26241f' : '#9e9e9e'}" stroke="#fff" stroke-width="1.5"/><text y="22" font-size="14" font-weight="700" text-anchor="middle" fill="#fff" stroke="#26241f" stroke-width="3" paint-order="stroke">N</text></g>`;
+    // la freccia del nord sta nell'angolo di quello che si vede
+    const vc = zp ? zp.centro() : { x: palco.clientWidth / 2, y: palco.clientHeight / 2 }, k0 = W / Math.max(1, palco.clientWidth);
+    const nx = (vc.x + palco.clientWidth / 2 / (zp ? zp.scala : 1)) * k0 - 26 * U, ny = (vc.y - palco.clientHeight / 2 / (zp ? zp.scala : 1)) * k0 + 34 * U;
+    s += `<g transform="translate(${nx} ${ny}) scale(${U}) rotate(${N})" pointer-events="none"><polygon points="0,-20 8,6 0,0 -8,6" fill="${conNord ? '#26241f' : '#9e9e9e'}" stroke="#fff" stroke-width="1.5"/><text y="22" font-size="14" font-weight="700" text-anchor="middle" fill="#fff" stroke="#26241f" stroke-width="3" paint-order="stroke">N</text></g>`;
     if (visibile) {
       const ago = norm(N + decl() - bus.giro);
       s += `<g class="bc-bussola" transform="translate(${bus.x} ${bus.y}) scale(${bus.k}) rotate(${bus.giro}) translate(0 ${-CY})" opacity=".85">
@@ -195,7 +196,16 @@ function modoFoto(el, { decl, scala }) {
     tela.hidden = false;
     video.hidden = true;
     palco.style.aspectRatio = `${w} / ${h}`;
-    requestAnimationFrame(() => { misure(); disegna(); });
+    nuovaImmagine(w, h);
+  };
+  // un'immagine nuova: segni e bussola si cancellano (erano su un'altra carta)
+  const nuovaImmagine = (w, h) => {
+    W = w;
+    H = h;
+    segni = [];
+    scelto = null;
+    bus = null;
+    requestAnimationFrame(() => { misure(); if (zp) zp.adatta(); disegna(); });
   };
   const fermaCamera = () => {
     if (flusso) flusso.getTracks().forEach((t) => t.stop());
@@ -211,12 +221,21 @@ function modoFoto(el, { decl, scala }) {
       tela.hidden = true;
       palco.style.aspectRatio = `${video.videoWidth || 4} / ${video.videoHeight || 3}`;
       $('#fissa').hidden = false;
-      requestAnimationFrame(() => { misure(); disegna(); });
+      nuovaImmagine(video.videoWidth || 1200, video.videoHeight || 900);
     } catch (e) {
       lettura.innerHTML = '📷 Non riesco ad accendere la fotocamera (permesso negato o fotocamera assente). Puoi usare «Usa una foto».';
     }
   };
-  $('#fissa').onclick = () => { mostraTela(video, video.videoWidth, video.videoHeight); fermaCamera(); };
+  $('#fissa').onclick = () => {
+    const w = video.videoWidth, h = video.videoHeight;
+    tela.width = w;
+    tela.height = h;
+    tela.getContext('2d').drawImage(video, 0, 0, w, h);
+    tela.hidden = false;
+    video.hidden = true;
+    fermaCamera();
+    disegna();
+  };
   $('#file').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -244,6 +263,7 @@ function modoFoto(el, { decl, scala }) {
   // ---- attrezzi: creano i segni
   const scegliAttrezzo = (t) => {
     attrezzo = attrezzo === t ? null : t;
+    if (attrezzo) cambiaModo('lavora');
     tocchi = [];
     scelto = null;
     el.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('primario', b.dataset.t === attrezzo));
@@ -311,9 +331,35 @@ function modoFoto(el, { decl, scala }) {
   // ---- bussola: mostra/nascondi, rimetti a posto
   $('#mostra').onclick = () => { visibile = !visibile; disegna(); };
   $('#reset').onclick = () => { bus = BUS0(); visibile = true; disegna(); };
+  $('#qui').onclick = () => {
+    const c = zp.centro(), k0 = W / Math.max(1, palco.clientWidth);
+    bus.x = c.x * k0;
+    bus.y = c.y * k0;
+    visibile = true;
+    disegna();
+  };
+
+  // ---- modi: «Guarda» (un dito sposta la carta) e «Lavora» (un dito sposta bussola e segni, tocca i punti)
+  const cambiaModo = (m) => {
+    modo = m;
+    el.querySelectorAll('[data-m]').forEach((b) => b.classList.toggle('primario', b.dataset.m === m));
+    palco.classList.toggle('lavora', m === 'lavora');
+    sopra.style.pointerEvents = m === 'lavora' ? 'auto' : 'none';
+    $('.bc-modo-aiuto').innerHTML = m === 'lavora'
+      ? '✏️ <b>Lavora</b>: con un dito sposti e giri la bussola, scegli e sposti i segni, tocchi i punti. Con due dita ingrandisci e sposti la carta.'
+      : '👁️ <b>Guarda</b>: con un dito sposti la carta, con due dita (o doppio tocco) ingrandisci. Bussola e segni non si toccano.';
+    if (m === 'guarda') { attrezzo = null; tocchi = []; el.querySelectorAll('[data-t]').forEach((b) => b.classList.remove('primario')); chiedi.innerHTML = ''; disegna(); }
+  };
+  el.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => cambiaModo(b.dataset.m)));
+  zp = zoomPan(palco, $('.bc-dentro'), {
+    // in «Lavora» un dito su bussola o segni, o con un attrezzo acceso, è per lavorare; se no sposta la carta
+    lasciaUnDito: (e) => modo === 'lavora' && (!!attrezzo || !!e.target.closest('.bc-bussola, .bc-segno')),
+    onCambia: () => disegna(),
+  });
+  cambiaModo('guarda');
 
   // ---- gesti sul palco
-  const punto = (e) => { const r = sopra.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const punto = (e) => { const pt = sopra.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(sopra.getScreenCTM().inverse()); return { x: q.x, y: q.y }; }; // un oggetto semplice: si copia con {...p}
   let presa = null;
   sopra.addEventListener('pointerdown', (e) => {
     const p = punto(e), seg = e.target.closest('.bc-segno'), est = e.target.closest('.bc-estremo');
@@ -330,6 +376,7 @@ function modoFoto(el, { decl, scala }) {
     e.preventDefault();
   });
   sopra.addEventListener('pointermove', (e) => {
+    if (zp.pizzico) presa = null; // due dita: è uno zoom, non un lavoro
     if (!presa) return;
     const p = punto(e);
     if (presa.tipo === 'sposta') { bus.x = p.x - presa.dx; bus.y = p.y - presa.dy; }
@@ -342,8 +389,8 @@ function modoFoto(el, { decl, scala }) {
     } else return;
     disegna();
   });
-  sopra.addEventListener('pointerup', () => {
-    if (presa && presa.tipo === 'tocco') tocca(presa.p);
+  sopra.addEventListener('pointerup', (e) => {
+    if (presa && presa.tipo === 'tocco' && !zp.pizzico && Math.hypot(punto(e).x - presa.p.x, punto(e).y - presa.p.y) < 10 * u()) tocca(presa.p);
     presa = null;
   });
   sopra.addEventListener('pointercancel', () => (presa = null));

@@ -1542,8 +1542,6 @@ button.link {
   margin: 8px 0;
 }
 .carta-scorri {
-  overflow: auto;
-  max-height: 70vh;
   border: 2px solid var(--inchiostro);
   border-radius: 8px;
   background: #fff;
@@ -1816,4 +1814,38 @@ pre.codice {
   .tm-stampa .hint {
     display: block;
   }
+}
+
+/* Zoom e spostamento con le dita (motore/zoompan.js) */
+.zp-box {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zp-dentro {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.zp-tasti {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+.zp-tasti .btn {
+  min-width: 34px;
+  background: var(--scheda);
+}
+.bc-dentro {
+  position: relative;
+}
+.bc-palco.lavora {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 2px var(--accento);
 }

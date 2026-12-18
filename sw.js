@@ -18,6 +18,7 @@ const FILE = [
   'guide/bussola-da-carta.html',
   'js/carte.js',
   'js/motore/cartareale.js',
+  'js/motore/zoompan.js',
   'js/livelli/19-comune.js',
   'js/livelli/19-declinazione.js',
   'js/livelli/19-tre-nord.js',
