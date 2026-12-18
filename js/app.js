@@ -14,7 +14,7 @@ import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
-import { paginaBussola } from './strumento-bussola.js';
+import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
 import { carta } from './carte.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
@@ -357,7 +357,8 @@ function vai() {
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
   else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';
-    paginaBussola(main());
+    if (parti[2] === 'guida') paginaGuidaBussola(main());
+    else paginaBussola(main());
   }
   else if (parti[0] === 'test') {
     dove = 'test di ingresso';

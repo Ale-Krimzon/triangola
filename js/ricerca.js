@@ -98,6 +98,7 @@ function indice() {
       });
     }
   }
+  voci.push({ tipo: 'teoria', titolo: '🧭 Guida · Bussola da carta', sotto: 'Strumenti: fotocamera, appoggiato, conti', href: '#/strumenti/bussola/guida', testo: 'bussola da carta strumento guida fotocamera azimut riportare distanza scala declinazione reciproco righello', peso: 2 });
   return voci;
 }
 

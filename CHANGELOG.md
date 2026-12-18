@@ -3,12 +3,16 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## Prossima versione — in preparazione
+## 0.11.1 — 18 dicembre 2026
+
+Una bussola da carta per le carte di carta vere, con la sua guida.
 
 - **Strumenti 🧰 → Bussola da carta**, per lavorare su una carta di carta vera, qualsiasi:
-  - **con la fotocamera** (o con una foto): si inquadra la carta e sopra l'immagine c'è una bussola da orientamento trasparente che si sposta e si gira con le dita, con la ghiera, la lente e le linee meridiane; «Fissa l'immagine» blocca la foto (resta solo sullo schermo, non si salva). Attrezzi: segnare il nord della carta, tarare la scala su una distanza nota, misurare azimut e distanza da A a B, riportare un azimut da un punto (la linea da ricopiare a matita);
+  - **con la fotocamera** (o con una foto): si inquadra la carta e sopra l'immagine c'è una bussola da orientamento trasparente che si sposta e si gira con le dita, con la ghiera, la lente e le linee meridiane; si può **nascondere**, rimostrare e **rimettere a posto**. «Fissa l'immagine» blocca la foto (resta solo sullo schermo, non si salva). Attrezzi: segnare il nord della carta, tarare la scala su una distanza nota, misurare azimut e distanza da A a B, riportare un azimut da un punto (la linea da ricopiare a matita);
+  - **i segni** sono uno per uno: si scelgono toccandoli (o dall'elenco), si **spostano** trascinandoli, si **cambiano** trascinando i loro estremi (le misure si aggiornano) e si **cancellano** singolarmente o tutti insieme;
   - **appoggiato**: il lato del telefono su una linea nord–sud, poi sulla linea da A a B; misura la rotazione con il sensore di rotazione, non con la bussola del telefono;
   - **i conti**: declinazione (carta ↔ bussola), reciproco, scala (cm ↔ m).
+- **Guida scritta** della Bussola da carta, dal link «📖 Guida» nello strumento (si trova anche con la ricerca).
 
 ## 0.11.0 — 17 dicembre 2026
 

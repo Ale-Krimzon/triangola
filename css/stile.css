@@ -1635,3 +1635,33 @@ pre.codice {
   max-width: 7em;
   flex: 0 0 auto;
 }
+.bc-segni-box h4,
+.bc-ghiera h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 6px;
+}
+.bc-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 4px 0;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: var(--scheda);
+  font-size: 0.9em;
+  cursor: pointer;
+}
+.bc-riga.scelta {
+  border: 2px solid var(--accento);
+}
+.bc-segno {
+  cursor: move;
+}
+.bc-estremo {
+  cursor: crosshair;
+}
