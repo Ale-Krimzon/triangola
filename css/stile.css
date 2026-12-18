@@ -1542,8 +1542,6 @@ button.link {
   margin: 8px 0;
 }
 .carta-scorri {
-  overflow: auto;
-  max-height: 70vh;
   border: 2px solid var(--inchiostro);
   border-radius: 8px;
   background: #fff;
@@ -1672,4 +1670,182 @@ pre.codice {
   display: flex;
   gap: 4px;
   flex: none;
+}
+
+/* Strumenti piccoli (finestre) */
+.finestra {
+  width: 260px;
+}
+.finestra-corpo label {
+  display: block;
+  margin: 6px 0 2px;
+  font-size: 0.9em;
+}
+.finestra-corpo input {
+  width: 6em;
+  padding: 4px 6px;
+  font: inherit;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+.finestra-corpo .hint {
+  font-size: 0.8em;
+  margin: 0 0 6px;
+}
+.finestra-corpo hr {
+  border: 0;
+  border-top: 1px solid var(--linea);
+  margin: 8px 0;
+}
+.fin-out {
+  margin: 2px 0 6px;
+  font-size: 0.9em;
+  min-height: 1em;
+}
+
+/* Tabella di marcia e profilo */
+.tm-tappa,
+.pr-punto {
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: var(--scheda);
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+.tm-testa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tm-calc {
+  flex: 1;
+  font-size: 0.85em;
+  color: var(--tenue);
+}
+.tm-campi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+.tm-campi label,
+.pr-punto label {
+  font-size: 0.85em;
+}
+.tm-campi input,
+.pr-punto input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 7px;
+  font: inherit;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+.tm-campi .tm-note {
+  grid-column: 1 / -1;
+}
+.pr-punto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pr-punto input {
+  width: 6em;
+}
+.pr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+.tm-tabella {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 10pt;
+}
+.tm-tabella th,
+.tm-tabella td {
+  border: 1px solid #888;
+  padding: 3px 5px;
+}
+.stampa-solo {
+  display: none;
+}
+
+/* Dove sono */
+.gps-coord {
+  background: var(--scheda);
+  border: 2px solid var(--inchiostro);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.gps-grande {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+/* Stampa: solo la tabella di marcia o il profilo */
+@media print {
+  .testata,
+  .menu-strumenti,
+  .calc,
+  .indietro,
+  .tm-tappe,
+  .tm-generale,
+  .tm-totale,
+  button,
+  .btn,
+  .hint,
+  footer,
+  .pr-punti,
+  label {
+    display: none !important;
+  }
+  .stampa-solo {
+    display: block !important;
+  }
+  .tm-stampa ~ *,
+  .tm-stampa .hint {
+    display: block;
+  }
+}
+
+/* Zoom e spostamento con le dita (motore/zoompan.js) */
+.zp-box {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zp-dentro {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.zp-tasti {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+.zp-tasti .btn {
+  min-width: 34px;
+  background: var(--scheda);
+}
+.bc-dentro {
+  position: relative;
+}
+.bc-palco.lavora {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 2px var(--accento);
 }

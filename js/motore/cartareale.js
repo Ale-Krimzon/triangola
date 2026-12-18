@@ -8,6 +8,7 @@
 //   centimetri(carta, metri)           quanti cm sulla carta stampata
 
 import { CARTE } from '../carte.js';
+import { zoomPan } from './zoompan.js';
 
 export const CACHE = 'triangola-carte';
 const SCELTE = 'triangola.carte'; // {id: 'online' | 'offline'}
@@ -102,17 +103,19 @@ export async function gestioneCarte(el) {
 }
 
 // ---------------------------------------------------------------- la vista
+// Con le dita: un dito trascina la carta, un tocco senza muoversi è il tocco del livello (onTocco), due dita
+// ingrandiscono; doppio tocco e pulsanti + − ⤢. I segni restano della stessa grandezza a qualsiasi zoom.
 export function vistaCarta(el, c, { segni = [], onTocco = null } = {}) {
-  let zoom = 1;
   el.innerHTML = `<div class="carta-reale">
-      <div class="carta-zoom"><button class="btn piccolo" data-z="-1" aria-label="Rimpicciolisci">−</button><button class="btn piccolo" data-z="1" aria-label="Ingrandisci">+</button></div>
-      <div class="carta-scorri"><svg viewBox="0 0 ${c.larghezza} ${c.altezza}" class="carta-svg" role="img" aria-label="Carta: ${c.nome}">
-        <image href="${c.file}" width="${c.larghezza}" height="${c.altezza}"/><g class="segni"></g></svg></div>
-      <p class="carta-fonte hint">🗺️ ${c.nome} · ${c.fonte || ''}</p></div>`;
+      <div class="carta-scorri" style="aspect-ratio: ${c.larghezza} / ${c.altezza}"><div class="carta-dentro"><svg viewBox="0 0 ${c.larghezza} ${c.altezza}" class="carta-svg" role="img" aria-label="Carta: ${c.nome}">
+        <image href="${c.file}" width="${c.larghezza}" height="${c.altezza}"/><g class="segni"></g></svg></div></div>
+      <p class="carta-fonte hint">🗺️ ${c.nome} · ${c.fonte || ''} · <span class="zp-aiuto">due dita per ingrandire, un dito per spostare</span></p></div>`;
   const svg = el.querySelector('svg'),
-    g = el.querySelector('.segni'),
-    k = Math.max(c.larghezza, c.altezza) / 500; // grandezza dei segni, uguale per tutte le carte
+    g = el.querySelector('.segni');
+  let ultima = segni, zoom = 1;
   const disegna = (lista) => {
+    ultima = lista;
+    const k = Math.max(c.larghezza, c.altezza) / 500 / zoom; // grandezza dei segni, uguale sullo schermo
     g.innerHTML = lista
       .map((s) =>
         s.linea
@@ -121,23 +124,19 @@ export function vistaCarta(el, c, { segni = [], onTocco = null } = {}) {
       )
       .join('');
   };
+  zoomPan(el.querySelector('.carta-scorri'), el.querySelector('.carta-dentro'), {
+    onCambia: (s) => { if (Math.abs(s - zoom) > 0.01) { zoom = s; disegna(ultima); } },
+    onTocco: onTocco
+      ? (e) => {
+          const pt = svg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+          if (p.x >= 0 && p.y >= 0 && p.x <= c.larghezza && p.y <= c.altezza) onTocco({ x: p.x, y: p.y });
+        }
+      : null,
+  });
   disegna(segni);
-  const metti = () => (svg.style.width = `${zoom * 100}%`);
-  el.querySelectorAll('[data-z]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        zoom = Math.min(4, Math.max(1, zoom * (b.dataset.z > 0 ? 1.5 : 1 / 1.5)));
-        metti();
-      }),
-  );
-  if (onTocco)
-    svg.addEventListener('click', (e) => {
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      if (p.x >= 0 && p.y >= 0 && p.x <= c.larghezza && p.y <= c.altezza) onTocco({ x: p.x, y: p.y });
-    });
   return { disegna };
 }
 
