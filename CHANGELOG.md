@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.3 — 19 dicembre 2026
+
+- **Sezione 4**, nuovo allenamento **«I punti cardinali sulla carta»**, con il nord sempre in alto: toccare un lato o un angolo della carta (est, nord-ovest…), dire dove si trova un luogo rispetto a un altro (8 direzioni), trovare il luogo che sta in una direzione, scegliere il più a nord, sud, est o ovest. Nella teoria della sezione 4 c'è il paragrafo che lo spiega.
+- **Sezione 6**, nuovo allenamento **«I punti cardinali sulla carta girata»**: le stesse domande, ma la carta è girata ogni volta in un altro modo e il nord lo dice solo la freccia. Per aiutarsi c'è la **🧭 rosa dei venti trasparente** (solo dentro questo allenamento): si trascina sulla carta e si gira finché la sua N è parallela alla freccia del nord. Nelle prime tre domande parte già allineata, poi tocca a chi gioca. Paragrafo nuovo anche nella teoria della sezione 6.
+
 ## 0.12.2 — 19 dicembre 2026
 
 - **Gioco libero (prototipo)**, vista dell'esploratore: dopo «🚶 Cammina» azimut e distanza si svuotano, pronti per il tratto dopo. Con i campi vuoti non si cammina più: compare un avviso che chiede di scriverli (per il nord si scrive 0). La distanza deve essere almeno 1 m.

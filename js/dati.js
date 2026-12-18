@@ -106,6 +106,7 @@ export const SEZIONI = [
     teoria: '04.html',
     livelli: [
       { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '4-simboli' },
+      { id: '4.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta', durata: 5, gioco: '4-cardinali' },
       { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '4-scala' },
       { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '4-dettato' },
       {
@@ -149,6 +150,7 @@ export const SEZIONI = [
         durata: 5,
         gioco: '6-freccia',
       },
+      { id: '6.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta girata', durata: 10, gioco: '6-cardinali' },
       { id: '6.a2', tipo: 'allenamento', titolo: 'Orienta la carta con la bussola', durata: 5, gioco: '6-orienta' },
       { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
       { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },

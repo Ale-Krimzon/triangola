@@ -1933,3 +1933,18 @@ pre.codice {
   border-color: var(--accento);
   box-shadow: 0 0 0 2px var(--accento);
 }
+
+/* Punti cardinali sulla carta girata: la rosa dei venti */
+.rosa-comandi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 10px;
+  font-size: 0.9em;
+}
+.rosa-comandi span {
+  flex-basis: 100%;
+  text-align: center;
+}
