@@ -20,6 +20,9 @@
 //     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
 //     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
 //     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
+//     utm         true: la carta ha il reticolato con le coordinate UTM (sezione 19); scena.utm = {e0, n0, fuso}
+//     gps         true (con utm): l'esploratore ha il pulsante 📡 GPS con le sue coordinate
+//     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 
 import {generatore} from "../motore/caso.js";
 import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
@@ -55,7 +58,11 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
       const k = trattiMinimi(campo, campo.partenza, campo.bandiera);
       if (k < tratti[0] || k > tratti[1]) continue;
     }
-    return {campo, minimo, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10, scala: scala ? r.scegli([5000, 10000, 20000]) : null};
+    // le coordinate UTM dell'angolo in basso a sinistra (da un generatore a parte, per non cambiare i campi delle altre missioni):
+    // dalle parti della Marsica, fuso 33T
+    const ru = generatore(`${prefisso}-${codice}-utm`);
+    const utm = {e0: (355 + ru.intero(30)) * 1000 + ru.intero(10) * 100, n0: (4640 + ru.intero(25)) * 1000 + ru.intero(10) * 100, fuso: "33T"};
+    return {campo, minimo, utm, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10, scala: scala ? r.scegli([5000, 10000, 20000]) : null};
   }
   throw new Error("Missione non generata");
 }
@@ -81,7 +88,8 @@ function latoLibero(campo, colpo, celle, lato){
 
 export function missioneCampo(el, api, opz){
   const {passi = false, nascosta = false, prova = null, istruzioniNav = "", istruzioniEsp = "", titolo = ""} = opz;
-  const {campo, minimo, passo, inizio, scala} = scenaCampo(api.codice, opz);
+  const {campo, minimo, passo, inizio, scala, utm: U} = scenaCampo(api.codice, opz);
+  const utm = opz.utm ? U : null;
   const D = campo.D;
   const avvisoNord = campo.X
     ? `⚠️ Su questa carta la freccia del nord non punta verso il lato alto: guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
@@ -92,20 +100,20 @@ export function missioneCampo(el, api, opz){
   if (api.ruolo === "nav"){
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
-        <p class="domanda">${typeof istruzioniNav === "function" ? istruzioniNav(campo) : istruzioniNav}</p>
+        <p class="domanda">${typeof istruzioniNav === "function" ? istruzioniNav(campo, utm) : istruzioniNav}</p>
         <p class="hint">${avvisoNord}${avvisoD}${avvisoScala}</p>
         <div class="nav-carta"></div>
         <div id="risultato"></div>
       </div>`;
     const esp = opz.esploratore || {};
-    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta, scala, bandiera: !campo.tappe, bandieraIcona: esp.bandieraIcona || "🚩",
-      fissi: (campo.tappe || []).map((t, i) => ({...t, testo: `${t.icona || "🚩"}`, grande: true}))});
+    cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: !nascosta, rette: nascosta, scala, utm, bandiera: !campo.tappe, bandieraIcona: esp.bandieraIcona || "🚩",
+      fissi: (campo.tappe || []).map((t, i) => ({...t, testo: `${t.icona || "🚩"}`, grande: true})), ...(opz.cartaNav || {})});
     return api.chiediRisultato(el.querySelector("#risultato"), `Quando l'esploratore arriva ${campo.tappe ? "all'ultima tappa" : (opz.esploratore || {}).bandieraIcona ? "alla meta" : "alla bandiera"}, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.`);
   }
 
   el.innerHTML = `<div class="missione">
       <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
-      <p class="domanda">${istruzioniEsp}</p>
+      <p class="domanda">${typeof istruzioniEsp === "function" ? istruzioniEsp(campo, utm) : istruzioniEsp}</p>
       <p class="hint">Per camminare: metti l'azimut sulla ghiera, girati finché il rosso è nella casa, poi scrivi ${passi ? "i doppi passi" : "i metri"} e premi OK.</p>
       ${prova && prova.minuti ? `<p class="centro tempo-box">⏱️ Tempo: <b class="tempo">0:00</b> su ${prova.minuti}:00</p>` : ""}
       <div class="esp-marcia"></div>
@@ -121,7 +129,7 @@ export function missioneCampo(el, api, opz){
       t.classList.toggle("oltre", minuti() > prova.minuti);
     }, 1000);
   }
-  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {...(opz.esploratore || {}), tappe: campo.tappe || null, seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
+  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {...(opz.esploratore || {}), gps: utm && opz.gps ? {...utm, errore: 8} : null, tappe: campo.tappe || null, seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
     const rapporto = metri / minimo;
     let stelle = rapporto <= 1.3 && urti <= 1 ? 3 : rapporto <= 1.8 && urti <= 3 ? 2 : 1;
     let superato = true, extra = "";
