@@ -1577,3 +1577,37 @@ pre.codice {
   border-radius: 6px;
   padding: 8px;
 }
+
+/* Strumento «Bussola da carta» */
+.bc-opzioni {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.9em;
+}
+.bc-foglio-box {
+  margin: 8px 0;
+  border: 2px solid var(--inchiostro);
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
+}
+.bc-foglio {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bc-bussola {
+  cursor: grab;
+}
+.bc-maniglia {
+  cursor: alias;
+}
+.bc-lettura {
+  font-size: 0.95em;
+}
+.bc-opzioni input,
+.bc-opzioni select {
+  width: auto;
+  max-width: 8em;
+  padding: 4px 6px;
+}
