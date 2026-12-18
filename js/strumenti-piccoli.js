@@ -153,7 +153,7 @@ const passo = () => finestra({
 const azimut = () => finestra({
   id: 'azimut', icona: '🧭', titolo: 'Azimut',
   html: `<label><input id="az" inputmode="numeric" placeholder="120">° azimut</label><p class="fin-out" id="r"></p>
-    <label>Declinazione <input id="d" inputmode="decimal" value="0">° (Est +, Ovest −)</label>
+    <label>Declinazione <input id="d" inputmode="decimal" value="${(() => { try { return String(JSON.parse(localStorage.getItem('triangola.declinazione')).gradi ?? 0).replace('.', ','); } catch { return '0'; } })()}">° (Est +, Ovest −)</label>
     <p class="fin-out" id="o"></p>`,
   avvia: (c) => vivo(c, () => {
     const az = num(c.querySelector('#az')), d = num(c.querySelector('#d')) || 0;

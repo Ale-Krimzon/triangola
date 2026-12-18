@@ -16,6 +16,7 @@ const STRUMENTI = [
   { icona: '📋', nome: 'Tabella di marcia', href: '#/strumenti/tabella' },
   { icona: '⛰️', nome: 'Profilo altimetrico', href: '#/strumenti/profilo' },
   { icona: '📍', nome: 'Dove sono (GPS → UTM)', href: '#/strumenti/gps' },
+  { icona: '🧲', nome: 'Declinazione magnetica', href: '#/strumenti/declinazione' },
 ];
 const inLivello = () => location.hash.startsWith('#/gioca/');
 

@@ -103,6 +103,7 @@ function indice() {
     ['⛰️', 'Profilo altimetrico', '#/strumenti/profilo', 'quote salita discesa pendenza disegno'],
     ['📍', 'Dove sono (GPS → UTM)', '#/strumenti/gps', 'gps posizione coordinate utm latitudine longitudine'],
     ['🧭', 'Bussola da carta', '#/strumenti/bussola', 'azimut carta fotocamera riportare tiff'],
+    ['🧲', 'Declinazione magnetica', '#/strumenti/declinazione', 'declinazione magnetica nord magnetico bussola wmm luogo variazione annua'],
   ])
     voci.push({ tipo: 'teoria', titolo: `${icona} Strumento · ${nome}`, sotto: 'Strumenti 🧰', href, testo: `${nome} strumento ${parole}`, peso: 2 });
   voci.push({ tipo: 'teoria', titolo: '🧭 Guida · Bussola da carta', sotto: 'Strumenti: fotocamera, appoggiato, conti', href: '#/strumenti/bussola/guida', testo: 'bussola da carta strumento guida fotocamera azimut riportare distanza scala declinazione reciproco righello', peso: 2 });

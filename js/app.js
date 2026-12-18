@@ -15,7 +15,7 @@ import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
 import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
-import { paginaTabella, paginaProfilo, paginaGps } from './strumenti-pagine.js';
+import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './strumenti-pagine.js';
 import { carta } from './carte.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
@@ -260,7 +260,7 @@ function paginaInfo() {
       <p>Triangola! è un progetto aperto: il codice e i testi sono su GitHub, dove si può anche contribuire. <a class="btn" href="${REPOSITORY}" target="_blank" rel="noopener">🐙 Il progetto su GitHub</a></p>
       ${MAIL ? `<p class="hint">Mail del progetto: ${MAIL}. Se sei un lupetto o un esploratore, usa il modulo o chiedi al tuo capo.</p>` : ''}</section>
     <section class="scheda"><h3>Privacy</h3>
-      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu.</p></section>
+      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu. La posizione del GPS (negli strumenti) resta sul telefono. Solo la ricerca di un luogo per nome, nello strumento «Declinazione magnetica», manda il nome che scrivi al servizio di ricerca di OpenStreetMap (Nominatim).</p></section>
     <section class="scheda"><h3>Licenze</h3>
       <p>Codice: licenza MIT. Teoria e testi: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Puoi riusarli e adattarli citando Triangola! e condividendo con la stessa licenza.</p>
       <p class="hint" id="versione">Versione del sito: ${VERSIONE}</p></section>
@@ -356,9 +356,9 @@ function vai() {
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
-  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps'].includes(parti[1])) {
+  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione'].includes(parti[1])) {
     dove = `strumento ${parti[1]}`;
-    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps })[parti[1]](main());
+    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps, declinazione: paginaDeclinazione })[parti[1]](main());
   }
   else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';

@@ -35,7 +35,7 @@ Versione **0.12.0**.
 - **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 19).
 - **Strumenti 🧰** nell'intestazione:
   - in finestre flottanti: calcolatrice, scala, tempi di percorrenza, il mio passo, azimut (reciproco e declinazione), pendenza;
-  - a pagina intera: la **Bussola da carta** per le carte di carta vere, con la fotocamera o appoggiando il telefono, anche con i TIFF ([guida](guide/bussola-da-carta.html)); la **tabella di marcia** e il **profilo altimetrico**, da stampare; **Dove sono**, la posizione del GPS in coordinate UTM;
+  - a pagina intera: la **Bussola da carta** per le carte di carta vere, con la fotocamera o appoggiando il telefono, anche con i TIFF ([guida](guide/bussola-da-carta.html)); la **tabella di marcia** e il **profilo altimetrico**, da stampare; **Dove sono**, la posizione del GPS in coordinate UTM; la **declinazione magnetica** per un posto e un giorno, con il World Magnetic Model 2025;
   - nei livelli c'è solo la calcolatrice. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
@@ -76,7 +76,8 @@ js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, pano
 js/strumenti.js         il menu 🧰 Strumenti e la calcolatrice flottante
 js/strumento-bussola.js la Bussola da carta (fotocamera, appoggiato, conti)
 js/strumenti-piccoli.js gli strumenti in finestra: scala, tempi, il mio passo, azimut, pendenza
-js/strumenti-pagine.js  tabella di marcia, profilo altimetrico, dove sono (GPS → UTM)
+js/strumenti-pagine.js  tabella di marcia, profilo altimetrico, dove sono (GPS → UTM), declinazione magnetica
+js/motore/wmm.js        World Magnetic Model 2025 (coefficienti di pubblico dominio, NOAA e BGS)
 guide/                  le guide scritte degli strumenti
 js/ricerca.js           la ricerca nella pagina iniziale
 js/carte.js             le carte vere della sezione 20: immagine, scala, nord, punti

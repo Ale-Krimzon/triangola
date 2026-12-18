@@ -19,6 +19,8 @@ import { norm } from './motore/direzioni.js';
 import { zoomPan } from './motore/zoompan.js';
 
 const CY = 25; // centro della ghiera nel disegno della bussola
+// la declinazione salvata dallo strumento «Declinazione magnetica» (se c'è)
+const declSalvata = () => { try { return String(JSON.parse(localStorage.getItem('triangola.declinazione')).gradi ?? 0).replace('.', ','); } catch (e) { return '0'; } };
 const tre = (g) => String(Math.round(norm(g)) % 360).padStart(3, '0');
 const n1 = (v) => v.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 const n0 = (v) => Math.round(v).toLocaleString('it-IT');
@@ -34,7 +36,7 @@ export function paginaBussola(main) {
     <div class="schede strumenti centro"><button class="btn primario" data-modo="foto">📷 Con la fotocamera</button><button class="btn" data-modo="appoggiato">📱 Appoggiato</button></div>
     <div class="bc-modo"></div>
     <section class="scheda bc-conti"><h3>I conti</h3>
-      <div class="row"><label>Declinazione <input id="decl" inputmode="decimal" value="0" size="4">° (Est +, Ovest −)</label></div>
+      <div class="row"><label>Declinazione <input id="decl" inputmode="decimal" value="${declSalvata()}" size="4">° (Est +, Ovest −)</label> <a class="hint" href="#/strumenti/declinazione">🧲 calcolala per il tuo posto</a></div>
       <div class="row"><label>Azimut sulla carta <input id="azCarta" inputmode="numeric" size="4" placeholder="120">°</label><span id="azBussola" class="bc-out"></span></div>
       <div class="row"><label>Azimut alla bussola <input id="azBus" inputmode="numeric" size="4" placeholder="116">°</label><span id="azCarta2" class="bc-out"></span></div>
       <div class="row"><label>Scala 1: <input id="scala" inputmode="numeric" value="25000" size="7"></label><label><input id="cm" inputmode="decimal" size="5" placeholder="3,5"> cm</label><span id="metri" class="bc-out"></span></div>

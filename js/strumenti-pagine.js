@@ -2,8 +2,11 @@
 //   #/strumenti/tabella   Tabella di marcia: tappe, tempi con la regola del gioco, doppi passi, orari; si stampa
 //   #/strumenti/profilo   Profilo altimetrico: punti (distanza, quota) → disegno, salite, discese, pendenza massima
 //   #/strumenti/gps       Dove sono: posizione del telefono in gradi e in coordinate UTM (resta sul telefono)
+//   #/strumenti/declinazione  Declinazione magnetica nel posto e nel giorno scelti (WMM2025)
 
 import { leggiPasso } from './strumenti-piccoli.js';
+import { declinazione, annoDecimale, EPOCA, VALIDO_FINO } from './motore/wmm.js';
+
 
 const TAB = 'triangola.tabella', PRO = 'triangola.profilo';
 const leggiJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
@@ -258,4 +261,106 @@ export function paginaGps(main) {
     main.querySelector('.gps-conv').innerHTML = lat != null && lon != null && Math.abs(lat) <= 84 && Math.abs(lon) <= 180 ? mostra(lat, lon) : '';
   };
   main.querySelectorAll('#lat, #lon').forEach((i) => i.addEventListener('input', conv));
+}
+
+// ---------------------------------------------------------------- Declinazione magnetica
+// Dal posto (GPS, nome di un luogo cercato online con OpenStreetMap, coordinate) alla declinazione di oggi, con il
+// World Magnetic Model 2025 (motore/wmm.js), calcolata sul telefono. «Usala negli strumenti» la salva per la
+// Bussola da carta e l'Azimut.
+export const DECL = 'triangola.declinazione';
+
+// da UTM (fuso, Est, Nord, emisfero nord) a latitudine e longitudine WGS84
+export function daUtm(fuso, E, Nn, sud = false) {
+  const a = 6378137, f = 1 / 298.257223563, e2 = f * (2 - f), ep2 = e2 / (1 - e2), k0 = 0.9996;
+  const x = E - 500000, y = sud ? Nn - 10000000 : Nn, lon0 = (fuso - 1) * 6 - 180 + 3;
+  const M = y / k0, mu = M / (a * (1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256));
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const φ1 = mu + ((3 * e1) / 2 - (27 * e1 ** 3) / 32) * Math.sin(2 * mu) + ((21 * e1 ** 2) / 16 - (55 * e1 ** 4) / 32) * Math.sin(4 * mu) + ((151 * e1 ** 3) / 96) * Math.sin(6 * mu) + ((1097 * e1 ** 4) / 512) * Math.sin(8 * mu);
+  const N1 = a / Math.sqrt(1 - e2 * Math.sin(φ1) ** 2), T1 = Math.tan(φ1) ** 2, C1 = ep2 * Math.cos(φ1) ** 2;
+  const R1 = (a * (1 - e2)) / (1 - e2 * Math.sin(φ1) ** 2) ** 1.5, D = x / (N1 * k0);
+  const lat = φ1 - ((N1 * Math.tan(φ1)) / R1) * (D ** 2 / 2 - ((5 + 3 * T1 + 10 * C1 - 4 * C1 ** 2 - 9 * ep2) * D ** 4) / 24 + ((61 + 90 * T1 + 298 * C1 + 45 * T1 ** 2 - 252 * ep2 - 3 * C1 ** 2) * D ** 6) / 720);
+  const lon = (D - ((1 + 2 * T1 + C1) * D ** 3) / 6 + ((5 - 2 * C1 + 28 * T1 - 3 * C1 ** 2 + 8 * ep2 + 24 * T1 ** 2) * D ** 5) / 120) / Math.cos(φ1);
+  return { lat: (lat * 180) / Math.PI, lon: lon0 + (lon * 180) / Math.PI };
+}
+
+export function paginaDeclinazione(main) {
+  const oggi = new Date().toISOString().slice(0, 10);
+  main.innerHTML = `${indietro}<h2>🧲 Declinazione magnetica</h2>
+    <p class="hint">Di quanti gradi il nord della bussola è girato rispetto al nord vero, nel posto che scegli e nel giorno che scegli. Si calcola sul telefono con il <b>World Magnetic Model 2025</b>, il modello ufficiale del campo magnetico terrestre.</p>
+    <section class="scheda"><h3>Il posto</h3>
+      <p class="centro"><button class="btn primario" id="gps">📍 Dove sono adesso</button></p>
+      <div class="row"><input id="luogo" placeholder="Avezzano, Rifugio Sebastiani…" style="flex:1"><button class="btn" id="cerca">🔎 Cerca</button></div>
+      <p class="hint">La ricerca per nome usa internet: il nome che scrivi va al servizio di ricerca di OpenStreetMap (Nominatim). Il resto funziona anche senza rete.</p>
+      <div class="dc-trovati"></div>
+      <details><summary>Scrivi le coordinate</summary>
+        <div class="row"><label>Latitudine <input id="lat" inputmode="decimal" placeholder="42,0411" size="9"></label><label>Longitudine <input id="lon" inputmode="decimal" placeholder="13,4397" size="9"></label></div>
+        <div class="row"><label>oppure UTM fuso <input id="fuso" inputmode="numeric" value="33" size="3"></label><label>E <input id="E" inputmode="numeric" placeholder="370861" size="8"></label><label>N <input id="N" inputmode="numeric" placeholder="4655517" size="9"></label></div>
+      </details>
+      <div class="row"><label>Giorno <input id="data" type="date" value="${oggi}"></label></div>
+    </section>
+    <div class="dc-out" aria-live="polite"></div>
+    <p class="hint">Attenzione: il modello sbaglia di solito di qualche decimo di grado. Vicino a rocce magnetiche (per esempio vulcaniche), linee elettriche o grandi oggetti di ferro l'ago può deviare <b>sul posto</b> anche di più, e nessun modello lo sa. Il valore ufficiale per l'Italia è quello della Carta magnetica d'Italia (INGV e IGM).</p>`;
+  const $ = (s) => main.querySelector(s);
+  let posto = null; // {lat, lon, nome}
+  const mostra = () => {
+    const out = $('.dc-out');
+    if (!posto) return (out.innerHTML = '');
+    const d = new Date(`${$('#data').value || oggi}T12:00:00Z`), anno = annoDecimale(d);
+    const r = declinazione(posto.lat, posto.lon, { anno });
+    const g = r.gradi, verso = g >= 0 ? 'Est' : 'Ovest', t = Math.round(Math.abs(g) * 60);
+    const va = Math.round(r.variazioneAnnua * 60);
+    out.innerHTML = `<div class="gps-coord"><div>${esc(posto.nome || 'Il punto scelto')} · ${posto.lat.toFixed(4).replace('.', ',')}, ${posto.lon.toFixed(4).replace('.', ',')}</div>
+      <div class="gps-grande">${Math.floor(t / 60)}°${String(t % 60).padStart(2, '0')}' ${verso}</div>
+      <div>${g.toFixed(2).replace('.', ',')}° · cambia di <b>${va >= 0 ? '+' : '−'}${Math.abs(va)}' all'anno</b> (${va >= 0 ? 'verso Est' : 'verso Ovest'})</div>
+      <div class="hint">Alla bussola = sulla carta ${g >= 0 ? '−' : '+'} ${Math.abs(g).toFixed(1).replace('.', ',')}° · sulla carta = alla bussola ${g >= 0 ? '+' : '−'} ${Math.abs(g).toFixed(1).replace('.', ',')}°</div>
+      ${r.fuoriValidita ? `<div class="msg avviso">Il modello vale dal ${EPOCA} al ${VALIDO_FINO - 1}: per altri anni il numero è solo una stima. Per una carta vecchia usa il valore stampato e la variazione annua (lezione 19.1).</div>` : ''}
+      <p class="centro"><button class="btn" id="usa">✅ Usala negli strumenti</button></p></div>`;
+    $('#usa').onclick = () => {
+      try { localStorage.setItem(DECL, JSON.stringify({ gradi: Math.round(g * 10) / 10, nome: posto.nome || '', data: $('#data').value })); } catch (e) { /* niente */ }
+      $('#usa').textContent = '✅ Salvata: Bussola da carta e Azimut la useranno';
+    };
+  };
+  $('#data').addEventListener('input', mostra);
+  $('#gps').onclick = () => {
+    if (!navigator.geolocation) return ($('.dc-out').innerHTML = '<div class="msg avviso">Questo dispositivo non può dare la posizione.</div>');
+    $('.dc-out').innerHTML = '<p class="hint centro">Cerco la posizione…</p>';
+    navigator.geolocation.getCurrentPosition(
+      (p) => { posto = { lat: p.coords.latitude, lon: p.coords.longitude, nome: 'La tua posizione' }; mostra(); },
+      (e) => ($('.dc-out').innerHTML = `<div class="msg avviso">${e.code === 1 ? 'Hai negato il permesso per la posizione.' : 'Non riesco a trovare la posizione.'}</div>`),
+      { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 },
+    );
+  };
+  const cerca = async () => {
+    const q = $('#luogo').value.trim(), box = $('.dc-trovati');
+    if (!q) return;
+    box.innerHTML = '<p class="hint">Cerco…</p>';
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=it&q=${encodeURIComponent(q)}`);
+      if (!r.ok) throw new Error();
+      const lista = await r.json();
+      box.innerHTML = lista.length
+        ? lista.map((x, i) => `<button class="btn risultato-luogo" data-i="${i}">${esc(x.display_name)}</button>`).join('') + '<p class="hint">Risultati © i contributori di OpenStreetMap</p>'
+        : `<p class="hint">Niente trovato per «${esc(q)}». Prova con il nome del paese vicino.</p>`;
+      box.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
+        const x = lista[b.dataset.i];
+        posto = { lat: Number(x.lat), lon: Number(x.lon), nome: x.display_name.split(',').slice(0, 2).join(',') };
+        box.innerHTML = '';
+        mostra();
+      }));
+    } catch (e) {
+      box.innerHTML = '<p class="hint">La ricerca non funziona adesso (serve internet). Puoi usare «Dove sono adesso» o scrivere le coordinate.</p>';
+    }
+  };
+  $('#cerca').onclick = cerca;
+  $('#luogo').addEventListener('keydown', (e) => { if (e.key === 'Enter') cerca(); });
+  const daGradi = () => {
+    const lat = num($('#lat').value), lon = num($('#lon').value);
+    if (lat != null && lon != null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) { posto = { lat, lon, nome: 'Coordinate scritte' }; mostra(); }
+  };
+  const daUTM = () => {
+    const f = num($('#fuso').value), E = num($('#E').value), Nn = num($('#N').value);
+    if (f && E != null && Nn != null && E > 100000 && E < 900000) { posto = { ...daUtm(f, E, Nn), nome: `UTM ${f} · E ${E} · N ${Nn}` }; mostra(); }
+  };
+  ['#lat', '#lon'].forEach((s) => $(s).addEventListener('input', daGradi));
+  ['#fuso', '#E', '#N'].forEach((s) => $(s).addEventListener('input', daUTM));
 }
