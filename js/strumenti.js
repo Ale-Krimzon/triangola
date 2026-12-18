@@ -7,6 +7,7 @@
 
 const STRUMENTI = [
   { icona: '🧮', nome: 'Calcolatrice', apri: () => calcolatrice() },
+  { icona: '🧭', nome: 'Bussola da carta', href: '#/strumenti/bussola' },
 ];
 
 const CHIAVE = 'triangola.calcolatrice';   // posizione e stato della finestra, per comodità

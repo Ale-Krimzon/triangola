@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## Prossima versione — in preparazione
+
+- **Strumenti 🧰 → Bussola da carta**, per lavorare su una carta di carta vera, qualsiasi:
+  - **con la fotocamera** (o con una foto): si inquadra la carta e sopra l'immagine c'è una bussola da orientamento trasparente che si sposta e si gira con le dita, con la ghiera, la lente e le linee meridiane; «Fissa l'immagine» blocca la foto (resta solo sullo schermo, non si salva). Attrezzi: segnare il nord della carta, tarare la scala su una distanza nota, misurare azimut e distanza da A a B, riportare un azimut da un punto (la linea da ricopiare a matita);
+  - **appoggiato**: il lato del telefono su una linea nord–sud, poi sulla linea da A a B; misura la rotazione con il sensore di rotazione, non con la bussola del telefono;
+  - **i conti**: declinazione (carta ↔ bussola), reciproco, scala (cm ↔ m).
+
 ## 0.11.0 — 17 dicembre 2026
 
 Ricerca, un Approfondimento a lezioni e la nuova sezione speciale 20 «Dal disegno alla carta reale».
