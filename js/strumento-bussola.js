@@ -85,7 +85,7 @@ function modoFoto(el, { decl, scala }) {
       <button class="btn" data-t="ab">📐 Da A a B</button><button class="btn" data-t="riporta">➡️ Riporta</button>
     </div>
     <div class="bc-chiedi"></div>
-    <section class="bc-segni-box"><h4>Segni <button class="btn piccolo" id="pulisci">🧽 Cancella tutti</button></h4><div class="bc-segni"></div></section>
+    <section class="bc-segni-box"><h4>Segni <button class="btn piccolo" id="vediSegni">🙈 Nascondi tutti</button> <button class="btn piccolo" id="pulisci">🧽 Cancella tutti</button></h4><div class="bc-segni"></div></section>
     <section class="bc-ghiera">
       <h4>Bussola <button class="btn piccolo" id="mostra">🙈 Nascondi</button> <button class="btn piccolo" id="reset">↺ Rimetti a posto</button></h4>
       <div class="bc-ghiera-comandi"><div class="lente-box"></div>
@@ -100,6 +100,7 @@ function modoFoto(el, { decl, scala }) {
   const BUS0 = () => ({ x: W / 2, y: H / 2, giro: 0, ghiera: 0, k: Math.min(W, H) / 260 });
   let bus = null, visibile = true;
   let segni = [], scelto = null, prossimo = 1, attrezzo = null, tocchi = [];
+  let segniVisibili = true; // tutti i segni insieme; ogni segno ha anche il suo «nascosto»
 
   // il nord e la taratura vengono dall'ultimo segno del loro tipo
   const ultimo = (t) => [...segni].reverse().find((g) => g.tipo === t);
@@ -136,6 +137,7 @@ function modoFoto(el, { decl, scala }) {
     if (!W) return;
     let s = '';
     for (const g of segni) {
+      if (!segniVisibili || g.nascosto) continue; // un segno nascosto non si vede e non si tocca, ma vale lo stesso
       const sel = g === scelto, b = g.tipo === 'riporta' ? lontano(g) : g.b;
       const colore = { nord: '#26241f', taratura: '#1f6fb3', ab: '#c62828', riporta: '#7b1fa2' }[g.tipo];
       s += `<g class="bc-segno" data-id="${g.id}">
@@ -162,9 +164,10 @@ function modoFoto(el, { decl, scala }) {
     $('.lente-box').innerHTML = lenteSvg(bus.ghiera);
     $('.bc-ghiera-comandi').hidden = !visibile;
     $('#mostra').textContent = visibile ? '🙈 Nascondi' : '👁️ Mostra';
+    $('#vediSegni').textContent = segniVisibili ? '🙈 Nascondi tutti' : '👁️ Mostra tutti';
     // elenco dei segni
     elenco.innerHTML = segni.length
-      ? segni.map((g) => `<div class="bc-riga ${g === scelto ? 'scelta' : ''}" data-id="${g.id}"><span>${descrivi(g)}</span><button class="btn piccolo" data-via="${g.id}" aria-label="Cancella questo segno">🗑️</button></div>`).join('')
+      ? segni.map((g) => `<div class="bc-riga ${g === scelto ? 'scelta' : ''}" data-id="${g.id}"><span class="${g.nascosto ? 'nascosto' : ''}">${descrivi(g)}</span><span class="bc-riga-tasti"><button class="btn piccolo" data-vedi="${g.id}" aria-label="${g.nascosto ? 'Mostra' : 'Nascondi'} questo segno" title="${g.nascosto ? 'Mostra' : 'Nascondi'}">${g.nascosto ? '👁️' : '🙈'}</button><button class="btn piccolo" data-via="${g.id}" aria-label="Cancella questo segno" title="Cancella">🗑️</button></span></div>`).join('')
       : '<p class="hint">Nessun segno. Usa gli attrezzi qui sopra; poi tocca un segno per sceglierlo, trascinalo per spostarlo, trascina i suoi pallini per cambiarlo.</p>';
     const meridiane = norm(bus.giro - bus.ghiera - N), scarto = Math.min(meridiane, 360 - meridiane);
     lettura.innerHTML = !visibile
@@ -236,6 +239,7 @@ function modoFoto(el, { decl, scala }) {
     g.id = `s${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
     if (g.tipo === 'ab' || g.tipo === 'riporta') g.n = prossimo++;
     segni.push(g);
+    segniVisibili = true;
     scelto = g;
     attrezzo = null;
     tocchi = [];
@@ -263,9 +267,23 @@ function modoFoto(el, { decl, scala }) {
   elenco.addEventListener('click', (e) => {
     const b = e.target.closest('[data-via]');
     if (b) return via(b.dataset.via);
+    const v = e.target.closest('[data-vedi]');
+    if (v) {
+      const g = segni.find((x) => x.id === v.dataset.vedi);
+      g.nascosto = !g.nascosto;
+      if (g.nascosto && scelto === g) scelto = null;
+      if (!g.nascosto) segniVisibili = true;
+      return disegna();
+    }
     const r = e.target.closest('.bc-riga');
     if (r) { scelto = segni.find((g) => g.id === r.dataset.id) || null; disegna(); }
   });
+  $('#vediSegni').onclick = () => {
+    segniVisibili = !segniVisibili;
+    if (segniVisibili) segni.forEach((g) => (g.nascosto = false)); // «Mostra tutti» riaccende anche quelli spenti uno per uno
+    else scelto = null;
+    disegna();
+  };
   $('#pulisci').onclick = () => { if (!segni.length || confirm('Cancello tutti i segni?')) { segni = []; scelto = null; disegna(); } };
 
   // ---- bussola: mostra/nascondi, rimetti a posto

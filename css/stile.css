@@ -1665,3 +1665,11 @@ pre.codice {
 .bc-estremo {
   cursor: crosshair;
 }
+.bc-riga .nascosto {
+  opacity: 0.5;
+}
+.bc-riga-tasti {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
