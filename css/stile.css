@@ -1776,6 +1776,89 @@ pre.codice {
   display: none;
 }
 
+/* Diario dei tratti */
+.dt-campi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dt-campi label,
+.dt-campi input,
+.dt-campi select {
+  min-width: 0;
+}
+.dt-tab input {
+  width: 4.2em;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dt-tab [data-pk='da'],
+.dt-tab [data-pk='a'] {
+  width: 7em;
+}
+.dt-tempo {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.dt-tempo input {
+  flex: 1;
+  min-width: 0;
+}
+.tm-campi select {
+  width: 100%;
+  padding: 5px 7px;
+  font: inherit;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+.dt-crono {
+  margin: 6px 0 0;
+  font-size: 0.95em;
+}
+.dt-piano {
+  opacity: 0.82;
+  border-style: dashed;
+}
+.dt-piano[open] {
+  opacity: 0.92;
+}
+.dt-piano summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.dt-scorri {
+  overflow-x: auto;
+}
+.dt-tab {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+}
+.dt-tab th,
+.dt-tab td {
+  border-bottom: 1px solid var(--linea);
+  padding: 4px 5px;
+  text-align: left;
+  vertical-align: top;
+}
+.dt-tab input {
+  font: inherit;
+  padding: 2px 4px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+}
+.dt-tab .dt-cambiato {
+  background: #fff3b0;
+}
+.dt-qui {
+  background: #fff6e8;
+}
+.dt-fatta {
+  color: var(--tenue);
+}
+.dt-stato {
+  min-width: 11em;
+}
+
 /* Dove sono */
 .gps-coord {
   background: var(--scheda);
@@ -1804,6 +1887,7 @@ pre.codice {
   .hint,
   footer,
   .pr-punti,
+  .no-stampa,
   label {
     display: none !important;
   }

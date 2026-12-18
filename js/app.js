@@ -15,7 +15,8 @@ import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
 import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
-import { paginaTabella, paginaProfilo, paginaGps } from './strumenti-pagine.js';
+import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './strumenti-pagine.js';
+import { paginaDiario } from './strumento-diario.js';
 import { carta } from './carte.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
@@ -167,7 +168,8 @@ function paginaSezione(n) {
       h += `</section>`;
     }
     const altri = s.livelli.filter((x) => !x.lezione);
-    if (altri.length) h += `<section class="lezione"><h3 class="lezione-titolo">Prova finale</h3>${altri.map(riga).join('')}</section>`;
+    if (altri.length)
+      h += `<section class="lezione"><h3 class="lezione-titolo">Prova finale</h3>${altri.map(riga).join('')}</section>`;
   } else for (const l of s.livelli) h += riga(l);
   if (s.livelli.some((l) => !l.gioco))
     h += `<p class="hint">Dove c'è la casella «fatto», segnala tu quando completi il livello: quei giochi non registrano ancora i risultati da soli. I progressi restano solo su questo dispositivo.</p>`;
@@ -192,7 +194,9 @@ async function paginaTeoria(n, livello, mio) {
   // sezione speciale: la teoria si apre con la sezione; nelle sezioni a lezioni, con la sua lezione
   const lz = s.lezioni ? lezione(livello) : null;
   if (s.bloccata && (!PR.sezioneAperta(s.n) || (s.lezioni && (!lz || PR.requisitiMancanti(lz).length)))) {
-    main().innerHTML = h + `<div class="msg chiuso">🔒 Questa teoria si sblocca insieme alla sua ${s.lezioni ? 'lezione' : 'sezione'}.</div>`;
+    main().innerHTML =
+      h +
+      `<div class="msg chiuso">🔒 Questa teoria si sblocca insieme alla sua ${s.lezioni ? 'lezione' : 'sezione'}.</div>`;
     return;
   }
   const file = s.lezioni ? lz && lz.teoria : s.teoria;
@@ -240,7 +244,7 @@ function paginaInfo() {
       </ul>
       <p class="hint">Se il tuo browser non lo permette, nessun problema: il gioco funziona lo stesso nel browser.</p></section>
     <section class="scheda"><h3>La missione di Triangola!</h3>
-      <p>Triangola nasce per riportare le persone a vivere il territorio con curiosità, consapevolezza e autonomia.</p>
+      <p>Triangola! nasce per riportare le persone a vivere il territorio con curiosità, consapevolezza e autonomia.</p>
       <p>La nostra missione è insegnare a orientarsi attraverso il gioco e l'esperienza diretta: imparare a leggere una carta, usare una bussola, osservare il paesaggio e prendere decisioni durante un percorso.</p>
       <p>Crediamo che si impari meglio facendo, sperimentando e collaborando. Per questo proponiamo un approccio basato sul gioco in coppia, in cui ognuno ha un ruolo e l'apprendimento diventa una piccola avventura.</p>
       <p>L'obiettivo è andare oltre la conoscenza teorica: vogliamo che le persone acquisiscano competenze concrete e la sicurezza necessaria per uscire sul territorio, esplorare e orientarsi autonomamente, con una carta e una bussola.</p>
@@ -260,7 +264,7 @@ function paginaInfo() {
       <p>Triangola! è un progetto aperto: il codice e i testi sono su GitHub, dove si può anche contribuire. <a class="btn" href="${REPOSITORY}" target="_blank" rel="noopener">🐙 Il progetto su GitHub</a></p>
       ${MAIL ? `<p class="hint">Mail del progetto: ${MAIL}. Se sei un lupetto o un esploratore, usa il modulo o chiedi al tuo capo.</p>` : ''}</section>
     <section class="scheda"><h3>Privacy</h3>
-      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu.</p></section>
+      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu. La posizione del GPS (negli strumenti) resta sul telefono. Solo la ricerca di un luogo per nome, nello strumento «Declinazione magnetica», manda il nome che scrivi al servizio di ricerca di OpenStreetMap (Nominatim).</p></section>
     <section class="scheda"><h3>Licenze</h3>
       <p>Codice: licenza MIT. Teoria e testi: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Puoi riusarli e adattarli citando Triangola! e condividendo con la stessa licenza.</p>
       <p class="hint" id="versione">Versione del sito: ${VERSIONE}</p></section>
@@ -323,17 +327,24 @@ function paginaCalibra(id) {
     <p class="hint">Tocca la carta: sotto compare la riga da copiare in <code>punti</code> (js/carte.js). Per <b>metriPerPixel</b>: «Misura», tocca due punti di cui sai la distanza e scrivi i metri.</p>
     <div class="row"><button class="btn" id="misura">📏 Misura</button><input id="metri" type="number" placeholder="metri veri" style="width:9em"></div>
     <div class="carta-box"></div><pre id="righe" class="codice"></pre>`;
-  const righe = [], tocchi = [];
+  const righe = [],
+    tocchi = [];
   let misura = false;
   const v = vistaCarta(main().querySelector('.carta-box'), c, {
     segni: (c.punti || []).map((p) => ({ ...p, testo: '•' })),
     onTocco: (p) => {
-      const x = Math.round(p.x), y = Math.round(p.y);
+      const x = Math.round(p.x),
+        y = Math.round(p.y);
       if (misura) {
         tocchi.push({ x, y });
         if (tocchi.length === 2) {
-          const px = Math.hypot(tocchi[1].x - tocchi[0].x, tocchi[1].y - tocchi[0].y), m = Number($('#metri').value);
-          righe.push(m ? `metriPerPixel: ${(m / px).toFixed(3)},   // ${m} m = ${px.toFixed(1)} px` : `// ${px.toFixed(1)} pixel: scrivi i metri veri e misura di nuovo`);
+          const px = Math.hypot(tocchi[1].x - tocchi[0].x, tocchi[1].y - tocchi[0].y),
+            m = Number($('#metri').value);
+          righe.push(
+            m
+              ? `metriPerPixel: ${(m / px).toFixed(3)},   // ${m} m = ${px.toFixed(1)} px`
+              : `// ${px.toFixed(1)} pixel: scrivi i metri veri e misura di nuovo`,
+          );
           tocchi.length = 0;
           misura = false;
         }
@@ -356,16 +367,16 @@ function vai() {
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
-  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps'].includes(parti[1])) {
+  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione', 'diario'].includes(parti[1])) {
     dove = `strumento ${parti[1]}`;
-    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps })[parti[1]](main());
-  }
-  else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
+    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps, declinazione: paginaDeclinazione, diario: paginaDiario })[parti[1]](
+      main(),
+    );
+  } else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';
     if (parti[2] === 'guida') paginaGuidaBussola(main());
     else paginaBussola(main());
-  }
-  else if (parti[0] === 'test') {
+  } else if (parti[0] === 'test') {
     dove = 'test di ingresso';
     main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Da dove parto?</h2><div id="area-test"></div>`;
     paginaTest($('#area-test'));

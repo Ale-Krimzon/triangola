@@ -3,6 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.1 — 18 dicembre 2026
+
+- Nuovo strumento a pagina intera **🧲 Declinazione magnetica**: la declinazione di oggi (o di un altro giorno) e la sua variazione annua, nel posto scelto: posizione del telefono, nome di un luogo (cercato online con OpenStreetMap) o coordinate in gradi o UTM. Si calcola sul telefono con il **World Magnetic Model 2025** (NOAA e BGS, valido fino al 2029). «Usala negli strumenti» la mette nella Bussola da carta e nell'Azimut. Avverte delle anomalie locali e rimanda alla Carta magnetica d'Italia per il valore ufficiale.
+- **Sezione 19 completa**: le ultime due missioni in coppia e la prova, sul campo con il **reticolato UTM** (una riga ogni 100 m, con le coordinate ai bordi):
+  - **19.4 · Ti mando le coordinate**: la bandiera non è sulla carta del navigatore; l'esploratore gli detta le coordinate e lui la trova sul reticolato;
+  - **19.6 · Dal GPS alla bandiera**: il navigatore non sa dove sia l'esploratore, che ha un **📡 GPS** (sbaglia di qualche metro, come quelli veri) e detta dove si trova;
+  - **Prova · Dal GPS alla carta**: tre tappe date solo con le coordinate, GPS, declinazione e doppi passi; al massimo 3 urti e 40 minuti.
+- Nuovo strumento **🧭 Diario dei tratti**: per ogni tratto azimut e doppi passi, oppure il tempo (cronometro che continua anche se chiudi l'app, oppure scritto a mano). Si corregge tutto: inserire, spostare e togliere tratti, riscrivere i tempi. Somma i tratti e stima **dove sei** rispetto alla partenza; **↩️ Torna indietro** dà azimut e metri in linea retta, oppure i tratti al contrario con gli azimut reciproci. Si può camminare senza tabella, oppure caricarne una (dall'app o da un CSV): si vede accanto, in trasparenza, con gli orari previsti in avanti e il ritardo o l'anticipo. La tabella caricata è una copia che si può cambiare sul momento, e il diario mostra cosa è stato cambiato. Un solo diario alla volta, solo sul telefono; alla fine si stampa o si salva in PDF, e si scarica in CSV.
+- **📋 Tabella di marcia** in **CSV**: «⬇️ Scarica in CSV» e «📄 Apri un CSV» (punto e virgola, si apre con Excel, LibreOffice o Google Fogli).
+- **👣 Il mio passo** ha anche il passo **in discesa**; la Tabella di marcia lo usa per le tappe che scendono (prima usava quello in piano). Il testo spiega meglio che i passi restano salvati sul telefono.
+
 ## 0.12.0 — 18 dicembre 2026
 
 Gli strumenti: tutto quello che serve per preparare un'uscita e per lavorare sulla carta.

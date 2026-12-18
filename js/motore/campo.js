@@ -228,7 +228,8 @@ let contatore = 0;
 //   tratti     [[p1, p2, …]]           percorsi disegnati
 //   scala      es. 10000: al posto della barra in metri si scrive «Scala 1:10 000» (sezione 10)
 //   bandieraIcona  al posto di 🚩 (per esempio 🏠 il rifugio)
-export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩"} = {}){
+//   utm        {e0, n0}: al posto di lettere e numeri, le coordinate UTM delle righe (ogni 100 m) ai bordi (sezione 19)
+export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩", utm = null} = {}){
   const Y = y => LATO - y, id = `campo${++contatore}`;
   let s = `<svg viewBox="${-M} ${-M} ${LATO + 2 * M} ${LATO + 2 * M + 60}" class="campo-svg" role="img" aria-label="Carta del campo" font-family="system-ui, sans-serif">`;
   s += `<defs><clipPath id="${id}"><rect x="0" y="0" width="${LATO}" height="${LATO}"/></clipPath></defs>`;
@@ -262,7 +263,19 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
   for (const g of segni) s += `<text x="${f(g.x)}" y="${f(Y(g.y) + (g.grande ? 20 : 14))}" font-size="${g.grande ? 60 : 42}" text-anchor="middle">${g.testo}</text>`;
   if (goniometro && goniometro.a) s += goniometroSvg(goniometro.a, goniometro.b, Y, campo);
   s += `</g><rect x="0" y="0" width="${LATO}" height="${LATO}" fill="none" stroke="#26241f" stroke-width="4"/>`;
-  for (let k = 0; k < N; k++){
+  if (utm){
+    // come sulle carte vere: le cifre che cambiano (le centinaia) in grande, il resto in piccolo
+    // (una riga sì e una no, se no sul telefono non si leggono)
+    const et = v => { const t = String(v).replace(/\B(?=(\d{3})+$)/g, " "); return `<tspan font-size="27">${t.slice(0, -3)}</tspan><tspan font-size="38" font-weight="700">${t.slice(-3, -2)}</tspan><tspan font-size="27">${t.slice(-2)}</tspan>`; };
+    for (let k = 0; k <= N; k += 2){
+      s += `<line x1="${k * CELLA}" y1="${LATO}" x2="${k * CELLA}" y2="${LATO + 10}" stroke="#1f6fb3" stroke-width="4"/>`;
+      // agli angoli i numeri vanno verso l'interno, così non si sovrappongono
+      const ancora = k === 0 ? "start" : k === N ? "end" : "middle";
+      s += `<text x="${k * CELLA}" y="${LATO + 46}" text-anchor="${ancora}" fill="#1f6fb3">${et(utm.e0 + k * CELLA)}</text>`;
+      // il Nord sulle righe dispari: lontano dagli angoli, dove non c'è posto
+      if (k < N) s += `<line x1="-10" y1="${Y((k + 1) * CELLA)}" x2="0" y2="${Y((k + 1) * CELLA)}" stroke="#1f6fb3" stroke-width="4"/><text transform="translate(-24 ${Y((k + 1) * CELLA)}) rotate(-90)" text-anchor="middle" fill="#1f6fb3">${et(utm.n0 + (k + 1) * CELLA)}</text>`;
+    }
+  } else for (let k = 0; k < N; k++){
     s += `<text x="${k * CELLA + 50}" y="${LATO + 46}" font-size="34" font-weight="700" text-anchor="middle" fill="#26241f">${LETTERE[k]}</text>`;
     s += `<text x="-36" y="${Y(k * CELLA + 50) + 12}" font-size="34" font-weight="700" text-anchor="middle" fill="#26241f">${k + 1}</text>`;
   }

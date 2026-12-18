@@ -14,8 +14,10 @@ const STRUMENTI = [
   ...PICCOLI,
   { icona: '🧭', nome: 'Bussola da carta', href: '#/strumenti/bussola' },
   { icona: '📋', nome: 'Tabella di marcia', href: '#/strumenti/tabella' },
+  { icona: '🧭', nome: 'Diario dei tratti', href: '#/strumenti/diario' },
   { icona: '⛰️', nome: 'Profilo altimetrico', href: '#/strumenti/profilo' },
   { icona: '📍', nome: 'Dove sono (GPS → UTM)', href: '#/strumenti/gps' },
+  { icona: '🧲', nome: 'Declinazione magnetica', href: '#/strumenti/declinazione' },
 ];
 const inLivello = () => location.hash.startsWith('#/gioca/');
 

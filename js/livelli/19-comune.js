@@ -12,3 +12,5 @@ export function gp(gradi){
   const s = gradi < 0 ? "−" : "", t = Math.round(Math.abs(gradi) * 60);
   return `${s}${Math.floor(t / 60)}°${String(t % 60).padStart(2, "0")}'`;
 }
+// numeri grandi con lo spazio tra le migliaia, come sulle carte: 4655300 → «4 655 300»
+export const mil = v => Math.round(v).toLocaleString("it-IT").replace(/\./g, " ");

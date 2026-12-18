@@ -1,7 +1,7 @@
 // Strumenti piccoli, in finestre flottanti come la calcolatrice (si spostano, si riducono a icona, si chiudono):
 //   📐 Scala      cm sulla carta ↔ metri sul terreno, per qualsiasi scala
 //   ⏱️ Tempi      tempo di percorrenza con la regola del gioco; velocità × minuti = metri
-//   👣 Il mio passo  quanti doppi passi fai in 100 m (in piano e in salita): lo ricorda; metri ↔ doppi passi
+//   👣 Il mio passo  quanti doppi passi fai in 100 m (in piano, in salita e in discesa): lo ricorda; metri ↔ doppi passi
 //   🧭 Azimut     reciproco, e da carta a bussola con la declinazione
 //   ⛰️ Pendenza   dislivello e distanza → %, gradi, distanza reale
 // Nei livelli (#/gioca/...) questi strumenti non ci sono: farebbero da soli i conti che gli allenamenti chiedono.
@@ -11,7 +11,7 @@ import { norm } from './motore/direzioni.js';
 const CHIAVE = 'triangola.finestre'; // posizione e stato di ogni finestra
 const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { return {}; } };
 const salva = (id, s) => { try { const t = leggi(); t[id] = { ...t[id], ...s }; localStorage.setItem(CHIAVE, JSON.stringify(t)); } catch { /* niente */ } };
-export const PASSO = 'triangola.passo'; // {piano, salita}: doppi passi in 100 m
+export const PASSO = 'triangola.passo'; // {piano, salita, discesa}: doppi passi in 100 m
 export const leggiPasso = () => { try { return JSON.parse(localStorage.getItem(PASSO)) || {}; } catch { return {}; } };
 
 const num = (el) => { const v = Number(String(el.value).replace(',', '.')); return el.value.trim() !== '' && Number.isFinite(v) ? v : null; };
@@ -125,25 +125,27 @@ const tempi = () => finestra({
 // ---------------------------------------------------------------- 👣 Il mio passo
 const passo = () => finestra({
   id: 'passo', icona: '👣', titolo: 'Il mio passo',
-  html: `<p class="hint">Conta i tuoi doppi passi su 100 m misurati (sezione 7). Il telefono se li ricorda.</p>
+  html: `<p class="hint">Conta i tuoi doppi passi su 100 m misurati (sezione 7): in piano, in salita e in discesa. Li scrivi una volta e restano salvati su questo telefono: la prossima volta che apri lo strumento sono già qui, e la Tabella di marcia li usa per i doppi passi di ogni tappa.</p>
     <label><input id="piano" inputmode="numeric" placeholder="65"> doppi passi in 100 m, in piano</label>
     <label><input id="salita" inputmode="numeric" placeholder="80"> doppi passi in 100 m, in salita</label>
+    <label><input id="discesa" inputmode="numeric" placeholder="72"> doppi passi in 100 m, in discesa</label>
     <hr><label><input id="m" inputmode="numeric" placeholder="350"> m da fare</label><p class="fin-out" id="o1"></p>
     <label><input id="dp" inputmode="numeric" placeholder="120"> doppi passi fatti</label><p class="fin-out" id="o2"></p>`,
   avvia: (c) => {
     const p = leggiPasso();
     if (p.piano) c.querySelector('#piano').value = p.piano;
     if (p.salita) c.querySelector('#salita').value = p.salita;
+    if (p.discesa) c.querySelector('#discesa').value = p.discesa;
     vivo(c, () => {
-      const piano = num(c.querySelector('#piano')), salita = num(c.querySelector('#salita'));
-      try { localStorage.setItem(PASSO, JSON.stringify({ piano, salita })); } catch { /* niente */ }
+      const piano = num(c.querySelector('#piano')), salita = num(c.querySelector('#salita')), discesa = num(c.querySelector('#discesa'));
+      try { localStorage.setItem(PASSO, JSON.stringify({ piano, salita, discesa })); } catch { /* niente */ }
       const m = num(c.querySelector('#m')), dp = num(c.querySelector('#dp'));
       const riga = (v, s) => (v ? s : '');
       c.querySelector('#o1').innerHTML = m != null
-        ? [riga(piano, `in piano <b>${n0((m * piano) / 100)}</b> doppi passi`), riga(salita, `in salita <b>${n0((m * salita) / 100)}</b>`)].filter(Boolean).join(' · ') || 'Scrivi prima il tuo passo.'
+        ? [riga(piano, `in piano <b>${n0((m * piano) / 100)}</b> doppi passi`), riga(salita, `in salita <b>${n0((m * salita) / 100)}</b>`), riga(discesa, `in discesa <b>${n0((m * discesa) / 100)}</b>`)].filter(Boolean).join(' · ') || 'Scrivi prima il tuo passo.'
         : '';
       c.querySelector('#o2').innerHTML = dp != null
-        ? [riga(piano, `in piano <b>${n0((dp * 100) / piano)} m</b>`), riga(salita, `in salita <b>${n0((dp * 100) / salita)} m</b>`)].filter(Boolean).join(' · ') || 'Scrivi prima il tuo passo.'
+        ? [riga(piano, `in piano <b>${n0((dp * 100) / piano)} m</b>`), riga(salita, `in salita <b>${n0((dp * 100) / salita)} m</b>`), riga(discesa, `in discesa <b>${n0((dp * 100) / discesa)} m</b>`)].filter(Boolean).join(' · ') || 'Scrivi prima il tuo passo.'
         : '';
     });
   },
@@ -153,7 +155,7 @@ const passo = () => finestra({
 const azimut = () => finestra({
   id: 'azimut', icona: '🧭', titolo: 'Azimut',
   html: `<label><input id="az" inputmode="numeric" placeholder="120">° azimut</label><p class="fin-out" id="r"></p>
-    <label>Declinazione <input id="d" inputmode="decimal" value="0">° (Est +, Ovest −)</label>
+    <label>Declinazione <input id="d" inputmode="decimal" value="${(() => { try { return String(JSON.parse(localStorage.getItem('triangola.declinazione')).gradi ?? 0).replace('.', ','); } catch { return '0'; } })()}">° (Est +, Ovest −)</label>
     <p class="fin-out" id="o"></p>`,
   avvia: (c) => vivo(c, () => {
     const az = num(c.querySelector('#az')), d = num(c.querySelector('#d')) || 0;

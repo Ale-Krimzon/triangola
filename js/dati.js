@@ -549,7 +549,7 @@ export const SEZIONI = [
         richiede: ['19.3'],
         livelli: [
           { id: '19.4.a1', tipo: 'allenamento', titolo: 'Leggi le coordinate UTM', durata: 10, gioco: '19-utm-leggi' },
-          { id: '19.4.m1', tipo: 'missione', titolo: 'Ti mando le coordinate', durata: 15, coppia: true },
+          { id: '19.4.m1', tipo: 'missione', titolo: 'Ti mando le coordinate', durata: 15, coppia: true, gioco: '19-coordinate' },
         ],
       },
       {
@@ -566,7 +566,7 @@ export const SEZIONI = [
         richiede: ['19.5'],
         livelli: [
           { id: '19.6.a1', tipo: 'allenamento', titolo: 'Il GPS dice, la carta mostra', durata: 10, gioco: '19-gps' },
-          { id: '19.6.m1', tipo: 'missione', titolo: 'Dal GPS alla bandiera', durata: 20, coppia: true },
+          { id: '19.6.m1', tipo: 'missione', titolo: 'Dal GPS alla bandiera', durata: 20, coppia: true, gioco: '19-gps-bandiera' },
         ],
       },
       {
@@ -588,7 +588,7 @@ export const SEZIONI = [
       },
     ],
     livelli: [
-      { id: '19.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['19.6'] },
+      { id: '19.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['19.6'], gioco: '19-prova' },
     ],
   },
   {

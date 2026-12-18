@@ -19,9 +19,14 @@ const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
 // scala: es. 10000 → il goniometro dà la distanza in centimetri sulla carta, da trasformare in metri (sezione 10)
 // segnaBandiera: in più lo strumento «🚩 Segna la bandiera» (sezione 9)
 // fissi: segni sempre disegnati (per esempio le tappe); bandieraIcona: al posto di 🚩
-export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false, fissi = [], bandieraIcona = "🚩"} = {}){
+// utm: {e0, n0} la carta ha il reticolato con le coordinate UTM (sezione 19)
+// segnaPunti: [{icona, nome}] in più uno strumento per segnare ciascuno di questi punti (per esempio le tappe
+//             date con le coordinate); il goniometro si aggancia anche a loro
+export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false, fissi = [], bandieraIcona = "🚩", utm = null, segnaPunti = []} = {}){
   let modo = "goniometro", gon = {a: null, b: null}, marcatore = null, lineeTracciate = [], puntoRetta = null, bandieraSegnata = null;
-  const strumenti = [["goniometro", "📐 Goniometro"], ...(esploratore ? [["esploratore", "🧒 Segna l'esploratore"]] : []), ...(rette ? [["retta", "✏️ Traccia una retta"]] : []), ...(segnaBandiera ? [["bandiera", "🚩 Segna la bandiera"]] : [])];
+  const puntiSegnati = segnaPunti.map(() => null);
+  const strumenti = [["goniometro", "📐 Goniometro"], ...(esploratore ? [["esploratore", "🧒 Segna l'esploratore"]] : []), ...(rette ? [["retta", "✏️ Traccia una retta"]] : []), ...(segnaBandiera ? [["bandiera", "🚩 Segna la bandiera"]] : []),
+    ...segnaPunti.map((q, i) => [`punto${i}`, `${q.icona} Segna ${q.nome}`])];
   el.innerHTML = `<div class="carta-nav">
       <div class="schede strumenti">${strumenti.map(([m, t]) => `<button class="btn" data-m="${m}">${t}</button>`).join("")}</div>
       <div class="campo-box"></div>
@@ -32,7 +37,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     </div>`;
   const box = el.querySelector(".campo-box"), lettura = el.querySelector(".lettura");
   const aggancio = p => {
-    const punti = [...campo.punti, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : [])];
+    const punti = [...campo.punti, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : []), ...(bandieraSegnata ? [bandieraSegnata] : []), ...puntiSegnati.filter(Boolean)];
     let migliore = null;
     for (const q of punti){ const d = dist(p, q); if (d < 40 && (!migliore || d < migliore.d)) migliore = {q, d}; }
     return migliore ? {x: migliore.q.x, y: migliore.q.y} : p;
@@ -43,9 +48,13 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     bandiera: "Tocca la carta dove pensi che sia la bandiera: dove si incrociano le rette.",
     retta: "Tocca il punto da cui parte la retta (per esempio un punto di riferimento), poi scrivi l'angolo sulla griglia.",
   };
+  segnaPunti.forEach((q, i) => (spiega[`punto${i}`] = `Tocca la carta dove sta ${q.nome} (${q.icona}): trovala con le sue coordinate sul reticolato.`));
+  if (utm) spiega.esploratore = "Tocca la carta dove sta l'esploratore: trovalo con le coordinate del suo GPS sul reticolato.";
+  if (utm) spiega.bandiera = "Tocca la carta dove sta la bandiera: trovala con le sue coordinate sul reticolato.";
   function disegna(){
-    box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, bandieraIcona, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
-      segni: [...fissi, ...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
+    box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, bandieraIcona, utm, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
+      segni: [...fissi, ...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []),
+        ...puntiSegnati.map((q, i) => q && {...q, testo: segnaPunti[i].icona, grande: true}).filter(Boolean), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
     el.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("primario", b.dataset.m === modo));
     if (modo === "goniometro" && gon.a && gon.b) lettura.innerHTML = `📐 Angolo sulla griglia: <b>${tre(angoloGriglia(gon.a, gon.b))}°</b> · ${scala ? `sulla carta: <b>${(dist(gon.a, gon.b) / (scala / 100)).toLocaleString("it-IT", {maximumFractionDigits: 1, minimumFractionDigits: 1})} cm</b> (scala 1:${scala.toLocaleString("it-IT")})` : `distanza: <b>${Math.round(dist(gon.a, gon.b) / 5) * 5} m</b>`}`;
     else lettura.innerHTML = `<span class="hint">${spiega[modo]}</span>`;
@@ -61,6 +70,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
       else gon.b = aggancio(p);
     } else if (modo === "esploratore") marcatore = p;
     else if (modo === "bandiera") bandieraSegnata = p;
+    else if (modo.startsWith("punto")) puntiSegnati[Number(modo.slice(5))] = p;
     else if (modo === "retta"){
       puntoRetta = aggancio(p);
       const rb = el.querySelector(".retta-box");
@@ -73,7 +83,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     disegna();
   });
   disegna();
-  return {marcatore: () => marcatore, rette: () => lineeTracciate, bandiera: () => bandieraSegnata};
+  return {marcatore: () => marcatore, rette: () => lineeTracciate, bandiera: () => bandieraSegnata, punti: () => puntiSegnati};
 }
 
 // passo: metri di un doppio passo (sezione 7), oppure null per scrivere i metri
@@ -90,9 +100,11 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //   tappe       [{x, y, nome, icona}] da raggiungere una dopo l'altra (l'ultima è la bandiera)
 //   bandieraIcona  per esempio 🏠 il rifugio
 //   pendenzaMax  (sezione 14) percentuale: un tratto che passa su un pendio più ripido conta come un urto
+//   gps         {e0, n0, fuso, errore} (sezione 19): il pulsante 📡 GPS dà le coordinate UTM di dove sei,
+//               con qualche metro di errore come un GPS vero
 // Sentieri e torrenti (campo.linee) fermano il cammino quando li incontri: li hai trovati!
 export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true,
-    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null, pendenzaMax = null} = {}){
+    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null, pendenzaMax = null, gps = null} = {}){
   const D = campo.D || 0, casoErrore = generatore(`${seme}-errore`);
   if (window.__TRIANGOLA_TEST) Object.assign(window.__TRIANGOLA_TEST, {campo, pos: {...partenza}, passo, tappe});   // solo per i test automatici
   let tappa = 0;
@@ -105,6 +117,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
       ${tappe ? `<p class="centro m-tappa"></p>` : ""}
       <div class="m-scena${nebbia ? " nebbia" : ""}"></div>
       ${altimetro ? `<p class="centro m-quota"></p>` : ""}
+      ${gps ? `<p class="centro"><button class="btn m-gps-btn">📡 GPS: dove sono?</button></p><div class="m-gps" aria-live="polite"></div>` : ""}
       <p class="m-davanti" aria-live="polite"></p>
       <div class="m-esito" aria-live="polite"></div>
       <details class="m-diario" hidden><summary>📋 I tuoi tratti</summary><ol></ol></details>
@@ -126,6 +139,15 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
       onGira: d => { $(".m-davanti").innerHTML = `👀 Davanti a te: ${davanti(campo, pos, d).testo}`; }});
   }
   mostraScena();
+  if (gps){
+    const casoGps = generatore(`${seme}-gps`), mil = v => Math.round(v).toLocaleString("it-IT").replace(/\./g, " ");
+    let letture = 0;
+    $(".m-gps-btn").onclick = () => {
+      const e = (casoGps() * 2 - 1) * (gps.errore ?? 8), n = (casoGps() * 2 - 1) * (gps.errore ?? 8);
+      letture++;
+      $(".m-gps").innerHTML = `<div class="gps-coord"><div>📡 UTM fuso ${gps.fuso || "33T"} · WGS84 · precisione ± ${gps.errore ?? 8} m</div><div class="gps-grande">E ${mil(gps.e0 + pos.x + e)}<br>N ${mil(gps.n0 + pos.y + n)}</div><div class="hint">Lettura n. ${letture}: dettala al navigatore.</div></div>`;
+    };
+  }
   const t = tastierino($(".tastiera-box"), {cifre: 4, unita: passo ? " doppi passi" : " m", onInvio: n => {
     if (finito || !n) return;
     dir = scena.pano.direzione(); ghiera = scena.bussola.ghiera();
