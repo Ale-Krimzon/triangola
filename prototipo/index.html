@@ -1057,9 +1057,14 @@ function renderNotes(){ $("#notes").innerHTML = E.notes.length ? E.notes.map(n =
 function renderStats(){ $("#stTr").textContent = E.stats.tr; $("#stUr").textContent = E.stats.ur; $("#stM").textContent = Math.round(trackLen(E.track) * K()); }
 function doWalk(){
   if (E.done) return;
-  const az = parseFloat($("#azIn").value), d = parseFloat($("#dIn").value);
-  if (isNaN(az) || az < 0 || az >= 360){ $("#walkMsg").innerHTML = `<div class="msg warn">Azimut tra 0 e 359.</div>`; return; }
-  if (isNaN(d) || d <= 0 || d > 200){ $("#walkMsg").innerHTML = `<div class="msg warn">Distanza tra 1 e 200 m.</div>`; return; }
+  // campi vuoti: non si cammina (un campo vuoto non vale 0°); l'azimut 000 (nord) va scritto
+  const azT = $("#azIn").value.trim(), dT0 = $("#dIn").value.trim();
+  const az = parseFloat(azT), d = parseFloat(dT0);
+  if (azT === "" && dT0 === ""){ $("#walkMsg").innerHTML = `<div class="msg warn">Scrivi azimut e distanza che ti ha dato il navigatore.</div>`; $("#azIn").focus(); return; }
+  if (azT === "" || isNaN(az) || az < 0 || az >= 360){ $("#walkMsg").innerHTML = `<div class="msg warn">Scrivi l'azimut, tra 0 e 359 (per il nord scrivi 0).</div>`; $("#azIn").focus(); return; }
+  if (dT0 === "" || isNaN(d) || d < 1 || d > 200){ $("#walkMsg").innerHTML = `<div class="msg warn">Scrivi la distanza, tra 1 e 200 m.</div>`; $("#dIn").focus(); return; }
+  // pronti per il tratto dopo: gli input si svuotano
+  $("#azIn").value = ""; $("#dIn").value = "";
   clockStart();
   const r = walk(G, E.real, norm(az - G.delta), d / K());   // l'esploratore cammina in metri
   E.real = r.pos; E.track.push({...r.pos}); E.stats.tr++;

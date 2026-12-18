@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.2 — 19 dicembre 2026
+
+- **Gioco libero (prototipo)**, vista dell'esploratore: dopo «🚶 Cammina» azimut e distanza si svuotano, pronti per il tratto dopo. Con i campi vuoti non si cammina più: compare un avviso che chiede di scriverli (per il nord si scrive 0). La distanza deve essere almeno 1 m.
+
 ## 0.12.1 — 18 dicembre 2026
 
 - Nuovo strumento a pagina intera **🧲 Declinazione magnetica**: la declinazione di oggi (o di un altro giorno) e la sua variazione annua, nel posto scelto: posizione del telefono, nome di un luogo (cercato online con OpenStreetMap) o coordinate in gradi o UTM. Si calcola sul telefono con il **World Magnetic Model 2025** (NOAA e BGS, valido fino al 2029). «Usala negli strumenti» la mette nella Bussola da carta e nell'Azimut. Avverte delle anomalie locali e rimanda alla Carta magnetica d'Italia per il valore ufficiale.
