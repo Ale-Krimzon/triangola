@@ -3,10 +3,6 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## Prossima versione — in preparazione
-
-- **Strumenti 🧰 → Bussola da carta**: una bussola da orientamento appoggiata su un foglio a quadretti (o su una carta vera della sezione 20), per fare con le dita le operazioni sulla carta. Si sposta trascinandola, si gira con la maniglia ⟳, la ghiera si gira di 1° o 10° e si legge con la lente. Quando le linee meridiane sono parallele al nord della carta compare ✓ con l'azimut. Il righello è in centimetri e dice anche i metri sul terreno con la scala scelta; si possono tracciare linee a matita. L'ago segue il nord magnetico della carta, con la declinazione scelta: non è una bussola vera.
-
 ## 0.11.0 — 17 dicembre 2026
 
 Ricerca, un Approfondimento a lezioni e la nuova sezione speciale 20 «Dal disegno alla carta reale».
