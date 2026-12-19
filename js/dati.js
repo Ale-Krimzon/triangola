@@ -606,6 +606,7 @@ export const SEZIONI = [
     livelli: [
       { id: '20.a1', tipo: 'allenamento', titolo: 'La legenda della carta reale', durata: 10, gioco: '20-legenda' },
       { id: '20.a2', tipo: 'allenamento', titolo: 'Dal disegno alla carta', durata: 10, gioco: '20-disegno' },
+      { id: '20.a5', tipo: 'allenamento', titolo: 'Dalla carta al disegno', durata: 15, gioco: '20-semplifica' },
       { id: '20.a3', tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '20-scala' },
       { id: '20.a4', tipo: 'allenamento', titolo: 'Le quote vere', durata: 10, gioco: '20-quote' },
       { id: '20.m1', tipo: 'missione', titolo: 'Orienta la carta reale', durata: 15, coppia: true },
