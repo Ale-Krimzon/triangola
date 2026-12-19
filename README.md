@@ -44,7 +44,7 @@ Versione **0.12.6**.
 
 - **Ricerca** nella pagina iniziale: sezioni, livelli e teoria, senza accenti e anche con parole a metà. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
 - **Approfondimento a lezioni** (sezione 19): otto lezioni, ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando. Mancano ancora due missioni (coordinate UTM, GPS) e la prova finale.
-- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Mancano ancora le carte, alcune missioni e la prova finale.
+- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). C'è l'allenamento «Dalla carta al disegno» (la carta vera dipinta a quadretti, come i disegni del gioco), che per ora usa una carta di prova inventata. Mancano ancora le carte, alcune missioni e la prova finale.
 
 ## Provarlo sul computer
 
