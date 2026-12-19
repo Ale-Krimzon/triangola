@@ -100,6 +100,7 @@ function indice() {
   }
   for (const [icona, nome, href, parole] of [
     ['📋', 'Tabella di marcia', '#/strumenti/tabella', 'tappe tempi orari doppi passi stampa uscita percorrenza csv excel'],
+    ['📏', 'Altimetro', '#/strumenti/altimetro', 'altimetro quota altezza gps taratura quota nota metri sul livello del mare'],
     ['🧭', 'Diario dei tratti', '#/strumenti/diario', 'diario tratti cronometro tornare indietro ritorno navigazione stimata uscita orari ritardo'],
     ['⛰️', 'Profilo altimetrico', '#/strumenti/profilo', 'quote salita discesa pendenza disegno'],
     ['📍', 'Dove sono (GPS → UTM)', '#/strumenti/gps', 'gps posizione coordinate utm latitudine longitudine'],

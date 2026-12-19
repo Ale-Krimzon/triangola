@@ -22,6 +22,7 @@ const FILE = [
   'js/motore/wmm.js',
   'js/csv.js',
   'js/strumento-diario.js',
+  'js/strumento-altimetro.js',
   'js/livelli/19-comune.js',
   'js/livelli/19-declinazione.js',
   'js/livelli/19-tre-nord.js',
