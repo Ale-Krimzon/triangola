@@ -13,6 +13,7 @@ const CHIAVE = "triangola.sviluppo";
 
 import {SEZIONI} from "./dati.js";
 import * as PR from "./progressi.js";
+import {CARTE} from "./carte.js";
 
 async function hash(testo){
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(testo));
@@ -45,7 +46,12 @@ export function pannelloSviluppo(el, ridisegna){
         <button class="btn pericolo" data-az="azzera">Azzera progressi</button>
         <button class="btn" data-az="esci">Esci</button>
       </div>
-      <div id="svMsg"></div></section>`;
+      <div id="svMsg"></div>
+      <h4>🗺️ Carte: punti e disegni</h4>
+      <p class="hint">Le pagine per preparare le carte di js/carte.js: 📍 Punti (metriPerPixel e punti) e ✏️ Disegno (la soluzione di «Dalla carta al disegno»).</p>
+      ${CARTE.length ? CARTE.map(c => `<div class="row"><span>${c.nome}</span>
+        <a class="btn piccolo" href="#/calibra/${c.id}">📍 Punti</a><a class="btn piccolo" href="#/calibra/${c.id}/disegno">✏️ Disegno</a></div>`).join("")
+        : `<p class="hint">Nessuna carta in js/carte.js.</p>`}</section>`;
   const msg = t => el.querySelector("#svMsg").innerHTML = `<div class="msg">${t}</div>`;
   el.querySelectorAll("[data-az]").forEach(b => b.onclick = () => {
     const az = b.dataset.az;

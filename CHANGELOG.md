@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.7 — in preparazione
+
+- **Modalità sviluppatore** (pagina Info, con il PIN): nuova parte «🗺️ Carte: punti e disegni», con l'elenco delle carte di `js/carte.js` e per ognuna i pulsanti 📍 Punti e ✏️ Disegno. Così alle pagine Calibra si arriva senza scrivere l'indirizzo; ai ragazzi restano nascoste.
+
 ## 0.12.6 — 19 dicembre 2026
 
 - **Sezione 20**, nuovo allenamento **«Dalla carta al disegno»**: trasformare la carta vera in un disegno semplice, come quelli del gioco. Sulla carta c'è un reticolo (di solito 10 × 10) e si dipingono i quadretti con i pennelli (bosco, lago, fiume, strada, sentiero, rocce, case, gomma), con i modi 👁️ Guarda e ✏️ Dipingi e lo zoom con le dita. Contano i quadretti coperti tutti da una cosa (vanno dipinti) e quelli vuoti; quelli coperti in parte possono restare vuoti; le linee vincono sulle aree. Alla fine ✓ e ❌ sulla carta, con i consigli; si supera con l'80%.

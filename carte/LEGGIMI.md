@@ -16,7 +16,7 @@ Qui vanno le immagini delle carte vere della sezione 20 «Dal disegno alla carta
    - `scala` (es. `25000`), `equidistanza` (es. `25`), `declinazione` di oggi in gradi (positiva se Est);
    - `nord`: 0 se il nord è in alto; altrimenti di quanti gradi è girato, in senso orario;
    - `fonte`: da dove viene l'immagine e con che licenza. **Va sempre scritta.**
-3. **Quanti metri vale un pixel.** Apri il sito con `#/calibra/<id>` alla fine dell'indirizzo (es.
+3. **Quanti metri vale un pixel.** Apri la pagina dei punti: dalla pagina Info, modalità sviluppatore (PIN) → «🗺️ Carte: punti e disegni» → 📍 Punti, oppure con `#/calibra/<id>` alla fine dell'indirizzo (es.
    `http://localhost:8000/#/calibra/marsica-forme`). Tocca due punti di cui sai la distanza (per esempio due righe del
    reticolato chilometrico: 1000 m), scrivi i metri: la pagina ti dà `metriPerPixel`.
 4. **I punti.** Nella stessa pagina tocca ogni punto riconoscibile (cime, paesi, chiese, rifugi, sorgenti, incroci):
