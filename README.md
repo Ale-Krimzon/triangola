@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.12.5**.
+Versione **0.12.6**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -44,7 +44,7 @@ Versione **0.12.5**.
 
 - **Ricerca** nella pagina iniziale: sezioni, livelli e teoria, senza accenti e anche con parole a metà. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
 - **Approfondimento a lezioni** (sezione 19): otto lezioni, ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando. Mancano ancora due missioni (coordinate UTM, GPS) e la prova finale.
-- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Mancano ancora le carte, alcune missioni e la prova finale.
+- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). C'è l'allenamento «Dalla carta al disegno» (la carta vera dipinta a quadretti, come i disegni del gioco), che per ora usa una carta di prova inventata. Mancano ancora le carte, alcune missioni e la prova finale.
 
 ## Provarlo sul computer
 
@@ -79,6 +79,8 @@ js/strumenti-piccoli.js gli strumenti in finestra: scala, tempi, il mio passo, a
 js/strumenti-pagine.js  tabella di marcia, profilo altimetrico, dove sono (GPS → UTM), declinazione magnetica
 js/strumento-diario.js  diario dei tratti (navigazione stimata, ritorno, tabella in trasparenza)
 js/strumento-altimetro.js  altimetro dal GPS (taratura a una quota nota, media delle letture)
+js/motore/dipingi.js    dipingere una carta vera a quadretti («Dalla carta al disegno»)
+js/autore-disegno.js    pagina per preparare le soluzioni dei disegni (#/calibra/<id>/disegno)
 js/csv.js               tabella di marcia in CSV (scrivere, leggere, scaricare)
 js/motore/wmm.js        World Magnetic Model 2025 (coefficienti di pubblico dominio, NOAA e BGS)
 guide/                  le guide scritte degli strumenti

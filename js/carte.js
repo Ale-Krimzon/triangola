@@ -21,8 +21,43 @@
 //                   tipo    'cima' | 'paese' | 'chiesa' | 'rifugio' | 'sorgente' | 'incrocio' | 'altro'
 //                   lontano true se si vede da lontano (cime, campanili, antenne): serve per la triangolazione
 //                   stazione true se è un buon posto da cui guardare intorno (un belvedere, una cima, un colle)
+//   disegni       (facoltativo) le soluzioni dell'allenamento «Dalla carta al disegno»: il reticolo e come vanno
+//                 dipinti i quadretti. Non si scrivono a mano: si dipingono nella pagina #/calibra/<id>/disegno,
+//                 che dà il codice da incollare. Spiegazione dei caratteri in js/motore/dipingi.js
+//   prova         true per una carta inventata, solo per provare i livelli
 
 export const CARTE = [
+  // Carta di prova (inventata) per l'allenamento «Dalla carta al disegno», finché non ci sono le carte vere.
+  {
+    id: 'prova-semplifica',
+    nome: 'Carta di prova (inventata)',
+    file: 'carte/prova-semplifica.svg',
+    larghezza: 1000, altezza: 1000,
+    metriPerPixel: 1,
+    scala: 10000,
+    nord: 0,
+    declinazione: 4,
+    fonte: 'carta inventata per provare il gioco, Triangola! (CC BY-SA 4.0)',
+    prova: true,
+    disegni: [
+      {
+        nome: 'Bosco del Ceraso e Lago Pratillo',
+        righe: 10, colonne: 10,
+        soluzione: [
+          '...SFF....',
+          'bBbS?F?a?.',
+          'bBSSbaAAa.',
+          '?SSb??aTF.',
+          'SSb??..TFF',
+          '.SSSRrbTTF',
+          '...SSrB?Tb',
+          'bbb.?SbTb?',
+          '?bb..S?Tb.',
+          '.??..eEe..',
+        ],
+      },
+    ],
+  },
   // Esempio (da togliere il commento e completare quando c'è l'immagine):
   // {
   //   id: 'marsica-forme',

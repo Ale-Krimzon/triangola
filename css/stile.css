@@ -1948,3 +1948,29 @@ pre.codice {
   flex-basis: 100%;
   text-align: center;
 }
+
+/* Dalla carta al disegno: pennelli sul reticolo */
+.dp-pennelli {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 8px 0;
+}
+.dp-pennello {
+  border-left: 6px solid var(--c, #999);
+}
+.dp-pennello.scelto {
+  outline: 3px solid #26241f;
+  outline-offset: 1px;
+}
+.dp-puo {
+  display: block;
+  margin: 6px 0 10px;
+  font-size: 0.9em;
+}
+.dp-box .zp-tasti {
+  position: static;
+  justify-content: center;
+  margin: 0 0 6px;
+}
