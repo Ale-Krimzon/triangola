@@ -80,6 +80,7 @@ js/strumenti-pagine.js  tabella di marcia, profilo altimetrico, dove sono (GPS �
 js/strumento-diario.js  diario dei tratti (navigazione stimata, ritorno, tabella in trasparenza)
 js/strumento-altimetro.js  altimetro dal GPS (taratura a una quota nota, media delle letture)
 js/motore/dipingi.js    dipingere una carta vera a quadretti («Dalla carta al disegno»)
+speciale/               missione speciale «Sopravvivi!» (pagina a parte): speciale.js, lupi.js, messaggio.js, briefing.js
 js/autore-disegno.js    pagina per preparare le soluzioni dei disegni (#/calibra/<id>/disegno)
 js/csv.js               tabella di marcia in CSV (scrivere, leggere, scaricare)
 js/motore/wmm.js        World Magnetic Model 2025 (coefficienti di pubblico dominio, NOAA e BGS)

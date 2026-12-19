@@ -1974,3 +1974,49 @@ pre.codice {
   justify-content: center;
   margin: 0 0 6px;
 }
+
+/* Missione speciale «Sopravvivi!» */
+.sp-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.sp-fascicolo {
+  max-width: 640px;
+  margin: 12px auto;
+  padding: 16px 18px;
+  background: #f4ecd8;
+  border: 1px solid #b9a77f;
+  border-radius: 6px;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 2px 8px #0002;
+}
+.sp-timbro {
+  display: inline-block;
+  color: #b3261e;
+  border: 2px solid #b3261e;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.85em;
+  transform: rotate(-1.5deg);
+}
+.sp-testo {
+  min-height: 7em;
+  line-height: 1.5;
+}
+.sp-messaggio {
+  font-family: 'Courier New', Courier, monospace;
+  background: #fff8e1;
+  border-left: 5px solid #e39a12;
+}
+.sp-sopra {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  padding: 12px;
+  background: #26241fcc;
+}

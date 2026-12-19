@@ -83,7 +83,8 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     disegna();
   });
   disegna();
-  return {marcatore: () => marcatore, rette: () => lineeTracciate, bandiera: () => bandieraSegnata, punti: () => puntiSegnati};
+  // fissi(lista): cambia i segni fissi (per esempio i lupi segnati) e ridisegna
+  return {marcatore: () => marcatore, rette: () => lineeTracciate, bandiera: () => bandieraSegnata, punti: () => puntiSegnati, fissi: lista => { fissi = lista; disegna(); }};
 }
 
 // passo: metri di un doppio passo (sezione 7), oppure null per scrivere i metri
@@ -100,11 +101,15 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //   tappe       [{x, y, nome, icona}] da raggiungere una dopo l'altra (l'ultima è la bandiera)
 //   bandieraIcona  per esempio 🏠 il rifugio
 //   pendenzaMax  (sezione 14) percentuale: un tratto che passa su un pendio più ripido conta come un urto
+//   maxMetri    tratto più lungo che si può scrivere (in metri), per esempio 100 nella missione speciale
+//   oggettiExtra  funzione(pos) → altre cose da vedere nel paesaggio ({id, icona, nome, gradi, distanza}),
+//               per esempio i lupi della missione speciale
 //   gps         {e0, n0, fuso, errore} (sezione 19): il pulsante 📡 GPS dà le coordinate UTM di dove sei,
 //               con qualche metro di errore come un GPS vero
 // Sentieri e torrenti (campo.linee) fermano il cammino quando li incontri: li hai trovati!
 export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true,
-    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null, pendenzaMax = null, gps = null} = {}){
+    altimetro = false, salita = false, nebbia = null, errore = 0, raggio = 25, bandieraVista = 150, tappe = null, bandieraIcona = "🚩", onTratto = null, pendenzaMax = null, gps = null,
+    maxMetri = null, oggettiExtra = null} = {}){
   const D = campo.D || 0, casoErrore = generatore(`${seme}-errore`);
   if (window.__TRIANGOLA_TEST) Object.assign(window.__TRIANGOLA_TEST, {campo, pos: {...partenza}, passo, tappe});   // solo per i test automatici
   let tappa = 0;
@@ -135,7 +140,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
   function mostraScena(){
     if (altimetro) $(".m-quota").innerHTML = `⛰️ Altimetro: <b>${Math.round(quotaIn(campo, pos))} m</b>`;
     if (tappe) $(".m-tappa").innerHTML = `Tappa <b>${tappa + 1} di ${tappe.length}</b>${tappe[tappa].nome ? `: ${tappe[tappa].icona || ""} ${tappe[tappa].nome}` : ""}`;
-    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: visibili(campo, pos, {bandieraSempre, nebbia, bandieraVista, bandieraIcona: icona()}), gradi: true, inizio: dir, ghiera, seme, declinazione: D,
+    scena = scenaConBussola($(".m-scena"), generatore(seme), {oggetti: [...visibili(campo, pos, {bandieraSempre, nebbia, bandieraVista, bandieraIcona: icona()}), ...(oggettiExtra ? oggettiExtra(pos) : [])], gradi: true, inizio: dir, ghiera, seme, declinazione: D,
       onGira: d => { $(".m-davanti").innerHTML = `👀 Davanti a te: ${davanti(campo, pos, d).testo}`; }});
   }
   mostraScena();
@@ -152,6 +157,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     if (finito || !n) return;
     dir = scena.pano.direzione(); ghiera = scena.bussola.ghiera();
     let m = passo ? n * passo : n, nota = "";
+    if (maxMetri && m > maxMetri){ $(".m-esito").innerHTML = `<div class="msg avviso">Al massimo ${maxMetri} m per tratto.</div>`; t.svuota(); return; }
     // in salita il doppio passo si accorcia (in discesa si allunga un poco)
     if (salita && passo && campo.rilievo){
       const v = {x: Math.sin((dir + campo.X) * Math.PI / 180), y: Math.cos((dir + campo.X) * Math.PI / 180)};

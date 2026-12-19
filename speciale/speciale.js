@@ -1,113 +1,205 @@
 // =====================================================================================
-// MISSIONE SPECIALE «Sopravvivi!» — foglio bianco
+// MISSIONE SPECIALE «Sopravvivi!»
 // =====================================================================================
 // È una pagina a parte (speciale/index.html), fuori dal percorso delle sezioni.
-// Si gioca in coppia come le altre missioni: un telefono fa il NAVIGATORE (ha la carta),
-// l'altro l'ESPLORATORE (vede il paesaggio e cammina con la bussola).
+// Si gioca in coppia: un telefono fa il NAVIGATORE (ha la carta), l'altro l'ESPLORATORE
+// (vede il paesaggio e cammina con la bussola). I telefoni NON si parlano: tutto a voce.
 //
-// L'idea da realizzare: animali che si muovono sul campo (i «nemici») e un traguardo che
-// cambia posto durante la partita. Per sopravvivere si usano le tecniche del percorso.
+// Le regole (spiegate anche nel fascicolo, briefing.js):
+//   - nel campo c'è un branco di lupi (lupi.js). Esistono SOLO sul telefono dell'esploratore, che li
+//     muove un turno per ogni tratto; lui li vede se sono vicini e li sente ululare se sono più lontani,
+//     e lo riferisce al navigatore. Il navigatore li segna sulla carta con «🐺 Segna lupo»;
+//   - ogni tratto è al massimo MAX_TRATTO metri; un lupo a meno di PRESA metri = missione fallita;
+//   - dopo TURNI turni arriva il messaggio radio (messaggio.js): un indovinello topografico che dice
+//     dove è il rifugio. Il navigatore lo risolve sulla carta e guida l'esploratore fin lì.
 //
-// Per ora il file fa solo tre cose:
-//   1. chiede il ruolo e il codice partita;
-//   2. crea il campo (uguale sui due telefoni, grazie al codice);
-//   3. mostra la carta al navigatore e il paesaggio all'esploratore.
-// Tutto il resto è da scrivere: lo trovi segnato con TODO.
+// I file:
+//   speciale.js   questo: la pagina, i due ruoli, i turni
+//   lupi.js       i lupi: dove nascono, come si muovono (la strategia), cosa si vede e si sente
+//   messaggio.js  il messaggio radio con l'indovinello del rifugio
+//   briefing.js   il fascicolo iniziale (e le costanti TURNI e MAX_TRATTO)
 // =====================================================================================
 
-// -------------------------------------------------------------------------------------
-// IMPORT: i pezzi del gioco che si possono usare (stanno in js/motore/)
-// -------------------------------------------------------------------------------------
-// generatore(seme): numeri casuali RIPETIBILI. Con lo stesso seme dà sempre gli stessi numeri:
-//   è il trucco che permette ai due telefoni (che non si parlano) di vedere la stessa scena.
-//   r() → numero tra 0 e 1;  r.intero(n) → intero da 0 a n-1;
-//   r.scegli(lista) → un elemento a caso;  r.mescola(lista) → la lista mescolata.
-// nuovoCodice(): un codice partita a caso di 3 cifre (da 100 a 999), da proporre all'inizio.
 import { generatore, nuovoCodice } from '../js/motore/caso.js';
-
-// creaCampo(r, {...}): il campo di 1 km × 1 km, diviso in quadretti da 100 m, con ostacoli (laghi,
-//   rocce, rovi), punti di riferimento (campanile, torre…), partenza e bandiera.
-// Gli altri, per ora non usati, serviranno per i nemici:
-//   campoSvg(campo, {segni})              disegna la carta (i nemici si possono aggiungere come «segni»);
-//   cammina(campo, pos, azimut, metri)    fa muovere qualcosa e si ferma contro gli ostacoli;
-//   visibili(campo, pos)                  la lista di ciò che vede l'esploratore da pos;
-//   dist(a, b), azimutTra(campo, a, b)    distanza in metri e azimut tra due punti.
-// Tutte le posizioni sono in metri: {x, y}, con x verso est e y verso nord (0…1000).
-import { creaCampo, campoSvg, cammina, visibili, dist, azimutTra } from '../js/motore/campo.js';
-
-// cartaNavigatore(el, campo, {...}): la carta del navigatore, con il goniometro e il segno 🧒.
-// marciaEsploratore(el, campo, {...}): il paesaggio dell'esploratore con la bussola, la tastiera
-//   dei metri, gli urti, il diario dei tratti e l'arrivo alla bandiera.
+import { creaCampo, vettore } from '../js/motore/campo.js';
 import { cartaNavigatore, marciaEsploratore } from '../js/motore/missione.js';
+import { creaLupi, muoviLupi, preso, avvistamenti, nelPaesaggio, PRESA } from './lupi.js';
+import { messaggioRadio } from './messaggio.js';
+import { mostraFascicolo, TURNI, MAX_TRATTO } from './briefing.js';
 
-// Il contenitore della pagina: <main id="speciale"> in speciale/index.html.
+const QUANTI_LUPI = 2; // TODO: farlo scegliere all'inizio (1, 2 o 3) come difficoltà
+
 const el = document.querySelector('#speciale');
 
 // -------------------------------------------------------------------------------------
-// 1. SCHERMATA INIZIALE: ruolo e codice partita
+// 1. SCHERMATA INIZIALE: codice operazione → fascicolo → ruolo
 // -------------------------------------------------------------------------------------
-// I due giocatori scelgono ognuno il proprio ruolo e scrivono lo STESSO codice a 3 cifre.
-// Il codice è il «seme» di tutta la partita: stesso codice = stesso campo, stessi nemici.
-el.innerHTML = `<h2>Missione speciale</h2>
-  <p>Scegli il ruolo e scrivi lo stesso codice sui due telefoni.</p>
-  <p><button class="btn" data-r="nav">🗺️ Navigatore</button> <button class="btn" data-r="esp">🧭 Esploratore</button></p>
-  <p><input id="codice" inputmode="numeric" maxlength="3" value="${nuovoCodice()}"></p>`;
+const TESTA = '<p><a href="../index.html" class="indietro">← Percorso</a></p><h2 class="gioco-titolo">🐺 Operazione «Sopravvivi!»</h2>';
 
-// Ogni pulsante ha data-r="nav" o data-r="esp": cliccandolo parte avvia() con ruolo e codice.
-// (TODO: controllare che il codice sia di 3 cifre prima di partire.)
-el.querySelectorAll('[data-r]').forEach(
-  (b) => (b.onclick = () => avvia(b.dataset.r, el.querySelector('#codice').value)),
-);
-
-// -------------------------------------------------------------------------------------
-// 2. LA PARTITA
-// -------------------------------------------------------------------------------------
-function avvia(ruolo, codice) {
-  // Il generatore della partita: il seme contiene il codice, quindi i due telefoni
-  // ottengono gli stessi numeri e quindi lo stesso campo.
-  const r = generatore(`speciale-${codice}`);
-
-  // Il campo: nord in alto (ruotata: false) e circa il 15% di ostacoli (densita: .15).
-  // Altre opzioni possibili: declinazione: true, rilievo: true (colline e curve di livello).
-  const campo = creaCampo(r, { ruotata: false, densita: 0.15 });
-
-  // TODO — I NEMICI E IL TRAGUARDO CHE CAMBIA.
-  // Regola d'oro: i telefoni NON si parlano. Dove sono i nemici al turno n deve potersi
-  // calcolare su entrambi solo da codice e numero del turno, per esempio:
-  //   const rt = generatore(`speciale-${codice}-turno-${n}`);
-  // Quello che sa solo l'esploratore (dove si trova davvero) se lo dicono a voce.
-  // SFIDA, può essere che anche solo uno dei due ruoli ha gli animali che si spostano davvero
-  // lo deve comunicare all'altro che aggiorna. (Difficile)
-
-  if (ruolo === 'nav') {
-    // NAVIGATORE: la carta del campo, con goniometro e segno 🧒.
-    // Sostituisce tutto il contenuto di el (la schermata iniziale sparisce).
-    // TODO: disegnare i nemici e il traguardo del turno in corso; un pulsante «turno successivo».
-    cartaNavigatore(el, campo, {});
-  } else {
-    // ESPLORATORE: il paesaggio con la bussola e la tastiera dei metri.
-    // seme: deve contenere il codice, così il paesaggio è uguale per tutti con quel codice.
-    marciaEsploratore(el, campo, {
-      seme: `speciale-${codice}`,
-
-      // onTratto: viene chiamato dopo OGNI tratto camminato, con
-      //   {pos, ris, tratti, urti, metri}: posizione attuale, esito del tratto
-      //   (ris.urto dice contro cosa si è sbattuto), quanti tratti, urti e metri finora.
-      // TODO: è il posto giusto per far muovere i nemici di un turno e controllare se
-      //   l'esploratore è stato raggiunto (per esempio dist(pos, nemico) < 30).
-      onTratto: (stato) => {
-        /* TODO: turno dei nemici */
-      },
-
-      // onArrivo: viene chiamato quando l'esploratore arriva alla bandiera (entro 25 m),
-      //   con {tratti, urti, metri, percorso}. È OBBLIGATORIO: senza, la pagina va in errore.
-      // TODO: qui il traguardo può spostarsi (nuova bandiera) oppure la partita finisce.
-      onArrivo: (stato) => {
-        el.insertAdjacentHTML(
-          'beforeend',
-          `<div class="msg bene">🚩 Traguardo raggiunto in ${stato.tratti} tratti!</div>`,
-        );
-      },
-    });
-  }
+function inizio() {
+  el.innerHTML = `${TESTA}<div class="scheda coppia">
+      <p>Missione speciale in coppia, ognuno sul suo telefono. Usate lo <b>stesso codice operazione</b>.</p>
+      <div class="codice-riga">
+        <label for="codice">Codice operazione</label>
+        <input id="codice" inputmode="numeric" maxlength="3" value="${nuovoCodice()}" class="codice">
+        <button class="btn" id="nuovo">🎲 Nuovo</button>
+      </div>
+      <p class="hint">Uno dei due tocca «Nuovo» e dice il codice all'altro.</p>
+      <div id="avviso"></div>
+      <p class="centro"><button class="btn primario grande-btn" id="apri">📁 Apri il fascicolo</button></p>
+      <p class="centro"><button class="btn piccolo" id="salta">Salta il fascicolo</button></p>
+    </div>`;
+  el.querySelector('#nuovo').onclick = () => { el.querySelector('#codice').value = nuovoCodice(); };
+  const codice = () => {
+    const c = el.querySelector('#codice').value.trim();
+    if (/^\d{3}$/.test(c)) return c;
+    el.querySelector('#avviso').innerHTML = '<div class="msg avviso">Il codice deve essere di 3 cifre.</div>';
+    return null;
+  };
+  el.querySelector('#apri').onclick = () => { const c = codice(); if (c) mostraFascicolo(el, c, () => sceltaRuolo(c)); };
+  el.querySelector('#salta').onclick = () => { const c = codice(); if (c) sceltaRuolo(c); };
 }
+
+function sceltaRuolo(codice) {
+  el.innerHTML = `${TESTA}<div class="scheda coppia">
+      <p>Operazione <b>${codice}</b>: chi sei?</p>
+      <div class="ruoli">
+        <button class="ruolo" data-r="nav"><span class="grande">🗺️</span><b>Navigatore</b><span>Al comando, con la carta: non vedi i lupi</span></button>
+        <button class="ruolo" data-r="esp"><span class="grande">🧭</span><b>Esploratore</b><span>Sul terreno: vedi e senti i lupi, e riferisci</span></button>
+      </div>
+    </div>`;
+  el.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => (b.dataset.r === 'nav' ? navigatore(codice) : esploratore(codice))));
+}
+
+// Il campo: uguale sui due telefoni, perché nasce dal codice. Nord in alto, 15% di ostacoli.
+// La bandiera del campo non serve: il traguardo è il rifugio, che si sa solo dal messaggio radio.
+// Finché non arriva, la «bandiera» sta lontanissimo (fuori dal campo): non si vede e non si raggiunge.
+function campoDellaPartita(codice) {
+  const campo = creaCampo(generatore(`speciale-${codice}`), { ruotata: false, densita: 0.15 });
+  campo.bandiera = { x: -5000, y: -5000 };
+  return campo;
+}
+
+const tre = (g) => String(Math.round(((g % 360) + 360) % 360)).padStart(3, '0');
+
+// -------------------------------------------------------------------------------------
+// 2. NAVIGATORE: la carta, il turno, i lupi segnati
+// -------------------------------------------------------------------------------------
+function navigatore(codice) {
+  const campo = campoDellaPartita(codice);
+  let turno = 0;
+  const lupiSegnati = []; // {x, y, turno}
+  el.innerHTML = `${TESTA}<div class="sp-barra"><span><b class="sp-turno">Turno 0</b> · resistete ${TURNI} turni</span>
+      <button class="btn piccolo" id="piu">➕ Tratto fatto</button> <button class="btn piccolo" id="fasc">📁</button></div>
+    <div class="sp-carta"></div>
+    <section class="scheda sp-segna"><h3>🐺 Segna lupo</h3>
+      <p class="hint">L'esploratore ti dice azimut e distanza del lupo. Il lupo si segna partendo da dove hai messo 🧒: tienilo aggiornato!</p>
+      <div class="row"><label>Azimut <input id="lAz" inputmode="numeric" size="4" placeholder="235">°</label><label>Distanza <input id="lM" inputmode="numeric" size="4" placeholder="80"> m</label>
+        <button class="btn" id="segnaLupo">🐺 Segna</button></div>
+      <p class="sp-msg"></p>
+      <p><button class="btn piccolo" id="togliLupi">🧹 Togli i segni dei lupi</button></p>
+      <p class="hint">🐺 = visto in questo turno · 🐾 = visto prima: nel frattempo si è mosso.</p></section>`;
+  const carta = cartaNavigatore(el.querySelector('.sp-carta'), campo, { bandiera: false, segnaPunti: [{ icona: '🏠', nome: 'il rifugio' }] });
+  const ridisegna = () => carta.fissi(lupiSegnati.map((l) => ({ x: l.x, y: l.y, testo: l.turno === turno ? '🐺' : '🐾', grande: l.turno === turno })));
+  const msg = (t) => (el.querySelector('.sp-msg').innerHTML = t);
+  el.querySelector('#piu').onclick = () => {
+    turno++;
+    el.querySelector('.sp-turno').textContent = `Turno ${turno}`;
+    if (turno === TURNI) msg('📻 Turno ' + TURNI + ': all\'esploratore sta arrivando il messaggio radio con il rifugio!');
+    ridisegna();
+  };
+  el.querySelector('#segnaLupo').onclick = () => {
+    const esp = carta.marcatore(), az = Number(el.querySelector('#lAz').value), m = Number(el.querySelector('#lM').value);
+    if (!esp) return msg('Prima segna dove è l\'esploratore con «🧒 Segna l\'esploratore».');
+    if (!(az >= 0 && az < 360) || !(m > 0)) return msg('Scrivi azimut (0–359) e distanza in metri.');
+    const v = vettore(az + campo.X);
+    lupiSegnati.push({ x: esp.x + v.x * m, y: esp.y + v.y * m, turno });
+    el.querySelector('#lAz').value = el.querySelector('#lM').value = '';
+    msg(`Segnato: lupo a ${tre(az)}°, ${m} m dall'esploratore.`);
+    ridisegna();
+  };
+  el.querySelector('#togliLupi').onclick = () => { lupiSegnati.length = 0; ridisegna(); msg(''); };
+  el.querySelector('#fasc').onclick = () => fascicoloSopra(codice);
+}
+
+// -------------------------------------------------------------------------------------
+// 3. ESPLORATORE: il paesaggio, i lupi, i turni
+// -------------------------------------------------------------------------------------
+function esploratore(codice) {
+  const campo = campoDellaPartita(codice);
+  // generatori separati: così i lupi non cambiano il campo, e il campo non cambia i lupi
+  const lupi = creaLupi(campo, generatore(`speciale-${codice}-lupi`), QUANTI_LUPI);
+  const caso = generatore(`speciale-${codice}-turni`);
+  let prima = { ...campo.partenza }, finita = false, rifugio = null;
+  el.innerHTML = `${TESTA}<div class="sp-barra"><span><b class="sp-turno">Turno 0 di ${TURNI}</b></span> <button class="btn piccolo" id="fasc">📁</button></div>
+    <section class="scheda sp-intorno" aria-live="polite"></section>
+    <div class="sp-radio"></div>
+    <div class="sp-marcia"></div>
+    <div class="sp-fine"></div>`;
+  const $ = (s) => el.querySelector(s);
+
+  // «Intorno a me»: i lupi visti (con la distanza a occhio) e quelli sentiti (solo la direzione)
+  const intorno = (pos) => {
+    const { visti, sentiti } = avvistamenti(lupi, campo, pos);
+    $('.sp-intorno').innerHTML = `<h3>👀 Intorno a me</h3>${
+      visti.length || sentiti.length
+        ? `<ul>${visti.map((v) => `<li>🐺 <b>Un lupo a circa ${v.metri} m</b>, verso ${v.verso}: trovalo nel paesaggio e leggi l'azimut con la bussola.</li>`).join('')}${sentiti.map((d) => `<li>🔊 Senti ululare verso <b>${d}</b>.</li>`).join('')}</ul>
+           <p class="hint">Riferisci al navigatore: prima l'azimut, poi i metri.</p>`
+        : '<p>Nessun lupo in vista, nessun ululato. Per ora.</p>'
+    }`;
+  };
+
+  const fallita = (lupo, tratti) => {
+    finita = true;
+    $('.sp-marcia').hidden = true;
+    $('.sp-fine').innerHTML = `<div class="msg avviso"><b>MISSIONE FALLITA.</b> ${lupo.icona} ${lupo.nome} ti ha raggiunto al turno ${tratti}.</div>
+      <p class="centro"><button class="btn primario" onclick="location.reload()">Nuova operazione</button></p>`;
+  };
+
+  marciaEsploratore($('.sp-marcia'), campo, {
+    seme: `speciale-${codice}`,
+    maxMetri: MAX_TRATTO,
+    bandieraIcona: '🏠',
+    // i lupi vicini si vedono nel paesaggio, e si puntano con la bussola
+    oggettiExtra: (pos) => nelPaesaggio(lupi, campo, pos),
+    onTratto: (stato) => {
+      if (finita) return;
+      const da = prima;
+      prima = { ...stato.pos };
+      // 1. camminando sei passato vicino a un lupo?
+      let l = preso(lupi, da, stato.pos);
+      if (l) return fallita(l, stato.tratti);
+      // 2. il turno dei lupi
+      muoviLupi(lupi, campo, stato.pos, da, caso);
+      l = lupi.find((x) => Math.hypot(x.pos.x - stato.pos.x, x.pos.y - stato.pos.y) < PRESA);
+      if (l) return fallita(l, stato.tratti);
+      $('.sp-turno').textContent = rifugio ? `Turno ${stato.tratti} · verso il rifugio` : `Turno ${stato.tratti} di ${TURNI}`;
+      intorno(stato.pos);
+      // 3. il messaggio radio: da adesso il rifugio è il traguardo
+      if (stato.tratti === TURNI && !rifugio) {
+        const m = messaggioRadio(campo, generatore(`speciale-${codice}-radio`), stato.pos);
+        rifugio = m.rifugio;
+        campo.bandiera = { ...rifugio };
+        $('.sp-radio').innerHTML = `<div class="msg sp-messaggio">📻 <b>MESSAGGIO IN ARRIVO</b><br>${m.testo}<br><i>Fine messaggio.</i> Leggilo al navigatore.</div>`;
+      }
+    },
+    onArrivo: (stato) => {
+      finita = true;
+      $('.sp-marcia').hidden = true;
+      $('.sp-fine').innerHTML = `<div class="msg bene"><b>MISSIONE COMPIUTA.</b> 🏠 Siete al rifugio dopo ${stato.tratti} turni e ${Math.round(stato.metri)} m. I lupi restano fuori.</div>
+        <p class="centro"><button class="btn primario" onclick="location.reload()">Nuova operazione</button></p>`;
+    },
+  });
+  intorno(campo.partenza);
+  $('#fasc').onclick = () => fascicoloSopra(codice);
+}
+
+// Il fascicolo da rileggere durante la partita: si apre sopra, senza perdere niente
+function fascicoloSopra(codice) {
+  const box = document.createElement('div');
+  box.className = 'sp-sopra';
+  document.body.append(box);
+  mostraFascicolo(box, codice, () => box.remove(), { daRileggere: true });
+}
+
+inizio();
