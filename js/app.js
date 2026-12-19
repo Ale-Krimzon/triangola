@@ -17,6 +17,7 @@ import { montaRicerca } from './ricerca.js';
 import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
 import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './strumenti-pagine.js';
 import { paginaDiario } from './strumento-diario.js';
+import { paginaAltimetro } from './strumento-altimetro.js';
 import { carta } from './carte.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
@@ -367,9 +368,9 @@ function vai() {
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
-  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione', 'diario'].includes(parti[1])) {
+  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])) {
     dove = `strumento ${parti[1]}`;
-    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps, declinazione: paginaDeclinazione, diario: paginaDiario })[parti[1]](
+    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps, declinazione: paginaDeclinazione, diario: paginaDiario, altimetro: paginaAltimetro })[parti[1]](
       main(),
     );
   } else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {

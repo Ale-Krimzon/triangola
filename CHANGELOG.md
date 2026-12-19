@@ -3,6 +3,14 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.5 — 19 dicembre 2026
+
+- Nuovo strumento **📏 Altimetro**: la quota dal GPS del telefono (il browser non fa leggere il barometro).
+  - **Quota adesso**, **Segui** (si aggiorna mentre cammini) e **Misura bene**: 15 secondi di letture e la media, con quanto ballavano.
+  - **Taratura a una quota nota** (cartello, rifugio, punto quotato): ricorda la differenza con il GPS e la toglie dalle letture dopo, come con un altimetro vero; toglie anche i 45–50 m che alcuni telefoni aggiungono (quota sull'ellissoide). Avvisa quando la taratura ha più di un giorno o è stata fatta a più di 20 km.
+  - Se il telefono non dà la quota (succede spesso con Chrome su Android) lo dice chiaramente.
+  - La quota si manda nella nota dell'ultimo tratto del Diario o come punto nuovo del Profilo altimetrico. Tutto resta sul telefono.
+
 ## 0.12.4 — 19 dicembre 2026
 
 - **Gioco libero (prototipo)**: nella carta del navigatore la spunta «aggancia al centro della casella» parte **spenta**; chi la vuole la accende.
