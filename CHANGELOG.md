@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.6 — 19 dicembre 2026
+
+- **Sezione 20**, nuovo allenamento **«Dalla carta al disegno»**: trasformare la carta vera in un disegno semplice, come quelli del gioco. Sulla carta c'è un reticolo (di solito 10 × 10) e si dipingono i quadretti con i pennelli (bosco, lago, fiume, strada, sentiero, rocce, case, gomma), con i modi 👁️ Guarda e ✏️ Dipingi e lo zoom con le dita. Contano i quadretti coperti tutti da una cosa (vanno dipinti) e quelli vuoti; quelli coperti in parte possono restare vuoti; le linee vincono sulle aree. Alla fine ✓ e ❌ sulla carta, con i consigli; si supera con l'80%.
+- **Pagina per preparare le soluzioni**: `#/calibra/<id>/disegno` (pulsante nella pagina dei punti). Si scelgono righe, colonne e zona, si dipinge la soluzione (anche «può essere» e «va bene tutto») e si copia il codice da incollare in `js/carte.js`. Istruzioni in `carte/LEGGIMI.md`.
+- **Carta di prova** inventata (`carte/prova-semplifica.svg`), con la sua soluzione, per provare l'allenamento finché non ci sono le carte vere della Marsica. Gli altri livelli della sezione 20 non la usano.
+- Teoria della sezione 20: paragrafo «Dalla carta al disegno: semplificare».
+
 ## 0.12.5 — 19 dicembre 2026
 
 - Nuovo strumento **📏 Altimetro**: la quota dal GPS del telefono (il browser non fa leggere il barometro).

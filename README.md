@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.12.5**.
+Versione **0.12.6**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -79,6 +79,8 @@ js/strumenti-piccoli.js gli strumenti in finestra: scala, tempi, il mio passo, a
 js/strumenti-pagine.js  tabella di marcia, profilo altimetrico, dove sono (GPS → UTM), declinazione magnetica
 js/strumento-diario.js  diario dei tratti (navigazione stimata, ritorno, tabella in trasparenza)
 js/strumento-altimetro.js  altimetro dal GPS (taratura a una quota nota, media delle letture)
+js/motore/dipingi.js    dipingere una carta vera a quadretti («Dalla carta al disegno»)
+js/autore-disegno.js    pagina per preparare le soluzioni dei disegni (#/calibra/<id>/disegno)
 js/csv.js               tabella di marcia in CSV (scrivere, leggere, scaricare)
 js/motore/wmm.js        World Magnetic Model 2025 (coefficienti di pubblico dominio, NOAA e BGS)
 guide/                  le guide scritte degli strumenti

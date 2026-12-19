@@ -28,4 +28,16 @@ Qui vanno le immagini delle carte vere della sezione 20 «Dal disegno alla carta
    - «La scala vera»: almeno 2 punti e la scala;
    - «Le quote vere»: almeno 3 punti con la quota;
    - «Triangolazione dal belvedere»: almeno 3 punti `lontano` e un altro punto da cui guardarli.
-6. **sw.js non va toccato**: le carte non devono entrare nella lista dei file del sito.
+6. **Il disegno semplificato** (per l'allenamento «Dalla carta al disegno»). Apri `#/calibra/<id>/disegno`
+   (c'è anche il pulsante nella pagina dei punti). Scegli righe e colonne del reticolo (di solito 10 × 10) e, se
+   vuoi, la zona della carta; poi dipingi la soluzione con i pennelli:
+   - **lettera piena**: il quadretto va dipinto così (la cosa lo copre tutto);
+   - **«può essere»** (spunta sotto i pennelli, quadretto tratteggiato): la cosa ne copre solo una parte, chi gioca
+     può lasciarlo vuoto, ma se lo dipinge deve mettere quella cosa;
+   - **❓ Va bene tutto**: quadretti dubbi (due cose insieme, una linea appena sfiorata): non contano;
+   - **vuoto**: non c'è niente da disegnare; se chi gioca lo dipinge è un errore.
+   Le linee (strada, sentiero, fiume) vincono sulle aree: se una strada passa nel bosco, il quadretto è strada.
+   Le cose piccole (alberi isolati, capanni, fossi, curve di livello) non si disegnano.
+   «📋 Copia il codice» e incollalo nella carta, in `js/carte.js`, come campo `disegni`. La bozza resta salvata
+   sul telefono finché non la copi.
+7. **sw.js non va toccato**: le carte non devono entrare nella lista dei file del sito.

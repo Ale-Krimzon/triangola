@@ -19,6 +19,7 @@ import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './s
 import { paginaDiario } from './strumento-diario.js';
 import { paginaAltimetro } from './strumento-altimetro.js';
 import { carta } from './carte.js';
+import { paginaDisegnoAutore } from './autore-disegno.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
 
 const $ = (s) => document.querySelector(s);
@@ -327,7 +328,8 @@ function paginaCalibra(id) {
   main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Punti della carta «${c.nome}»</h2>
     <p class="hint">Tocca la carta: sotto compare la riga da copiare in <code>punti</code> (js/carte.js). Per <b>metriPerPixel</b>: «Misura», tocca due punti di cui sai la distanza e scrivi i metri.</p>
     <div class="row"><button class="btn" id="misura">📏 Misura</button><input id="metri" type="number" placeholder="metri veri" style="width:9em"></div>
-    <div class="carta-box"></div><pre id="righe" class="codice"></pre>`;
+    <div class="carta-box"></div><pre id="righe" class="codice"></pre>
+    <p class="centro"><a class="btn" href="#/calibra/${c.id}/disegno">✏️ Prepara il disegno semplificato (allenamento «Dalla carta al disegno»)</a></p>`;
   const righe = [],
     tocchi = [];
   let misura = false;
@@ -367,6 +369,7 @@ function vai() {
   if (parti[0] === 'sezione') paginaSezione(parti[1]);
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
+  else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) { dove = 'disegno carta'; paginaDisegnoAutore(main(), carta(parti[1])); }
   else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
   else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])) {
     dove = `strumento ${parti[1]}`;
