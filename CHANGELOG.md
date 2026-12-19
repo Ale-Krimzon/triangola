@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.4 — 19 dicembre 2026
+
+- **Gioco libero (prototipo)**: nella carta del navigatore la spunta «aggancia al centro della casella» parte **spenta**; chi la vuole la accende.
+
 ## 0.12.3 — 19 dicembre 2026
 
 - **Sezione 4**, nuovo allenamento **«I punti cardinali sulla carta»**, con il nord sempre in alto: toccare un lato o un angolo della carta (est, nord-ovest…), dire dove si trova un luogo rispetto a un altro (8 direzioni), trovare il luogo che sta in una direzione, scegliere il più a nord, sud, est o ovest. Nella teoria della sezione 4 c'è il paragrafo che lo spiega.
