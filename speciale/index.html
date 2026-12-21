@@ -1,14 +1,44 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Triangola! · Missione speciale</title>
-    <link rel="stylesheet" href="../css/stile.css" />
-  </head>
-  <body>
-    <header class="testata"><a href="../index.html">← Triangola!</a></header>
-    <main id="speciale"></main>
-    <script type="module" src="speciale.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta — Navigatore ed Esploratore</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, sans-serif;
+      background: #f4f1ea;
+      color: #26241f;
+    }
+
+    .controlli {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    #carta {
+      max-width: 720px;
+    }
+
+    .carta-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="controlli">
+    <span id="turno">Turno: 0</span>
+    <button id="avanti" type="button">Turno successivo</button>
+  </div>
+
+  <div id="carta"></div>
+
+  <script type="module" src="./speciale.js"></script>
+</body>
 </html>
