@@ -1,12 +1,6 @@
-import {
-  LATO,
-  cammina,
-  urtoIn,
-  dist,
-  azimutTra,
-  nomeCella,
-  incrocioLinee,
-} from "./campo.js";
+
+
+import { cammina } from "../js/motore/campo.js";
 
 export class Lupo
 {
@@ -27,6 +21,15 @@ get Pos()
   return Pos;
 }
 
+getPosx()
+{
+  return this.Pos.x;
+}
+
+getPosy()
+{
+  return this.Pos.y;
+}
 
 Normalizza(gradi)
 {
