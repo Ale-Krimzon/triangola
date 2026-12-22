@@ -69,11 +69,10 @@ el.querySelectorAll('[data-r]').forEach((b) => {
 function avvia(ruolo, codice) {
   const codicePulito = String(codice ?? '').trim() || '100';
   const r = generatore(`speciale-${codicePulito}`);
-  const rngAnimali = generatore(`animali-${codicePulito}`);
   const campo = creaCampo(r, { ruotata: false, densita: 0.15 });
 
   let turno = 0;
-  let animali = animaliAlTurno(campo, codicePulito, turno, rngAnimali);
+  let animali = animaliAlTurno(campo, codicePulito, turno);
 
   if (ruolo === 'nav') {
     el.innerHTML = `
@@ -88,7 +87,7 @@ function avvia(ruolo, codice) {
     const turnoEl = document.getElementById('turno');
     const avantiBtn = document.getElementById('avanti');
 
-    function disegnaAlTurno(animali, nTurno, campoCorrente) {
+    function disegnaAlTurno(animali, nTurno) {
       const segni = animali.map((l) => ({
         x: l.pos.x,
         y: l.pos.y,
@@ -104,39 +103,35 @@ function avvia(ruolo, codice) {
       if (turnoEl) turnoEl.textContent = `Turno: ${nTurno}`;
     }
 
-    disegnaAlTurno(animali, turno, campo);
+    disegnaAlTurno(animali, turno);
 
     avantiBtn?.addEventListener('click', () => {
       turno++;
-      animali = animaliAlTurno(campo, codicePulito, turno,rngAnimali);
-      disegnaAlTurno(animali, turno, campo);
+      animali = animaliAlTurno(campo, codicePulito, turno);
+      disegnaAlTurno(animali, turno);
     });
   } else {
-  
-    let active = animaliAlTurno(campo, codicePulito, turno, rngAnimali);
-    let turnoesp=0;
-    let fine=false;
+    let turnoesp = 0;
+    let fine = false;
 
-    
     const avvisoEl = document.createElement('div');
     avvisoEl.className = 'msg avviso';
     avvisoEl.setAttribute('aria-live', 'polite');
-    el.appendChild(avvisoEl); 
+    el.appendChild(avvisoEl);
 
-
-   marciaEsploratore(el, campo, {
+    marciaEsploratore(el, campo, {
       seme: `speciale-${codicePulito}`,
       onTratto: (stato) => {
         if (fine) return;
 
-        // Usa stato.tratti se disponibile, così resta allineato ai tratti effettuati
         turnoesp = stato?.tratti ?? turnoesp + 1;
-        active = animaliAlTurno(campo, codicePulito, turnoesp, rngAnimali);
+        const posGiocatore = stato?.pos ?? campo.partenza;
+        const active = animaliAlTurno(campo, codicePulito, turnoesp, posGiocatore);
 
         let minimo = Infinity;
         for (const a of active) {
           if (!a?.pos) continue;
-          const d = dist(a.pos, stato.pos);
+          const d = dist(a.pos, posGiocatore);
           if (d < minimo) minimo = d;
         }
 
@@ -160,7 +155,7 @@ function avvia(ruolo, codice) {
           avvisoEl.textContent = 'Procedi tranquillamente.';
         }
       },
-     onArrivo: (stato) => {
+      onArrivo: (stato) => {
         if (fine) return;
         fine = true;
         el.insertAdjacentHTML(
@@ -172,12 +167,25 @@ function avvia(ruolo, codice) {
   }
 }
 
-function animaliAlTurno(campo, codice, n, rngBase) {
-  const animali = [new Lupo(campo, puntoLibero(campo, rngBase), rngBase.intero(360)),new Lupo(campo, puntoLibero(campo, rngBase), rngBase.intero(360)),new Vipera(campo, puntoLibero(campo, rngBase), rngBase.intero(360)),new Vipera(campo, puntoLibero(campo, rngBase), rngBase.intero(360))];
+function animaliAlTurno(campo, codice, n, bersaglio = null) {
+  const r0 = generatore(`animali-init-${codice}`);
+  const animali = [
+    new Lupo(campo, puntoLibero(campo, r0), r0.intero(360)),
+    new Lupo(campo, puntoLibero(campo, r0), r0.intero(360)),
+    new Vipera(campo, puntoLibero(campo, r0), r0.intero(360)),
+    new Vipera(campo, puntoLibero(campo, r0), r0.intero(360)),
+  ];
+
   for (let t = 1; t <= n; t++) {
     const rt = generatore(`animali-${codice}-t-${t}`);
     for (const a of animali) {
-      a.Insegui(rt.intero(360), rt.intero(9) + 1);
+      let azimut = rt.intero(360);
+      if (bersaglio && a?.pos) {
+        const verso = azimutTra(campo, a.pos, bersaglio);
+        const errore = rt.intero(41) ; 
+        azimut = (verso + errore + 360) % 360;
+      }
+      a.Insegui(azimut, rt.intero(50) + 1);
     }
   }
   return animali;
