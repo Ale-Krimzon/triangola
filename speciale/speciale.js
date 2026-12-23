@@ -66,26 +66,38 @@ el.querySelectorAll('[data-r]').forEach((b) => {
 // -------------------------------------------------------------------------------------
 // 2. LA PARTITA
 // -------------------------------------------------------------------------------------
+      
 function avvia(ruolo, codice) {
+     
   const codicePulito = String(codice ?? '').trim() || '100';
   const r = generatore(`speciale-${codicePulito}`);
   const campo = creaCampo(r, { ruotata: false, densita: 0.15 });
 
   let turno = 0;
   let animali = animaliAlTurno(campo, codicePulito, turno);
+  let intervallo;
+  
+
+
+  function fermatimer()
+         {
+         clearInterval(intervallo);
+         intervallo=null;
+          }
+
+
 
   if (ruolo === 'nav') {
     el.innerHTML = `
       <div class="controlli">
         <span id="turno">Turno: 0</span>
-        <button id="avanti" type="button">Turno successivo</button>
       </div>
       <div id="carta"></div>
     `;
 
     const cartaEl = document.getElementById('carta');
     const turnoEl = document.getElementById('turno');
-    const avantiBtn = document.getElementById('avanti');
+    
 
     function disegnaAlTurno(animali, nTurno) {
       const segni = animali.map((l) => ({
@@ -100,16 +112,17 @@ function avvia(ruolo, codice) {
 
      const svg = campoSvg(campo, { segni });
       if (cartaEl) cartaEl.innerHTML = svg;
-      if (turnoEl) turnoEl.textContent = `Turno: ${nTurno}`;
     }
 
-    disegnaAlTurno(animali, turno);
 
-    avantiBtn?.addEventListener('click', () => {
-      turno++;
-      animali = animaliAlTurno(campo, codicePulito, turno);
-      disegnaAlTurno(animali, turno);
-    });
+    intervallo=setInterval(function incrementaTurno(){
+    turno++;
+    animali=animaliAlTurno(campo, codicePulito, turno);
+    disegnaAlTurno(animali,turno);
+      },1000)
+   
+
+
   } else {
     let turnoesp = 0;
     let fine = false;
@@ -119,19 +132,18 @@ function avvia(ruolo, codice) {
     avvisoEl.setAttribute('aria-live', 'polite');
     el.appendChild(avvisoEl);
 
-    marciaEsploratore(el, campo, {
-      seme: `speciale-${codicePulito}`,
-      onTratto: (stato) => {
-        if (fine) return;
+      let ultimaPos = campo.partenza;
+      let ultimiAnimali = animaliAlTurno(campo, codicePulito, 0, ultimaPos);
 
-        turnoesp = stato?.tratti ?? turnoesp + 1;
-        const posGiocatore = stato?.pos ?? campo.partenza;
-        const active = animaliAlTurno(campo, codicePulito, turnoesp, posGiocatore);
+
+   
+       function verificaPericolo(posGiocatore, animaliAttivi)
+       {
 
         let minimo = Infinity;
-        for (const a of active) {
+        for (const a of animaliAttivi) {
           if (!a?.pos) continue;
-          const d = dist(a.pos, posGiocatore);
+          const d = dist(a.pos,posGiocatore);
           if (d < minimo) minimo = d;
         }
 
@@ -143,6 +155,7 @@ function avvia(ruolo, codice) {
             'beforeend',
             `<div class="msg male">💀 Sei stato raggiunto da un predatore!</div>`,
           );
+         fermatimer();
           return;
         }
 
@@ -154,16 +167,29 @@ function avvia(ruolo, codice) {
         } else {
           avvisoEl.textContent = 'Procedi tranquillamente.';
         }
+      }
+
+    marciaEsploratore(el, campo, {
+      seme: `speciale-${codicePulito}`,
+      onTratto: (stato) => {
+        if (fine) return;
+
+        turnoesp = stato?.tratti ?? turnoesp + 1;
+        ultimaPos = stato?.pos ?? campo.partenza;
+        ultimiAnimali = animaliAlTurno(campo, codicePulito, turnoesp, ultimaPos);
+        verificaPericolo(ultimaPos, ultimiAnimali);
       },
+
       onArrivo: (stato) => {
         if (fine) return;
         fine = true;
+          fermatimer();
         el.insertAdjacentHTML(
           'beforeend',
           `<div class="msg bene">🚩 Traguardo raggiunto in ${stato.tratti} tratti!</div>`,
         );
       },
-    });
+  });
   }
 }
 
@@ -182,7 +208,7 @@ function animaliAlTurno(campo, codice, n, bersaglio = null) {
       let azimut = rt.intero(360);
       if (bersaglio && a?.pos) {
         const verso = azimutTra(campo, a.pos, bersaglio);
-        const errore = rt.intero(41) ; 
+        const errore = rt.intero(41)-20 ; 
         azimut = (verso + errore + 360) % 360;
       }
       a.Insegui(azimut, rt.intero(50) + 1);
@@ -199,3 +225,5 @@ function puntoLibero(campo, r) {
   }
   return { x: 500, y: 500 };
 }
+
+ 
