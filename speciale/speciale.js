@@ -46,6 +46,7 @@ import { generatore, nuovoCodice } from '../js/motore/caso.js';
 import { creaCampo, campoSvg, cammina, urtoIn, visibili, dist, azimutTra } from '../js/motore/campo.js';
 import { cartaNavigatore, marciaEsploratore } from '../js/motore/missione.js';
 import { cartaSvg } from '../js/motore/carta.js';
+import { Orso } from './Orso.js';
 // Il contenitore della pagina: <main id="speciale">...
 // -------------------------------------------------------------------------------------
 // 1. SCHERMATA INIZIALE: ruolo e codice partita
@@ -96,15 +97,39 @@ function avvia(ruolo, codice) {
     `;
 
     const cartaEl = document.getElementById('carta');
-    const turnoEl = document.getElementById('turno');
-    
+    let turnoEl = document.getElementById('turno');
+  
 
     function disegnaAlTurno(animali, nTurno) {
-      const segni = animali.map((l) => ({
+      let posesp=campo.partenza;
+     const raw = localStorage.getItem(`speciale-pos-${codicePulito}`);
+       let dati;
+     if(raw)
+     {
+      dati=JSON.parse(raw);
+     }
+    else
+    {
+      dati = posesp;
+      
+      }
+      posesp={ x: dati.x, y: dati.y };
+      if(turnoEl)
+      {
+      turnoEl.textContent = `Turno:${nTurno}`;
+      }
+      const segni = [...animali.map((l) => ({
         x: l.pos.x,
         y: l.pos.y,
         testo: l.icona,
-      }))
+       
+      })),{
+        x:posesp.x,
+        y:posesp.y,
+        testo: '🧒',
+      }]
+   
+   
     
 
       // Protezione nel caso campo.boschi non sia un array nel motore
@@ -115,6 +140,7 @@ function avvia(ruolo, codice) {
     }
 
 
+    disegnaAlTurno(animali,0);
     intervallo=setInterval(function incrementaTurno(){
     turno++;
     animali=animaliAlTurno(campo, codicePulito, turno);
@@ -136,10 +162,10 @@ function avvia(ruolo, codice) {
       let ultimiAnimali = animaliAlTurno(campo, codicePulito, 0, ultimaPos);
 
 
+      
    
        function verificaPericolo(posGiocatore, animaliAttivi)
        {
-
         let minimo = Infinity;
         for (const a of animaliAttivi) {
           if (!a?.pos) continue;
@@ -173,9 +199,9 @@ function avvia(ruolo, codice) {
       seme: `speciale-${codicePulito}`,
       onTratto: (stato) => {
         if (fine) return;
-
         turnoesp = stato?.tratti ?? turnoesp + 1;
         ultimaPos = stato?.pos ?? campo.partenza;
+       localStorage.setItem(`speciale-pos-${codicePulito}`,JSON.stringify({ x: ultimaPos.x, y: ultimaPos.y, tratti: turnoesp }));
         ultimiAnimali = animaliAlTurno(campo, codicePulito, turnoesp, ultimaPos);
         verificaPericolo(ultimaPos, ultimiAnimali);
       },
@@ -193,6 +219,7 @@ function avvia(ruolo, codice) {
   }
 }
 
+
 function animaliAlTurno(campo, codice, n, bersaglio = null) {
   const r0 = generatore(`animali-init-${codice}`);
   const animali = [
@@ -200,13 +227,15 @@ function animaliAlTurno(campo, codice, n, bersaglio = null) {
     new Lupo(campo, puntoLibero(campo, r0), r0.intero(360)),
     new Vipera(campo, puntoLibero(campo, r0), r0.intero(360)),
     new Vipera(campo, puntoLibero(campo, r0), r0.intero(360)),
+    new Orso(campo, puntoLibero(campo, r0), r0.intero(360)),
+    new Orso(campo, puntoLibero(campo, r0), r0.intero(360)),
   ];
-
+  const soglia_inseguimento=200;
   for (let t = 1; t <= n; t++) {
     const rt = generatore(`animali-${codice}-t-${t}`);
     for (const a of animali) {
       let azimut = rt.intero(360);
-      if (bersaglio && a?.pos) {
+      if (bersaglio && a?.pos && dist(a.pos, bersaglio)<soglia_inseguimento) {
         const verso = azimutTra(campo, a.pos, bersaglio);
         const errore = rt.intero(41)-20 ; 
         azimut = (verso + errore + 360) % 360;
